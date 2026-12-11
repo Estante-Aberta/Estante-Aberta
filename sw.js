@@ -1,12 +1,16 @@
 /* Sua Estante — service worker.
-   A estante em si guarda só a interface (página, capas, ícones e manifesto)
-   para abrir como aplicativo e funcionar sem rede.
+   A estante guarda a interface (página, capas, ícones e manifesto) para
+   abrir como aplicativo e funcionar sem rede. Os textos dos livros moram
+   em arquivos próprios (assets/livros/<livro>-<idioma>.js), baixados sob
+   demanda: cada texto já aberto fica guardado no cache da interface
+   (cache em tempo de uso), então livro já aberto continua legível sem
+   internet. Texto nunca aberto não é baixado por antecipação.
    O áudio NÃO faz parte da estante: a narração de cada livro/idioma baixa
    em separado, só quando a pessoa pede (estilo conteúdo extra/DLC), e fica
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v9';
+var CACHE = 'sua-estante-v11';
 var AUDIO_CACHE = 'estante-audio-v1';
 var SHELL = [
   './',
@@ -20,7 +24,8 @@ var SHELL = [
   './assets/gente-pobre-capa.webp',
   './assets/dom-casmurro-capa.webp',
   './assets/frankenstein-capa.webp',
-  './assets/iracema-capa.webp'
+  './assets/iracema-capa.webp',
+  './assets/bras-cubas-capa.webp'
 ];
 
 self.addEventListener('install', function (e) {
@@ -102,6 +107,28 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () {
         return caches.match('./index.html').then(function (hit) {
           return hit || caches.match('./');
+        });
+      })
+    );
+    return;
+  }
+
+  // texto de livro já aberto: entrega do aparelho na hora e atualiza por
+  // trás quando houver rede (se o texto for corrigido numa versão nova,
+  // a próxima abertura já pega a correção). Sem rede, vale o guardado.
+  if (/\/assets\/livros\/[^/]+\.js$/.test(url.pathname)) {
+    e.respondWith(
+      caches.open(CACHE).then(function (c) {
+        return c.match(req, { ignoreSearch: true }).then(function (hit) {
+          var rede = fetch(req).then(function (res) {
+            if (res && res.ok) c.put(req, res.clone());
+            return res;
+          });
+          if (hit) {
+            e.waitUntil(rede.catch(function () {}));
+            return hit;
+          }
+          return rede;
         });
       })
     );
