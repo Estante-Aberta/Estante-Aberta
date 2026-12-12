@@ -2875,10 +2875,14 @@
         cardHomes.forEach(function (h) {
           if (!h.section || seen.indexOf(h.section) >= 0) return;
           seen.push(h.section);
-          var n = h.grid.querySelectorAll('.book-card').length;
-          h.section.hidden = n === 0;
+          // a seção some se todos os livros do gênero estão em prateleiras
+          // de estado, mas a contagem é sempre o total do gênero no
+          // catálogo — não só os cartões que sobraram nesta seção
+          var remaining = h.grid.querySelectorAll('.book-card').length;
+          h.section.hidden = remaining === 0;
+          var total = cardHomes.filter(function (x) { return x.section === h.section; }).length;
           var c = h.section.querySelector('.genre-count');
-          if (c) c.textContent = countLabel(n);
+          if (c) c.textContent = countLabel(total);
         });
         // se há uma busca ativa, ela manda de novo depois da reorganização:
         // sem isto, um cartão que muda de prateleira (ex.: ganhou progresso)
