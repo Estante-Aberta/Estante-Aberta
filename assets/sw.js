@@ -10,7 +10,7 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v13';
+var CACHE = 'sua-estante-v14';
 var AUDIO_CACHE = 'estante-audio-v1';
 var SHELL = [
   './',
@@ -27,7 +27,17 @@ var SHELL = [
   './assets/iracema-capa.webp',
   './assets/bras-cubas-capa.webp',
   './assets/ivan-ilitch-capa.webp',
-  './assets/pequeno-principe-capa.webp'
+  './assets/pequeno-principe-capa.webp',
+  './assets/principe-capa.webp',
+  './assets/etica-capa.webp',
+  './assets/meditacoes-capa.webp',
+  './assets/crime-e-castigo-capa.webp',
+  './assets/ursula-capa.webp',
+  './assets/alienista-capa.webp',
+  './assets/freud-capa.webp',
+  './assets/policarpo-capa.webp',
+  './assets/jane-eyre-capa.webp',
+  './assets/dorian-gray-capa.webp'
 ];
 
 self.addEventListener('install', function (e) {
