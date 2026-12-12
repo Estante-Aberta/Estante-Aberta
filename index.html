@@ -1333,6 +1333,7 @@
       var BOOKS = {
         'o-cortico': {
           id: 'o-cortico', parts: null, totalParts: 113,
+          glossario: 'assets/livros/o-cortico-glossario.js',
           saveKey: 'o-cortico-progress-v1', prefix: 'https://archive.org/download/o-cortico-aluisio-azevedo-audiobook-pt-br/o-cortico-parte-',
           over: 'Ler ouvindo · Romance de 1890 · Domínio público',
           title: 'O Cortiço',
@@ -1354,6 +1355,7 @@
         },
         'noites-brancas': {
           id: 'noites-brancas', parts: null, totalParts: 29,
+          glossario: 'assets/livros/noites-brancas-glossario.js',
           saveKey: 'noites-brancas-progress-v1', prefix: 'https://archive.org/download/noites-brancas-dostoievski-audiobook-pt-br/noites-brancas-parte-',
           over: 'Ler ouvindo · Novela de 1848 · Domínio público',
           title: 'Noites Brancas',
@@ -1395,6 +1397,7 @@
         },
         'gente-pobre': {
           id: 'gente-pobre', parts: null, totalParts: 71,
+          glossario: 'assets/livros/gente-pobre-glossario.js',
           saveKey: 'gente-pobre-progress-v1', prefix: 'https://archive.org/download/gente-pobre-dostoievski-audiobook-pt-br/gente-pobre-parte-',
           over: 'Ler ouvindo · Romance epistolar de 1846 · Domínio público',
           title: 'Gente Pobre',
@@ -1447,6 +1450,7 @@
         },
         'iracema': {
           id: 'iracema', parts: null, totalParts: 38,
+          glossario: 'assets/livros/iracema-glossario.js',
           saveKey: 'iracema-progress-v1', prefix: 'https://archive.org/download/iracema-jose-de-alencar-audiobook-pt-br/iracema-parte-',
           over: 'Ler ouvindo · Romance de 1865 · Domínio público',
           title: 'Iracema',
@@ -1458,6 +1462,7 @@
         },
         'bras-cubas': {
           id: 'bras-cubas', parts: null, totalParts: 88,
+          glossario: 'assets/livros/bras-cubas-glossario.js',
           saveKey: 'bras-cubas-progress-v1', prefix: 'https://archive.org/download/memorias-postumas-de-bras-cubas-machado-de-assis-audiobook-pt-br/bras-cubas-parte-',
           over: 'Ler ouvindo · Romance de 1881 · Domínio público',
           title: 'Memórias Póstumas de Brás Cubas',
@@ -1469,6 +1474,7 @@
         },
         'frankenstein': {
           id: 'frankenstein', parts: null, totalParts: 96,
+          glossario: 'assets/livros/frankenstein-glossario.js',
           saveKey: 'frankenstein-progress-v1', prefix: 'https://archive.org/download/frankenstein-mary-shelley-audiobook-pt-br/frankenstein-parte-',
           over: 'Ler ouvindo · Romance de 1818 · Domínio público',
           title: 'Frankenstein',
@@ -1510,6 +1516,7 @@
         },
         'ivan-ilitch': {
           id: 'ivan-ilitch', parts: null, totalParts: 30,
+          glossario: 'assets/livros/ivan-ilitch-glossario.js',
           saveKey: 'ivan-ilitch-progress-v1', prefix: 'https://archive.org/download/a-morte-de-ivan-ilitch-tolstoi-audiobook-pt-br/ivan-ilitch-parte-',
           over: 'Ler ouvindo · Novela de 1886 · Domínio público',
           title: 'A Morte de Ivan Ilitch',
@@ -1531,6 +1538,7 @@
         },
         'pequeno-principe': {
           id: 'pequeno-principe', parts: null, totalParts: 20,
+          glossario: 'assets/livros/pequeno-principe-glossario.js',
           saveKey: 'pequeno-principe-progress-v1', prefix: 'https://archive.org/download/o-pequeno-principe-saint-exupery-audiobook-pt-br/pequeno-principe-parte-',
           over: 'Ler ouvindo · Fábula de 1943 · Domínio público no Brasil',
           title: 'O Pequeno Príncipe',
@@ -1603,8 +1611,8 @@
          sublinhadas no leitor; o arquivo (assets/livros/<livro>-glossario.js)
          baixa junto com o texto, só ao abrir aquele livro, e entrega o mapa
          palavra → significado chamando window.__estanteGlossario. Se falhar,
-         o livro abre do mesmo jeito, só sem as marcações. Por enquanto só
-         Dom Casmurro tem; a arquitetura é a mesma para os próximos. */
+         o livro abre do mesmo jeito, só sem as marcações. Todos os livros atuais têm glossário em português; nas versões em
+         outros idiomas as marcações não aparecem. */
       var glossCache = {};
       window.__estanteGlossario = function (id, mapa) {
         if (id && mapa) glossCache[id] = mapa;
@@ -1630,7 +1638,7 @@
       var glossOn = true;
       try { glossOn = localStorage.getItem(GLOSS_KEY) !== '0'; } catch (e) {}
       function glossMapa() {
-        return (glossOn && BOOK.glossario) ? (glossCache[BOOK.id] || null) : null;
+        return (glossOn && BOOK.glossario && (!BOOK.lang || BOOK.lang === 'pt')) ? (glossCache[BOOK.id] || null) : null;
       }
       function paintGlossBtn() {
         var b = document.getElementById('glossBtn');
