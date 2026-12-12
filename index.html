@@ -2234,7 +2234,7 @@
         if (!audio.paused && cur < PARTS.length - 1) {
           var remaining = audio.duration - audio.currentTime;
           // 0,18s: só o silêncio final da parte. Com 0,6s a última palavra
-          // era cortada (relato do Giam em Dom Casmurro, 12/12/2026).
+          // era cortada (relato de leitura em Dom Casmurro, 12/12/2026).
           if (remaining > 0 && remaining <= 0.18) loadPart(cur + 1, true);
         }
       });
