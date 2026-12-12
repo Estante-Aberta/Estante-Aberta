@@ -394,6 +394,50 @@
       .book-author { margin: 0 0 8px; font-size: .84rem; line-height: 1.4; color: var(--ink-soft); }
       .book-credit { margin: -4px 0 8px; font-size: .76rem; line-height: 1.45; color: var(--ink-soft); }
       .book-desc { margin: 0 0 10px; font-size: .87rem; line-height: 1.5; color: var(--ink-soft); }
+      .book-desc[hidden] { display: none; }
+      .sinopse-btn {
+        align-self: flex-start; margin: 0 0 9px; padding: 2px 0; min-height: 32px;
+        font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+        background: transparent; border: 0; color: var(--ink-soft);
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      .sinopse-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+
+      /* ---- Em breve na estante ---- */
+      .soon-card {
+        background: var(--bg-raise); border: 1px dashed var(--line); border-radius: 18px;
+        overflow: hidden; display: flex; flex-direction: column;
+      }
+      .soon-info { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 0; flex: 1; }
+      .soon-badge {
+        align-self: flex-start; margin: 0 0 9px; font-size: .66rem; font-weight: 700;
+        letter-spacing: .07em; text-transform: uppercase;
+        background: var(--hl); color: var(--hl-ink);
+        border-radius: 99px; padding: 3px 8px;
+      }
+      .soon-info h3 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: 1.24rem; line-height: 1.12; margin: 0 0 3px;
+      }
+      .soon-author { margin: 0 0 8px; font-size: .84rem; line-height: 1.4; color: var(--ink-soft); }
+      .soon-when { margin: auto 0 0; font-size: .8rem; font-weight: 600; color: var(--ink); }
+
+      /* ---- Salvar/restaurar progresso ---- */
+      .progress-box { margin: 30px 0 0; max-width: 62ch; }
+      .progress-box h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: 1.25rem; line-height: 1.15; margin: 0 0 6px;
+      }
+      .progress-box p { margin: 0 0 12px; font-size: .92rem; line-height: 1.55; color: var(--ink-soft); }
+      .progress-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .progress-btn {
+        font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+        background: transparent; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 12px; padding: 9px 14px; min-height: 44px;
+      }
+      .progress-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .progress-status { margin: 10px 0 0; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
+      .progress-status:empty { display: none; }
       .book-meta { margin: 0 0 9px; font-size: .8rem; font-weight: 600; color: var(--ink); }
       .book-card .track { margin-bottom: 8px; }
       .book-prog { margin: 0 0 11px; font-size: .82rem; line-height: 1.45; color: var(--ink-soft); }
@@ -660,7 +704,9 @@
                 <p class="book-status">Livro completo</p>
                 <h2>O Cortiço</h2>
                 <p class="book-author">Aluísio Azevedo · 1890</p>
-                <p class="book-desc">A vida num cortiço do Rio de Janeiro do século XIX: João Romão, Bertoleza e a ambição que vai engolindo todo mundo ao redor.</p>
+                <p class="book-credit">Fonte do texto: Project Gutenberg · edição em inglês: A Brazilian Tenement, tradução de Harry W. Brown (1926)</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>A vida num cortiço do Rio de Janeiro do século XIX: João Romão, Bertoleza e a ambição que vai engolindo todo mundo ao redor.</p>
                 <p class="book-meta" id="corticoMeta">113 partes · 9 h 46 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de O Cortiço">
                   <button type="button" data-set-lang="pt" data-book="o-cortico" aria-pressed="true">Português</button>
@@ -679,7 +725,9 @@
                 <p class="book-status">Livro completo</p>
                 <h2>Dom Casmurro</h2>
                 <p class="book-author">Machado de Assis · 1899</p>
-                <p class="book-desc">Bentinho reconta a vida inteira: o seminário, o amor por Capitu, o amigo Escobar — e a dúvida sobre a traição que o atormenta até a velhice.</p>
+                <p class="book-credit">Fonte do texto: Project Gutenberg #55752 · 1ª edição 1899</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Bentinho reconta a vida inteira: o seminário, o amor por Capitu, o amigo Escobar — e a dúvida sobre a traição que o atormenta até a velhice.</p>
                 <p class="book-meta">91 partes · 8 h 29 min de narração</p>
                 <button class="lang-other-btn" type="button" data-other-lang="dom-casmurro">Outros idiomas</button>
                 <div class="track"><div id="dcBar" style="width:0%"></div></div>
@@ -694,7 +742,9 @@
                 <p class="book-status">Livro completo</p>
                 <h2>Iracema</h2>
                 <p class="book-author">José de Alencar · 1865</p>
-                <p class="book-desc">Iracema, a virgem dos lábios de mel, e o guerreiro branco Martim: o amor que nasce entre dois mundos nas terras do Ceará — e o filho que nasce dele.</p>
+                <p class="book-credit">Fonte do texto: Project Gutenberg #67740 · edição de 1890</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Iracema, a virgem dos lábios de mel, e o guerreiro branco Martim: o amor que nasce entre dois mundos nas terras do Ceará — e o filho que nasce dele.</p>
                 <p class="book-meta">38 partes · 3 h 39 min de narração</p>
                 <button class="lang-other-btn" type="button" data-other-lang="iracema">Outros idiomas</button>
                 <div class="track"><div id="irBar" style="width:0%"></div></div>
@@ -710,7 +760,8 @@
                 <h2>Memórias Póstumas de Brás Cubas</h2>
                 <p class="book-author">Machado de Assis · 1881</p>
                 <p class="book-credit">Fonte do texto: Project Gutenberg #54829 · 1ª edição 1881</p>
-                <p class="book-desc">Um defunto autor conta a própria vida com ironia e franqueza: a infância mimada, os amores, a ambição — e o balanço final de quem já não deve nada a ninguém.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Um defunto autor conta a própria vida com ironia e franqueza: a infância mimada, os amores, a ambição — e o balanço final de quem já não deve nada a ninguém.</p>
                 <p class="book-meta">88 partes · 7 h 53 min de narração</p>
                 <button class="lang-other-btn" type="button" data-other-lang="bras-cubas">Outros idiomas</button>
                 <div class="track"><div id="bcBar" style="width:0%"></div></div>
@@ -724,7 +775,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance russo</h2>
-              <span class="genre-count">2 livros</span>
+              <span class="genre-count">3 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="noites brancas fiódor dostoievski dostoiévski white nights noches blancas">
@@ -733,8 +784,9 @@
                 <p class="book-status">Livro completo</p>
                 <h2>Noites Brancas</h2>
                 <p class="book-author">Fiódor Dostoiévski · 1848 · tradução de Carlos Loures</p>
-                <p class="book-credit">Digitalização: Site O Dialético (www.odialetico.hpg.ig.com.br) · edição eBooksBrasil</p>
-                <p class="book-desc">Um sonhador solitário conhece Nástenka junto a um canal de São Petersburgo, nas noites de verão em que a cidade não escurece.</p>
+                <p class="book-credit">Digitalização: Site O Dialético (www.odialetico.hpg.ig.com.br) · edição eBooksBrasil · inglês: tradução de Constance Garnett (Project Gutenberg #36034) · espanhol: edição do Projeto Aldus</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Um sonhador solitário conhece Nástenka junto a um canal de São Petersburgo, nas noites de verão em que a cidade não escurece.</p>
                 <p class="book-meta" id="nbMeta">29 partes · 2 h 27 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Noites Brancas">
                   <button type="button" data-set-lang="pt" data-book="noites-brancas" aria-pressed="true">Português</button>
@@ -755,7 +807,9 @@
                 <p class="book-status">Livro completo</p>
                 <h2>Gente Pobre</h2>
                 <p class="book-author">Fiódor Dostoiévski · 1846 · edição do Projeto Aldus</p>
-                <p class="book-desc">Makar Diévuchkin e Várienka trocam cartas de uma janela para a outra, em frente: o primeiro romance de Dostoiévski, contado só em cartas.</p>
+                <p class="book-credit">Edição do Projeto Aldus (InfoLivros) · inglês: tradução de Constance Garnett</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Makar Diévuchkin e Várienka trocam cartas de uma janela para a outra, em frente: o primeiro romance de Dostoiévski, contado só em cartas.</p>
                 <p class="book-meta" id="gpMeta">71 partes · 6 h 5 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Gente Pobre">
                   <button type="button" data-set-lang="pt" data-book="gente-pobre" aria-pressed="true">Português</button>
@@ -768,6 +822,27 @@
                 <p class="book-prog" id="gpProg"></p>
                 <p class="book-dl" id="gpDl" hidden></p>
                 <button class="open-btn" id="gpBtn" data-open-book="gente-pobre" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="a morte de ivan ilitch liev tolstói tolstoi the death of ivan ilyitch leo tolstoy">
+              <img class="cover" src="assets/ivan-ilitch-capa.webp" alt="Pintura de um juiz russo idoso e frágil sentado sozinho num apartamento elegante e frio de São Petersburgo, luz pálida de inverno nas janelas altas" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>A Morte de Ivan Ilitch</h2>
+                <p class="book-author">Liev Tolstói · 1886</p>
+                <p class="book-credit">Tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do russo · compartilhamento gratuito sem fins comerciais · inglês: tradução de Constance Garnett (1915), Project Gutenberg #79990</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Ivan Ilitch, juiz respeitado, adoece e vê a vida inteira passar: a carreira, o casamento, as conveniências — e a pergunta que não cala sobre se viveu do jeito certo.</p>
+                <p class="book-meta" id="iiMeta">30 partes · 3 h 7 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de A Morte de Ivan Ilitch">
+                  <button type="button" data-set-lang="pt" data-book="ivan-ilitch" aria-pressed="true">Português</button>
+                  <button type="button" data-set-lang="en" data-book="ivan-ilitch" aria-pressed="false">English</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="ivan-ilitch">Outros idiomas</button>
+                <div class="track"><div id="iiBar" style="width:0%"></div></div>
+                <p class="book-prog" id="iiProg"></p>
+                <p class="book-dl" id="iiDl" hidden></p>
+                <button class="open-btn" id="iiBtn" data-open-book="ivan-ilitch" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -784,7 +859,9 @@
                 <p class="book-status">Livro completo</p>
                 <h2>Frankenstein</h2>
                 <p class="book-author">Mary Shelley · 1818 · edição do Projeto Aldus</p>
-                <p class="book-desc">Victor Frankenstein monta uma criatura a partir de restos de cadáveres e foge do que criou: abandonada por todos, a criatura volta-se contra o próprio criador.</p>
+                <p class="book-credit">Edição do Projeto Aldus (InfoLivros) · inglês: Project Gutenberg #84 (edição de 1831)</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Victor Frankenstein monta uma criatura a partir de restos de cadáveres e foge do que criou: abandonada por todos, a criatura volta-se contra o próprio criador.</p>
                 <p class="book-meta" id="fkMeta">96 partes · 7 h 25 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Frankenstein">
                   <button type="button" data-set-lang="pt" data-book="frankenstein" aria-pressed="true">Português</button>
@@ -801,6 +878,67 @@
             </article>
             </div>
           </section>
+          <section class="genre">
+            <div class="genre-head">
+              <h2 class="genre-title">Infantil e juvenil</h2>
+              <span class="genre-count">1 livro</span>
+            </div>
+            <div class="shelf-grid">
+            <article class="book-card" data-search="o pequeno príncipe pequeno principe antoine de saint-exupéry saint exupery el principito">
+              <img class="cover" src="assets/pequeno-principe-capa.webp" alt="Pintura de um pequeno príncipe loiro de casaco verde e lenço ao vento num planetinha com uma rosa vermelha sob redoma de vidro e uma raposa ao lado, céu estrelado" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>O Pequeno Príncipe</h2>
+                <p class="book-author">Antoine de Saint-Exupéry · 1943</p>
+                <p class="book-credit">Tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do francês · compartilhamento gratuito sem fins comerciais · espanhol: tradução de Elejandría (elejandria.com), desde o francês</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Um piloto cai no deserto e conhece um principezinho vindo de um asteroide: a raposa, a rosa, o essencial que é invisível aos olhos.</p>
+                <p class="book-meta" id="ppMeta">20 partes · 1 h 44 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de O Pequeno Príncipe">
+                  <button type="button" data-set-lang="pt" data-book="pequeno-principe" aria-pressed="true">Português</button>
+                  <button type="button" data-set-lang="es-MX" data-book="pequeno-principe" aria-pressed="false">Español latino</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="pequeno-principe">Outros idiomas</button>
+                <div class="track"><div id="ppBar" style="width:0%"></div></div>
+                <p class="book-prog" id="ppProg"></p>
+                <p class="book-dl" id="ppDl" hidden></p>
+                <button class="open-btn" id="ppBtn" data-open-book="pequeno-principe" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            </div>
+          </section>
+          <section class="genre" id="shelfSoon">
+            <div class="genre-head">
+              <h2 class="genre-title">Em breve na estante</h2>
+              <span class="genre-count">3 livros a caminho</span>
+            </div>
+            <div class="shelf-grid">
+            <article class="soon-card">
+              <div class="soon-info">
+                <p class="soon-badge">Em breve</p>
+                <h3>Ética</h3>
+                <p class="soon-author">Baruch Spinoza</p>
+                <p class="soon-when">Em inglês, 18 de dezembro</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <div class="soon-info">
+                <p class="soon-badge">Em breve</p>
+                <h3>Meditações</h3>
+                <p class="soon-author">Marco Aurélio</p>
+                <p class="soon-when">23 de dezembro</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <div class="soon-info">
+                <p class="soon-badge">Em breve</p>
+                <h3>O Príncipe</h3>
+                <p class="soon-author">Nicolau Maquiavel</p>
+                <p class="soon-when">Em produção</p>
+              </div>
+            </article>
+            </div>
+          </section>
           <section class="genre state-shelf" id="shelfDone" hidden>
             <div class="genre-head">
               <h2 class="genre-title">Lidos/ouvidos</h2>
@@ -811,6 +949,16 @@
           </section>
           <p class="shelf-note">Todo livro novo que você pedir entra nesta mesma estante, como livro separado, com a própria página de leitura e o próprio progresso salvo. O texto e o áudio de cada livro carregam por fora, um por vez, então a estante continua leve mesmo quando tiver muitos livros.</p>
           <p class="shelf-dl-note" id="shelfDlNote" hidden></p>
+          <section class="progress-box" aria-labelledby="progressTitle">
+            <h2 id="progressTitle">Seu progresso, guardado com você</h2>
+            <p>O progresso de leitura, os marcadores e as prateleiras ficam salvos neste aparelho. Baixe uma cópia para se proteger se trocar de aparelho ou se a estante mudar de endereço um dia: é só restaurar o arquivo aqui. Nada sai do seu aparelho além do arquivo que você baixar.</p>
+            <div class="progress-actions">
+              <button class="progress-btn" id="progressExportBtn" type="button">Salvar meu progresso</button>
+              <button class="progress-btn" id="progressImportBtn" type="button">Restaurar progresso</button>
+              <input id="progressImportFile" type="file" accept="application/json,.json" hidden />
+            </div>
+            <p class="progress-status" id="progressStatus" role="status" aria-live="polite"></p>
+          </section>
         </div>
       </main>
     </div>
@@ -1215,6 +1363,48 @@
             endText: 'Fin del libro: has leído y escuchado Frankenstein entero, hasta la última parte.',
             shelfMeta: '106 partes · 7 h 56 min de narración'
           }
+        },
+        'ivan-ilitch': {
+          id: 'ivan-ilitch', parts: null, totalParts: 30,
+          saveKey: 'ivan-ilitch-progress-v1', prefix: 'https://archive.org/download/a-morte-de-ivan-ilitch-tolstoi-audiobook-pt-br/ivan-ilitch-parte-',
+          over: 'Ler ouvindo · Novela de 1886 · Domínio público',
+          title: 'A Morte de Ivan Ilitch',
+          authorName: 'Liev Tolstói', cover: 'assets/ivan-ilitch-capa.webp',
+          byline: 'de <strong>Liev Tolstói</strong> — tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do russo, compartilhamento gratuito sem fins comerciais · narração em voz masculina grave e fria, gerada por IA',
+          lede: 'Ivan Ilitch, juiz respeitado de São Petersburgo, adoece — e, entre a dor e as visitas de conveniência, começa a desconfiar de que a vida inteira, a carreira, o casamento, as aparências, foi vivida do jeito errado. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 30 partes, do anúncio da morte ao último capítulo.',
+          endText: 'Fim do livro — você leu e ouviu A Morte de Ivan Ilitch inteiro, até a última parte.',
+          cardPrefix: 'ii', shelfMeta: '30 partes · 3 h 7 min de narração', lang: 'pt', langs: ['pt', 'en'],
+          en: {
+            parts: null, totalParts: 33,
+            saveKey: 'ivan-ilitch-en-progress-v1', prefix: 'https://archive.org/download/the-death-of-ivan-ilyitch-tolstoy-audiobook-en/ivan-ilyitch-part-',
+            over: 'Read along · A novella from 1886 · Public domain',
+            title: 'The Death of Ivan Ilyitch',
+            byline: 'by <strong>Leo Tolstoy</strong> — translated by Constance Garnett (1915), Project Gutenberg #79990 · narration in a deep, cold male voice, generated by AI',
+            lede: 'Ivan Ilyitch, a respected judge in St. Petersburg, falls ill — and between the pain and the polite visits, he begins to suspect that his whole life, the career, the marriage, the appearances, was lived the wrong way. Press play and follow the text — the sentence being narrated is highlighted and the page scrolls on its own. The book is <strong>complete</strong>: all 33 parts, from the death notice to the final chapter.',
+            endText: 'The end — you have read and heard The Death of Ivan Ilyitch all the way through, to the very last part.',
+            shelfMeta: '33 parts · 2 h 55 min of narration'
+          }
+        },
+        'pequeno-principe': {
+          id: 'pequeno-principe', parts: null, totalParts: 20,
+          saveKey: 'pequeno-principe-progress-v1', prefix: 'https://archive.org/download/o-pequeno-principe-saint-exupery-audiobook-pt-br/pequeno-principe-parte-',
+          over: 'Ler ouvindo · Fábula de 1943 · Domínio público no Brasil',
+          title: 'O Pequeno Príncipe',
+          authorName: 'Antoine de Saint-Exupéry', cover: 'assets/pequeno-principe-capa.webp',
+          byline: 'de <strong>Antoine de Saint-Exupéry</strong> — tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do francês, compartilhamento gratuito sem fins comerciais · narração em voz masculina gentil e clara, gerada por IA',
+          lede: 'Um piloto cai no deserto do Saara e, ao amanhecer, ouve uma vozinha pedir: “Desenha-me um carneiro”. É o Pequeno Príncipe, vindo de um asteroide do tamanho de uma casa, com sua rosa, seus vulcões e suas perguntas. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 20 partes, da dedicatória ao último capítulo.',
+          endText: 'Fim do livro — você leu e ouviu O Pequeno Príncipe inteiro, até a última parte.',
+          cardPrefix: 'pp', shelfMeta: '20 partes · 1 h 44 min de narração', lang: 'pt', langs: ['pt', 'es-MX'],
+          'es-MX': {
+            parts: null, totalParts: 19,
+            saveKey: 'pequeno-principe-esmx-progress-v1', prefix: 'https://archive.org/download/el-principito-saint-exupery-audiobook-es-mx/el-principito-parte-',
+            over: 'Leer escuchando · Fábula de 1943 · Dominio público',
+            title: 'El Principito',
+            byline: 'de <strong>Antoine de Saint-Exupéry</strong> — traducción de Elejandría (elejandria.com), desde el francés · narración en voz masculina amable y clara, generada por IA · español de América Latina',
+            lede: 'Un piloto cae en el desierto del Sahara y, al amanecer, una vocecita le pide: «Dibújame un cordero». Es el Principito, llegado de un asteroide del tamaño de una casa, con su rosa, sus volcanes y sus preguntas. Pulsa el play y sigue el texto: la frase que se está narrando queda resaltada y la página se desplaza sola. El libro está <strong>completo</strong>: las 19 partes, de la dedicatoria al último capítulo.',
+            endText: 'Fin del libro: has leído y escuchado El Principito entero, hasta la última parte.',
+            shelfMeta: '19 partes · 1 h 30 min de narración'
+          }
         }
       };
       /* ---- Textos sob demanda ----
@@ -1611,13 +1801,21 @@
         var acc = base;
         p.paras.forEach(function (para) {
           var pel = document.createElement('p');
-          para.forEach(function (s) {
+          para.forEach(function (s, si) {
             var sp = document.createElement('span');
             sp.className = 's';
             sp.textContent = s;
             pel.appendChild(sp);
             pel.appendChild(document.createTextNode(' '));
-            var w = s.length + 6; // small pause weight between sentences
+            // Peso de tempo da frase: caracteres + pausas de pontuação.
+            // A narração pausa nas vírgulas e respira no fim de cada frase
+            // e de cada parágrafo; sem contar essas pausas, o destaque
+            // adiantava em relação à voz e o erro acumulava na parte.
+            var w = s.length + 7;
+            var commas = (s.match(/[,;:]/g) || []).length;
+            w += commas * 2.5;
+            if (/[.!?…]["'»”)]?$/.test(s.trim())) w += 3;
+            if (si === para.length - 1) w += 12; // pausa de parágrafo
             flat.push({ el: sp, start: acc, w: w });
             acc += w;
           });
@@ -1710,7 +1908,9 @@
         // acontece sozinha também em segundo plano.
         if (!audio.paused && cur < PARTS.length - 1) {
           var remaining = audio.duration - audio.currentTime;
-          if (remaining > 0 && remaining <= 0.6) loadPart(cur + 1, true);
+          // 0,18s: só o silêncio final da parte. Com 0,6s a última palavra
+          // era cortada (relato do Giam em Dom Casmurro, 12/12/2026).
+          if (remaining > 0 && remaining <= 0.18) loadPart(cur + 1, true);
         }
       });
       audio.addEventListener('loadedmetadata', function () {
@@ -1723,7 +1923,7 @@
         }
       });
       audio.addEventListener('seeked', function () { writeSaved(true); syncMediaState(); });
-      audio.addEventListener('play', function () { icoPlay.style.display = 'none'; icoPause.style.display = ''; userPaused = false; syncMediaState(); syncWakeLock(); });
+      audio.addEventListener('play', function () { icoPlay.style.display = 'none'; icoPause.style.display = ''; userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); });
       audio.addEventListener('pause', function () {
         releaseWakeLock();
         icoPlay.style.display = ''; icoPause.style.display = 'none'; writeSaved(true); syncMediaState();
@@ -1748,7 +1948,30 @@
       window.addEventListener('pagehide', function () { writeSaved(true); });
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden') writeSaved(true);
+        else if (audio.duration && !audio.paused) {
+          // Ao voltar para a aba, ressincroniza o destaque na hora, sem
+          // esperar o próximo timeupdate (que o sistema estrangula em
+          // segundo plano e fazia o texto parecer atrasado).
+          highlight(sentenceAt(audio.currentTime / audio.duration));
+          startSyncLoop();
+        }
       });
+
+      // Laço suave de sincronia: o timeupdate só dispara ~4x por segundo,
+      // o que faz o destaque andar aos trancos. Com a página visível e a
+      // narração tocando, requestAnimationFrame atualiza a cada quadro.
+      var syncRaf = null;
+      function syncTick() {
+        syncRaf = null;
+        if (audio.paused || audio.ended || document.visibilityState !== 'visible') return;
+        if (audio.duration && !seeking) {
+          highlight(sentenceAt(audio.currentTime / audio.duration));
+        }
+        syncRaf = requestAnimationFrame(syncTick);
+      }
+      function startSyncLoop() {
+        if (syncRaf === null && !audio.paused) syncRaf = requestAnimationFrame(syncTick);
+      }
 
       // ---- Tela acesa durante a leitura acompanhada: enquanto a narração
       // toca, o destaque do texto avança e a página rola sozinha — sem toque
@@ -2193,6 +2416,8 @@
         shelfProgress(BOOKS['iracema'], 'ir');
         shelfProgress(BOOKS['bras-cubas'], 'bc');
         shelfProgress(BOOKS['frankenstein'], 'fk');
+        shelfProgress(BOOKS['ivan-ilitch'], 'ii');
+        shelfProgress(BOOKS['pequeno-principe'], 'pp');
         renderShelves();
       }
 
@@ -2498,6 +2723,8 @@
           noted: 'Pedido anotado', close: 'Fechar',
           corticoNote: 'O espanhol não está nos planos — e não é atraso: não existe tradução de O Cortiço em espanhol em domínio público. A única conhecida, “El conventillo” (1943), nunca foi digitalizada e segue protegida por direitos, então não há versão em espanhol para a estante usar.',
           dcNote: 'Por enquanto este livro só tem a versão em português: não há tradução dele em domínio público em outros idiomas para a estante usar.',
+          ivanNote: 'O espanhol ainda não entrou: não achamos uma tradução livre confirmada de A Morte de Ivan Ilitch em espanhol. Está nos planos — quando aparecer uma tradução em domínio público ou liberada com crédito, ela entra na estante.',
+          ppNote: 'O francês e o inglês ainda estão protegidos por direitos autorais, então não entram por enquanto. O espanhol europeu está nos planos, ao lado do latino que já está na estante.',
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
         },
         en: {
@@ -2507,6 +2734,8 @@
           noted: 'Request saved', close: 'Close',
           corticoNote: 'Spanish is not planned — and it is not a delay: there is no public-domain Spanish translation of O Cortiço. The only known one, “El conventillo” (1943), was never digitized and is still under copyright, so there is no Spanish version for this shelf to use.',
           dcNote: 'For now this book only has the Portuguese version: there is no public-domain translation of it in other languages for this shelf to use.',
+          ivanNote: 'Spanish is not here yet: we have not found a confirmed free Spanish translation of The Death of Ivan Ilyitch. It is in the plans — when a public-domain or credit-released translation turns up, it will join the shelf.',
+          ppNote: 'French and English are still under copyright, so they cannot join yet. European Spanish is in the plans, alongside the Latin American Spanish already on the shelf.',
           fullNote: 'This book already has every version this shelf offers: Portuguese, English and Spanish (Latin American and European), each with its own text, narration and progress.'
         },
         es: {
@@ -2516,6 +2745,8 @@
           noted: 'Pedido anotado', close: 'Cerrar',
           corticoNote: 'El español no está en los planes, y no es un retraso: no existe una traducción de O Cortiço al español en dominio público. La única conocida, «El conventillo» (1943), nunca fue digitalizada y sigue protegida por derechos, así que no hay versión en español para esta estantería.',
           dcNote: 'Por ahora este libro solo tiene la versión en portugués: no hay una traducción suya en dominio público en otros idiomas para esta estantería.',
+          ivanNote: 'El español todavía no está: no encontramos una traducción libre confirmada de La muerte de Iván Ilich al español. Está en los planes: cuando aparezca una traducción en dominio público o liberada con crédito, entrará en la estantería.',
+          ppNote: 'El francés y el inglés todavía están protegidos por derechos de autor, así que no pueden entrar por ahora. El español europeo está en los planes, junto al latino que ya está en la estantería.',
           fullNote: 'Este libro ya tiene todas las versiones que ofrece esta estantería: portugués, inglés y español (latino y europeo), cada una con su texto, su narración y su progreso.'
         }
       };
@@ -2547,6 +2778,8 @@
         document.getElementById('langAvailList').textContent = avail.map(function (l) { return LANG_NAMES[l] || l; }).join(' · ');
         var note = '';
         if (bookId === 'o-cortico') note = m.corticoNote;
+        else if (bookId === 'ivan-ilitch') note = m.ivanNote;
+        else if (bookId === 'pequeno-principe') note = m.ppNote;
         else if (bookId === 'dom-casmurro' || bookId === 'iracema' || bookId === 'bras-cubas') note = m.dcNote;
         else if (avail.length >= 4) note = m.fullNote;
         var noteEl = document.getElementById('langNote');
@@ -2560,6 +2793,7 @@
         var candidates = ['en', 'es-MX', 'es-ES', 'it', 'fr', 'de'].filter(function (l) {
           if (avail.indexOf(l) >= 0) return false;
           if (bookId === 'o-cortico' && (l === 'es-MX' || l === 'es-ES')) return false;
+          if (bookId === 'pequeno-principe' && (l === 'en' || l === 'fr')) return false;
           return true;
         });
         var pedidos = langPedidos();
@@ -2798,6 +3032,8 @@
             if (show) anyVisible = true;
           });
           document.querySelectorAll('section.genre').forEach(function (sec) {
+            // "Em breve" fica fora da busca: some enquanto busca, volta ao limpar
+            if (sec.id === 'shelfSoon') { sec.style.display = words.length ? 'none' : ''; return; }
             var any = false;
             sec.querySelectorAll('.book-card').forEach(function (c) {
               if (c.style.display !== 'none') any = true;
@@ -3162,7 +3398,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp' };
         function variantFor(book) {
           var lang = 'pt';
           try {
@@ -3277,6 +3513,102 @@
           if (s !== lastSig) { lastSig = s; if (!dl.running) refreshPanel(); }
         }, 1500);
         refreshAll();
+      })();
+    </script>
+
+    <script>
+      /* Sinopse atrás de clique nos cartões + salvar/restaurar progresso.
+         A delegação no document faz o botão funcionar também quando o
+         cartão muda de prateleira (Lendo/Quero ler/Lidos). */
+      (function () {
+        document.addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('[data-sinopse-btn]') : null;
+          if (!btn) return;
+          var info = btn.closest('.book-info');
+          var desc = info ? info.querySelector('.book-desc') : null;
+          if (!desc) return;
+          var show = desc.hidden;
+          desc.hidden = !show;
+          btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
+
+        /* Chaves do site no localStorage: progresso por livro/idioma
+           (*-progress-v1), idioma escolhido por livro (*-lang-v1),
+           marcadores (estante-marks-v1-*), prateleiras de estado
+           (estante-estado-v1), tema (estante-tema-v1) e pedidos de
+           idioma (estante-lang-pedidos-v1). */
+        function isShelfKey(k) {
+          return /-progress-v1$/.test(k) || /-lang-v1$/.test(k) ||
+            k.indexOf('estante-marks-v1-') === 0 ||
+            k === 'estante-estado-v1' || k === 'estante-tema-v1' ||
+            k === 'estante-lang-pedidos-v1';
+        }
+        var status = document.getElementById('progressStatus');
+        function say(msg) { if (status) status.textContent = msg; }
+
+        var exportBtn = document.getElementById('progressExportBtn');
+        if (exportBtn) exportBtn.addEventListener('click', function () {
+          var data = {};
+          try {
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && isShelfKey(k)) data[k] = localStorage.getItem(k);
+            }
+          } catch (e) {}
+          var payload = {
+            app: 'estante-aberta', kind: 'progresso', version: 1,
+            savedAt: new Date().toISOString(), data: data
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'estante-aberta-progresso.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          say('Arquivo de progresso baixado. Guarde ele num lugar seguro.');
+        });
+
+        var importBtn = document.getElementById('progressImportBtn');
+        var importFile = document.getElementById('progressImportFile');
+        if (importBtn && importFile) {
+          importBtn.addEventListener('click', function () { importFile.click(); });
+          importFile.addEventListener('change', function () {
+            var f = importFile.files && importFile.files[0];
+            importFile.value = '';
+            if (!f) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              var payload;
+              try { payload = JSON.parse(String(reader.result || '')); }
+              catch (e) { say('Esse arquivo não parece ser o progresso da estante. Nada foi alterado.'); return; }
+              var data = payload && payload.data;
+              if (!payload || payload.app !== 'estante-aberta' || !data || typeof data !== 'object' || Array.isArray(data)) {
+                say('Esse arquivo não parece ser o progresso da estante. Nada foi alterado.');
+                return;
+              }
+              var keys = Object.keys(data).filter(function (k) {
+                return isShelfKey(k) && typeof data[k] === 'string';
+              });
+              if (!keys.length) {
+                say('Não encontrei progresso da estante nesse arquivo. Nada foi alterado.');
+                return;
+              }
+              try {
+                keys.forEach(function (k) { localStorage.setItem(k, data[k]); });
+              } catch (e) {
+                say('Não consegui restaurar o progresso neste aparelho. Nada foi alterado.');
+                return;
+              }
+              say('Progresso restaurado. Recarregando a estante…');
+              setTimeout(function () { window.location.reload(); }, 600);
+            };
+            reader.onerror = function () { say('Não consegui ler esse arquivo. Nada foi alterado.'); };
+            reader.readAsText(f);
+          });
+        }
       })();
     </script>
 
