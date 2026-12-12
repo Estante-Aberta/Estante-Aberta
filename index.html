@@ -2257,10 +2257,16 @@
       var TOTAL_PARTS = 113;
 
       var audio = document.getElementById('audio');
-      // elemento invisível que pré-carrega a próxima parte enquanto a atual
-      // toca: na virada, o áudio novo já está na mão e começa na hora
-      var preloader = new Audio();
-      preloader.preload = 'auto';
+      // Pré-carga da próxima parte: o arquivo seguinte é baixado por fetch
+      // enquanto a parte atual toca e guardado como blob no aparelho; na
+      // virada, o player toca esse blob e a próxima parte começa na hora.
+      // (O método antigo, um segundo elemento de áudio com preload, não
+      // funcionava: o archive.org responde com redirecionamento 302 e sem
+      // Cache-Control, então na virada o player principal buscava o arquivo
+      // na rede do zero e a sequência parava por alguns segundos.)
+      var nextPartBlob = null;   // { file, url } da próxima parte já baixada
+      var nextPartFetch = null;  // { file, controller } download em andamento
+      var blobFromPrefetch = false; // a fonte atual veio dessa pré-carga
       var textEl = document.getElementById('text');
       var partSel = document.getElementById('partSel');
       var playBtn = document.getElementById('playBtn');
@@ -2515,6 +2521,31 @@
           if (i === 0) clearSaved();
         }
         partSel.value = i;
+        // A fonte do áudio entra ANTES de desenhar o texto da parte: assim
+        // o carregamento (e o play) começa enquanto as frases são montadas,
+        // e não depois. Se a parte foi pré-carregada, toca o blob já no
+        // aparelho, sem rede nenhuma na virada.
+        resetLoadRecovery();
+        blobFromPrefetch = false;
+        var partFile = fileFor(p.n);
+        if (nextPartBlob && nextPartBlob.file === partFile) {
+          blobUrl = nextPartBlob.url;
+          nextPartBlob = null;
+          viaBlob = true;
+          blobFromPrefetch = true;
+          audio.src = blobUrl;
+        } else {
+          if (nextPartBlob) {
+            try { URL.revokeObjectURL(nextPartBlob.url); } catch (e) {}
+            nextPartBlob = null;
+          }
+          audio.src = partFile;
+        }
+        hideAudioErr();
+        armLoadWatchdog();
+        audio.playbackRate = parseFloat(document.getElementById('speedSel').value);
+        if (autoplay && pendingSeek === null) tryPlay();
+        schedulePreload(i);
         curSent = -1;
         selectedSent = -1;
         flat = [];
@@ -2574,18 +2605,12 @@
           document.getElementById('endMsg').textContent = ui().endPart(p.n);
         }
 
-        resetLoadRecovery();
-        audio.src = fileFor(p.n);
         var dl = document.getElementById('dlPart');
         if (dl) {
           dl.setAttribute('href', fileFor(p.n));
           dl.setAttribute('download', (BOOK.prefix + pad(p.n) + '.mp3').split('/').pop());
         }
-        hideAudioErr();
-        armLoadWatchdog();
-        schedulePreload(i);
         updateMediaSession();
-        audio.playbackRate = parseFloat(document.getElementById('speedSel').value);
         seek.value = 0; tCur.textContent = '0:00'; tDur.textContent = fmt(p.dur);
         if (pendingSeek !== null) {
           tCur.textContent = fmt(pendingSeek);
@@ -2595,7 +2620,6 @@
         if (lpReset) delete lpReset.dataset.live;
         paintPlayerChrome();
         paintPillProgress();
-        if (autoplay && pendingSeek === null) { tryPlay(); }
         window.scrollTo({ top: 0 });
       }
 
@@ -2664,6 +2688,8 @@
           // 0,18s: só o silêncio final da parte. Com 0,6s a última palavra
           // era cortada (relato de leitura em Dom Casmurro, 12/12/2026).
           if (remaining > 0 && remaining <= 0.18) loadPart(cur + 1, true);
+          // faltando pouco para acabar, garante a próxima parte no aparelho
+          else if (remaining <= 75) maybePrefetchNext(cur);
         }
       });
       audio.addEventListener('loadedmetadata', function () {
@@ -2677,7 +2703,7 @@
         }
       });
       audio.addEventListener('seeked', function () { writeSaved(true); syncMediaState(); });
-      audio.addEventListener('play', function () { paintPlayIcons(); userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); });
+      audio.addEventListener('play', function () { paintPlayIcons(); userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); schedulePreload(cur); });
       audio.addEventListener('pause', function () {
         releaseWakeLock();
         paintPlayIcons(); writeSaved(true); syncMediaState();
@@ -2721,6 +2747,13 @@
         if (audio.duration && !seeking) {
           highlight(sentenceAt(audio.currentTime / audio.duration));
           paintPillProgress();
+          // o timeupdate só dispara ~4x/s e podia perder a janelinha de
+          // 0,18s do avanço antecipado; aqui, a cada quadro, não perde
+          var remaining = audio.duration - audio.currentTime;
+          if (remaining > 0 && remaining <= 0.18 && cur < PARTS.length - 1) {
+            loadPart(cur + 1, true);
+            return;
+          }
         }
         syncRaf = requestAnimationFrame(syncTick);
       }
@@ -2867,6 +2900,7 @@
           if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }
           blobUrl = URL.createObjectURL(b);
           viaBlob = true;
+          blobFromPrefetch = false;
           hideAudioErr();
           audio.src = blobUrl;
           if (t > 0) { pendingSeek = t; pendingPlay = wantPlay; }
@@ -2883,6 +2917,13 @@
       audio.addEventListener('playing', function () { disarmLoadWatchdog(); hideAudioErr(); });
       audio.addEventListener('error', function () {
         if (currentView !== 'reader' || !audio.getAttribute('src')) return;
+        // Blob da pré-carga falhou (raro): volta ao streaming direto.
+        if (viaBlob && blobFromPrefetch && !blobAttempted) {
+          blobAttempted = true;
+          blobFromPrefetch = false;
+          reloadCurrentPart();
+          return;
+        }
         // Falhou até pelo caminho reserva: mostra o aviso de uma vez.
         if (viaBlob) { disarmLoadWatchdog(); showAudioErr(); return; }
         // Primeira falha do streaming direto: recarrega a parte uma vez.
@@ -2910,25 +2951,63 @@
         reloadCurrentPart();
       });
 
-      // ---- Pré-carga da próxima parte: espera a parte atual começar de
-      // verdade e só busca a seguinte alguns segundos depois. Buscar as
-      // duas ao mesmo tempo fazia a próxima disputar a rede com a atual —
-      // no navegador de dentro do app, essa disputa podia deixar a parte
-      // atual sem carregar, e o play não reproduzia nada. ----
+      // ---- Pré-carga da próxima parte: alguns segundos depois de a parte
+      // atual começar a tocar, a seguinte é baixada inteira por fetch
+      // (prioridade baixa, para não disputar a rede com o streaming atual)
+      // e guardada como blob. Só a próxima parte, nunca o livro inteiro;
+      // quem está com economia de dados ou rede 2G não pré-carrega nada.
+      // Se a parte já foi baixada para ouvir sem internet, o fetch é
+      // atendido pelo cache do aparelho. O blob não entra no cache de
+      // downloads: é só memória, descartado ao trocar de livro/idioma. ----
       var preloadTimer = null;
+      function dataSaverOn() {
+        var c = navigator.connection;
+        return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
+      }
       function schedulePreload(i) {
         if (preloadTimer !== null) { clearTimeout(preloadTimer); preloadTimer = null; }
-        if (i >= PARTS.length - 1) {
-          try { preloader.removeAttribute('src'); preloader.load(); } catch (e) {}
-          return;
+        var nextFile = (i < PARTS.length - 1) ? fileFor(PARTS[i + 1].n) : null;
+        // download ou blob de outra parte/livro não serve mais: descarta
+        if (nextPartFetch && nextPartFetch.file !== nextFile) {
+          if (nextPartFetch.controller) { try { nextPartFetch.controller.abort(); } catch (e) {} }
+          nextPartFetch = null;
         }
+        if (nextPartBlob && nextPartBlob.file !== nextFile) {
+          try { URL.revokeObjectURL(nextPartBlob.url); } catch (e) {}
+          nextPartBlob = null;
+        }
+        if (!nextFile || nextPartBlob || nextPartFetch) return;
         preloadTimer = setTimeout(function () {
           preloadTimer = null;
+          maybePrefetchNext(i);
+        }, 8000);
+      }
+      function maybePrefetchNext(i) {
+        if (currentView !== 'reader' || cur !== i || readOnly) return;
+        if (i >= PARTS.length - 1) return;
+        var file = fileFor(PARTS[i + 1].n);
+        if (nextPartBlob && nextPartBlob.file === file) return;
+        if (nextPartFetch && nextPartFetch.file === file) return;
+        // nem apertou o play ainda: não gasta a rede à toa (o evento play
+        // e o timeupdate perto do fim chamam de novo)
+        if (audio.paused && !playWanted) return;
+        if (dataSaverOn()) return;
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        nextPartFetch = { file: file, controller: ctrl };
+        var opts = { priority: 'low' };
+        if (ctrl) opts.signal = ctrl.signal;
+        fetch(file, opts).then(function (r) {
+          if (!r || !r.ok) throw new Error('sem resposta do arquivo');
+          return r.blob();
+        }).then(function (b) {
+          if (nextPartFetch && nextPartFetch.file === file) nextPartFetch = null;
+          // já virou de parte ou saiu do leitor: descarta, sem guardar
           if (currentView !== 'reader' || cur !== i) return;
-          // nem apertou o play ainda: não gasta a rede à toa
-          if (audio.paused && !audio.currentTime) return;
-          try { preloader.src = fileFor(PARTS[i + 1].n); preloader.load(); } catch (e) {}
-        }, 5000);
+          if (nextPartBlob) { try { URL.revokeObjectURL(nextPartBlob.url); } catch (e) {} }
+          nextPartBlob = { file: file, url: URL.createObjectURL(b) };
+        }).catch(function () {
+          if (nextPartFetch && nextPartFetch.file === file) nextPartFetch = null;
+        });
       }
 
       function updateMediaSession() {
