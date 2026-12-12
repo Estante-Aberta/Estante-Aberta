@@ -267,10 +267,10 @@
         line-height: 1.78; max-width: 68ch;
       }
       #text p { margin: 0 0 1.15em; }
-      #text .s { border-radius: 4px; padding: 1px 2px; margin: 0 -2px; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+      #text .s { border-radius: 4px; padding: 1px 2px; margin: 0 -2px; cursor: pointer; transition: background-color .08s ease, color .08s ease; }
       #text .s:hover { background: color-mix(in srgb, var(--hl) 45%, transparent); }
       #text .s.done { color: var(--read); }
-      #text .s.now { background: var(--hl); color: var(--hl-ink); }
+      #text .s.now { background-color: var(--hl); color: var(--hl-ink); background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-position: bottom left; background-size: var(--p, 0%) 3px; }
       /* Glossário: palavra difícil/arcaica com sublinhado pontilhado leve;
          o toque abre o significado sem sair da leitura nem pausar o áudio. */
       #text .gloss {
@@ -1338,6 +1338,11 @@
           <button type="button" data-set-lang="it" aria-pressed="false">Italiano</button>
         </span>
         <button class="tbtn" id="otherLangBtn" type="button">Outros idiomas</button>
+        <span class="fontctl" role="group" id="syncCtl" aria-label="Ajuste da sincronia do texto">
+          <button id="syncDown" type="button" aria-label="Atrasar o destaque">−</button>
+          <button id="syncVal" type="button" title="Toque para voltar ao ajuste padrão">Sincronia</button>
+          <button id="syncUp" type="button" aria-label="Adiantar o destaque">+</button>
+        </span>
         <span class="fontctl" role="group" aria-label="Tamanho da letra">
           <button id="fontDown" type="button" aria-label="Diminuir a letra">A−</button>
           <button id="fontUp" type="button" aria-label="Aumentar a letra">A+</button>
@@ -2066,7 +2071,7 @@
           nowPart: function (n, total) { return 'Parte ' + n + ' de ' + total; },
           endPart: function (n) { return 'Fim da parte ' + n + '.'; },
           docTitle: function (t) { return t + ' — ler ouvindo'; },
-          partLabel: 'Parte', follow: 'Acompanhar o texto', speed: 'Velocidade', options: 'Opções',
+          partLabel: 'Parte', follow: 'Acompanhar o texto', speed: 'Velocidade', options: 'Opções', syncAdj: 'Sincronia', syncAdjLabel: 'Ajuste da sincronia do texto', syncDown: 'Atrasar o destaque', syncUp: 'Adiantar o destaque', syncReset: 'Toque para voltar ao ajuste padrão',
           nextPart: 'Ouvir a próxima parte →',
           resumeKicker: 'Continuar de onde parou', resumeReset: 'Começar do começo',
           resumeTitle: function (n, t, dur) { return 'Parte ' + n + ' — você parou aos ' + t + ' de ' + dur; },
@@ -2112,7 +2117,7 @@
           nowPart: function (n, total) { return 'Part ' + n + ' of ' + total; },
           endPart: function (n) { return 'End of part ' + n + '.'; },
           docTitle: function (t) { return t + ' — read and listen'; },
-          partLabel: 'Part', follow: 'Follow the text', speed: 'Speed', options: 'Options',
+          partLabel: 'Part', follow: 'Follow the text', speed: 'Speed', options: 'Options', syncAdj: 'Sync', syncAdjLabel: 'Text sync adjustment', syncDown: 'Delay the highlight', syncUp: 'Advance the highlight', syncReset: 'Tap to reset to the default adjustment',
           nextPart: 'Listen to the next part →',
           resumeKicker: 'Pick up where you left off', resumeReset: 'Start from the beginning',
           resumeTitle: function (n, t, dur) { return 'Part ' + n + ' — you stopped at ' + t + ' of ' + dur; },
@@ -2158,7 +2163,7 @@
           nowPart: function (n, total) { return 'Parte ' + n + ' de ' + total; },
           endPart: function (n) { return 'Fin de la parte ' + n + '.'; },
           docTitle: function (t) { return t + ' — leer escuchando'; },
-          partLabel: 'Parte', follow: 'Seguir el texto', speed: 'Velocidad', options: 'Opciones',
+          partLabel: 'Parte', follow: 'Seguir el texto', speed: 'Velocidad', options: 'Opciones', syncAdj: 'Sincronía', syncAdjLabel: 'Ajuste de la sincronía del texto', syncDown: 'Retrasar el resaltado', syncUp: 'Adelantar el resaltado', syncReset: 'Toca para volver al ajuste predeterminado',
           nextPart: 'Escuchar la parte siguiente →',
           resumeKicker: 'Seguir donde ibas', resumeReset: 'Empezar desde el principio',
           resumeTitle: function (n, t, dur) { return 'Parte ' + n + ': ibas por ' + t + ' de ' + dur; },
@@ -2204,7 +2209,7 @@
           nowPart: function (n, total) { return 'Parte ' + n + ' di ' + total; },
           endPart: function (n) { return 'Fine della parte ' + n + '.'; },
           docTitle: function (t) { return t + ' — leggere ascoltando'; },
-          partLabel: 'Parte', follow: 'Seguire il testo', speed: 'Velocità', options: 'Opzioni',
+          partLabel: 'Parte', follow: 'Seguire il testo', speed: 'Velocità', options: 'Opzioni', syncAdj: 'Sincronia', syncAdjLabel: 'Regolazione della sincronia del testo', syncDown: 'Ritarda l’evidenziazione', syncUp: 'Anticipa l’evidenziazione', syncReset: 'Tocca per tornare alla regolazione predefinita',
           nextPart: 'Ascoltare la parte successiva →',
           resumeKicker: 'Riprendere da dove eri', resumeReset: 'Ricominciare dall’inizio',
           resumeTitle: function (n, t, dur) { return 'Parte ' + n + ': eri a ' + t + ' di ' + dur; },
@@ -2392,6 +2397,7 @@
         document.getElementById('partLabel').textContent = u.partLabel;
         var optsBtnEl = document.getElementById('optsBtn');
         if (optsBtnEl) { optsBtnEl.setAttribute('aria-label', u.options); optsBtnEl.title = u.options; }
+        if (typeof paintSyncCtl === 'function') paintSyncCtl();
         document.getElementById('followBtn').textContent = u.follow;
         document.getElementById('speedLabel').textContent = u.speed;
         document.getElementById('nextBtn2').textContent = readOnly ? u.nextPartRead : u.nextPart;
@@ -2584,6 +2590,10 @@
             var w = s.length + 7;
             var commas = (s.match(/[,;:]/g) || []).length;
             w += commas * 2.5;
+            // reticências e travessão de diálogo têm pausa longa na voz
+            w += (s.match(/\.\.\.|…/g) || []).length * 5;
+            if (/^\s*[—–-]\s/.test(s)) w += 3;
+            if (/[?!]["'»”)]?$/.test(s.trim())) w += 2;
             if (/[.!?…]["'»”)]?$/.test(s.trim())) w += 3;
             if (si === para.length - 1) w += 12; // pausa de parágrafo
             flat.push({ el: sp, start: acc, w: w, text: s });
@@ -2623,6 +2633,45 @@
         window.scrollTo({ top: 0 });
       }
 
+      // Sincronia: o modelo de pesos acerta as fronteiras das frases
+      // (medido nos MP3: erro médio ~0,1s), mas o destaque trocava
+      // exatamente quando a voz começava a frase — somando a pausa
+      // anterior, a transição de cor e a rolagem suave, parecia
+      // atrasado. O destaque agora entra 0,45s antes (durante a pausa
+      // entre frases), mais o ajuste fino da pessoa, salvo no aparelho.
+      var SYNC_KEY = 'estante-sincronia-v1';
+      var syncOffset = 0;
+      try { syncOffset = Math.max(-2, Math.min(2, parseFloat(localStorage.getItem(SYNC_KEY)) || 0)); } catch (e) {}
+      function syncTime() {
+        return Math.max(0, audio.currentTime + 0.45 + syncOffset);
+      }
+      function paintSyncCtl() {
+        var v = document.getElementById('syncVal');
+        if (!v) return;
+        var u = ui();
+        v.textContent = u.syncAdj + (syncOffset ? ' ' + (syncOffset > 0 ? '+' : '') + syncOffset.toFixed(2).replace('.', ',') + 's' : '');
+        document.getElementById('syncCtl').setAttribute('aria-label', u.syncAdjLabel);
+        document.getElementById('syncDown').setAttribute('aria-label', u.syncDown);
+        document.getElementById('syncUp').setAttribute('aria-label', u.syncUp);
+        v.title = u.syncReset;
+      }
+      function setSyncOffset(v) {
+        syncOffset = Math.max(-2, Math.min(2, Math.round(v * 4) / 4));
+        try { localStorage.setItem(SYNC_KEY, String(syncOffset)); } catch (e) {}
+        paintSyncCtl();
+        if (audio.duration && flat.length) { curSent = -1; highlight(sentenceAt(syncTime() / audio.duration)); }
+      }
+      document.getElementById('syncDown').addEventListener('click', function () { setSyncOffset(syncOffset - 0.25); });
+      document.getElementById('syncUp').addEventListener('click', function () { setSyncOffset(syncOffset + 0.25); });
+      document.getElementById('syncVal').addEventListener('click', function () { setSyncOffset(0); });
+      function paintSentenceProgress() {
+        var rec = flat[curSent];
+        if (!rec || !audio.duration || !flat.total) return;
+        var target = syncTime() / audio.duration * flat.total;
+        var frac = Math.max(0, Math.min(1, (target - rec.start) / rec.w));
+        rec.el.style.setProperty('--p', Math.round(frac * 100) + '%');
+      }
+
       function sentenceAt(frac) {
         var target = frac * flat.total;
         var lo = 0, hi = flat.length - 1, ans = 0;
@@ -2645,7 +2694,15 @@
         rec.el.classList.add('now');
         rec.el.classList.remove('done');
         if (follow && !audio.paused && readerMode !== 'listen') {
-          rec.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          // só rola quando a frase sai da zona confortável da tela:
+          // rolar a cada frase fazia a página perseguir a voz com
+          // atraso, mesmo com o destaque no tempo certo
+          var r = rec.el.getBoundingClientRect();
+          var vh = window.innerHeight || 600;
+          if (r.top < vh * 0.22 || r.bottom > vh * 0.78) {
+            var far = r.top < -vh || r.top > vh * 2;
+            rec.el.scrollIntoView({ block: 'center', behavior: far ? 'auto' : 'smooth' });
+          }
         }
       }
 
@@ -2676,7 +2733,8 @@
         seek.value = Math.round(audio.currentTime / audio.duration * 1000);
         tCur.textContent = fmt(audio.currentTime);
         paintPillProgress();
-        highlight(sentenceAt(audio.currentTime / audio.duration));
+        highlight(sentenceAt(syncTime() / audio.duration));
+        paintSentenceProgress();
         writeSaved(false);
         // Avanço antecipado de parte: troca para a próxima um instante ANTES
         // de a atual terminar, sem a reprodução chegar a parar. Com a tela
@@ -2732,7 +2790,7 @@
           // Ao voltar para a aba, ressincroniza o destaque na hora, sem
           // esperar o próximo timeupdate (que o sistema estrangula em
           // segundo plano e fazia o texto parecer atrasado).
-          highlight(sentenceAt(audio.currentTime / audio.duration));
+          highlight(sentenceAt(syncTime() / audio.duration));
           startSyncLoop();
         }
       });
@@ -2745,7 +2803,8 @@
         syncRaf = null;
         if (audio.paused || audio.ended || document.visibilityState !== 'visible') return;
         if (audio.duration && !seeking) {
-          highlight(sentenceAt(audio.currentTime / audio.duration));
+          highlight(sentenceAt(syncTime() / audio.duration));
+          paintSentenceProgress();
           paintPillProgress();
           // o timeupdate só dispara ~4x/s e podia perder a janelinha de
           // 0,18s do avanço antecipado; aqui, a cada quadro, não perde
@@ -3136,7 +3195,7 @@
         if (audio.duration) {
           audio.currentTime = seek.value / 1000 * audio.duration;
           curSent = -1;
-          var idx = sentenceAt(audio.currentTime / audio.duration);
+          var idx = sentenceAt(syncTime() / audio.duration);
           flat.forEach(function (r, j) { r.el.classList.toggle('done', j < idx); r.el.classList.remove('now'); });
           highlight(idx);
         }
@@ -3845,7 +3904,7 @@
       function sentenceToMark() {
         if (selectedSent >= 0 && flat[selectedSent]) return selectedSent;
         if (curSent >= 0 && flat[curSent]) return curSent;
-        if (audio.duration && flat.length) return sentenceAt(audio.currentTime / audio.duration);
+        if (audio.duration && flat.length) return sentenceAt(syncTime() / audio.duration);
         return flat.length ? 0 : -1;
       }
       function renderMarks() {
@@ -4517,7 +4576,8 @@
             k === 'estante-estado-v1' || k === 'estante-tema-v1' ||
             k === 'estante-lang-pedidos-v1' || k === 'estante-so-ler-v1' ||
             k === 'estante-modo-leitura-v1' ||
-            k === 'estante-glossario-v1';
+            k === 'estante-glossario-v1' ||
+            k === 'estante-sincronia-v1';
         }
         var status = document.getElementById('progressStatus');
         function say(msg) { if (status) status.textContent = msg; }
