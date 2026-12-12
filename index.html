@@ -259,6 +259,31 @@
       #text .s:hover { background: color-mix(in srgb, var(--hl) 45%, transparent); }
       #text .s.done { color: var(--read); }
       #text .s.now { background: var(--hl); color: var(--hl-ink); }
+      /* Glossário: palavra difícil/arcaica com sublinhado pontilhado leve;
+         o toque abre o significado sem sair da leitura nem pausar o áudio. */
+      #text .gloss {
+        text-decoration: underline dotted;
+        text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+        text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+        cursor: help; border-radius: 3px;
+      }
+      #text .s.now .gloss { text-decoration-color: color-mix(in srgb, var(--hl-ink) 65%, transparent); }
+      #text .gloss:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .gloss-pop {
+        position: absolute; z-index: 30; max-width: min(320px, calc(100vw - 24px));
+        background: var(--bg-raise); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: var(--shadow); padding: 12px 38px 12px 14px;
+        font-family: "Archivo", system-ui, sans-serif; font-size: .95rem; line-height: 1.45;
+      }
+      .gloss-pop[hidden] { display: none; }
+      .gloss-pop strong { display: block; font-family: "Newsreader", Georgia, serif; font-size: 1.08rem; margin-bottom: 2px; }
+      .gloss-pop .gloss-close {
+        position: absolute; top: 4px; right: 4px; width: 32px; height: 32px;
+        border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 1.05rem; cursor: pointer; line-height: 1;
+      }
+      .gloss-pop .gloss-close:focus-visible { outline: 3px solid var(--hl); outline-offset: 1px; }
       .endmark {
         margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line);
         display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
@@ -1150,6 +1175,7 @@
         <label for="partSel" id="partLabel">Parte</label>
         <select id="partSel" aria-label="Escolher parte do livro"></select>
         <button class="tbtn" id="followBtn" aria-pressed="true" type="button">Acompanhar o texto</button>
+        <button class="tbtn" id="glossBtn" aria-pressed="true" type="button" hidden title="Sublinhar palavras difíceis e mostrar o significado ao tocar">Glossário</button>
         <button class="tbtn" id="markBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span id="markBtnLabel">Marcar trecho</span>
@@ -1211,6 +1237,11 @@
           <p id="partMeta">–</p>
         </div>
         <article id="text" aria-label="Texto da parte atual"></article>
+        <div class="gloss-pop" id="glossPop" role="dialog" aria-label="Significado da palavra" hidden>
+          <strong id="glossWord"></strong>
+          <span id="glossMeaning"></span>
+          <button class="gloss-close" id="glossClose" type="button" aria-label="Fechar significado">×</button>
+        </div>
         <div class="endmark">
           <p id="endMsg">Fim desta parte.</p>
           <button class="tbtn" id="nextBtn2" type="button">Ouvir a próxima parte →</button>
@@ -1411,7 +1442,8 @@
           authorName: 'Machado de Assis', cover: 'assets/dom-casmurro-capa.webp',
           byline: 'de <strong>Machado de Assis</strong> — narração em voz masculina grave e rouca, gerada por IA',
           lede: 'Bentinho resolve contar a própria vida para atar as duas pontas: o seminário, o amor por Capitu, o amigo Escobar — e a dúvida que nunca mais o largou. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. Se quiser adiantar, toque em qualquer frase para ouvir a partir dela.',
-          endText: 'Fim do livro — você leu e ouviu Dom Casmurro inteiro, até a última parte.'
+          endText: 'Fim do livro — você leu e ouviu Dom Casmurro inteiro, até a última parte.',
+          glossario: 'assets/livros/dom-casmurro-glossario.js'
         },
         'iracema': {
           id: 'iracema', parts: null, totalParts: 38,
@@ -1564,6 +1596,47 @@
         };
         el.onerror = fail;
         document.head.appendChild(el);
+      }
+
+      /* ---- Glossário sob demanda ----
+         Livro que declara `glossario` no catálogo ganha palavras difíceis
+         sublinhadas no leitor; o arquivo (assets/livros/<livro>-glossario.js)
+         baixa junto com o texto, só ao abrir aquele livro, e entrega o mapa
+         palavra → significado chamando window.__estanteGlossario. Se falhar,
+         o livro abre do mesmo jeito, só sem as marcações. Por enquanto só
+         Dom Casmurro tem; a arquitetura é a mesma para os próximos. */
+      var glossCache = {};
+      window.__estanteGlossario = function (id, mapa) {
+        if (id && mapa) glossCache[id] = mapa;
+      };
+      function ensureGlossario(book, cb) {
+        if (!book.glossario || glossCache[book.id]) { cb(); return; }
+        var el = document.createElement('script');
+        el.src = book.glossario;
+        var settled = false;
+        var timer = setTimeout(function () { done(); }, 15000);
+        function done() {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (el.parentNode) el.parentNode.removeChild(el);
+          cb();
+        }
+        el.onload = done;
+        el.onerror = done;
+        document.head.appendChild(el);
+      }
+      var GLOSS_KEY = 'estante-glossario-v1';
+      var glossOn = true;
+      try { glossOn = localStorage.getItem(GLOSS_KEY) !== '0'; } catch (e) {}
+      function glossMapa() {
+        return (glossOn && BOOK.glossario) ? (glossCache[BOOK.id] || null) : null;
+      }
+      function paintGlossBtn() {
+        var b = document.getElementById('glossBtn');
+        if (!b) return;
+        b.hidden = !(BOOK.glossario && glossCache[BOOK.id]);
+        b.setAttribute('aria-pressed', glossOn ? 'true' : 'false');
       }
 
       // ---- Idiomas: Noites Brancas e Gente Pobre têm português, inglês e
@@ -1874,9 +1947,94 @@
         document.getElementById('noteCancel').textContent = u.noteCancel;
         renderMarks();
         paintLangToggles();
+        paintGlossBtn();
       }
 
+      /* Monta o texto de uma frase dentro do span dela, sublinhando a
+         primeira ocorrência de cada verbete do glossário na parte (seen
+         guarda os significados já marcados). Sem glossário ou com ele
+         desligado, é só o texto puro, como sempre foi. */
+      function renderSentence(sp, text, seen) {
+        sp.textContent = '';
+        var mapa = glossMapa();
+        if (!mapa) { sp.textContent = text; return; }
+        var re = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+        var last = 0, m;
+        while ((m = re.exec(text)) !== null) {
+          var palavra = m[0];
+          var sig = mapa[palavra.toLowerCase()];
+          if (!sig || seen[sig]) continue;
+          seen[sig] = true;
+          if (m.index > last) sp.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var g = document.createElement('span');
+          g.className = 'gloss';
+          g.textContent = palavra;
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('role', 'button');
+          g.setAttribute('aria-label', palavra + ': ' + sig);
+          g.setAttribute('data-palavra', palavra);
+          g.setAttribute('data-significado', sig);
+          sp.appendChild(g);
+          last = m.index + palavra.length;
+        }
+        if (last < text.length) sp.appendChild(document.createTextNode(text.slice(last)));
+        if (!sp.firstChild) sp.textContent = text;
+      }
+      // Remonta as marcações da parte aberta (ligar/desligar o glossário)
+      // sem mexer no áudio, na posição nem no destaque da frase atual.
+      function refreshGlossMarks() {
+        closeGlossPop();
+        var seen = {};
+        flat.forEach(function (r) { if (r.text) renderSentence(r.el, r.text, seen); });
+      }
+
+      /* Balão do significado: abre perto da palavra, sem pausar o áudio e
+         sem sair da leitura; fecha no X, tocando fora, com Esc ou ao trocar
+         de parte/livro. Posição em coordenadas do documento, para rolar
+         junto com o texto enquanto a página acompanha a narração. */
+      var glossPop = document.getElementById('glossPop');
+      var glossAnchor = null;
+      function openGlossPop(g) {
+        glossAnchor = g;
+        document.getElementById('glossWord').textContent = g.getAttribute('data-palavra');
+        document.getElementById('glossMeaning').textContent = g.getAttribute('data-significado');
+        glossPop.hidden = false;
+        var r = g.getBoundingClientRect();
+        var pw = glossPop.offsetWidth, ph = glossPop.offsetHeight;
+        var x = r.left + window.pageXOffset + r.width / 2 - pw / 2;
+        x = Math.max(12 + window.pageXOffset,
+          Math.min(x, window.pageXOffset + document.documentElement.clientWidth - pw - 12));
+        var y = r.bottom + window.pageYOffset + 8;
+        // sem espaço embaixo (perto do player), abre acima da palavra
+        if (r.bottom + ph + 16 > window.innerHeight - 120) {
+          y = r.top + window.pageYOffset - ph - 8;
+        }
+        glossPop.style.left = x + 'px';
+        glossPop.style.top = Math.max(8, y) + 'px';
+      }
+      function closeGlossPop(refocus) {
+        if (!glossPop || glossPop.hidden) return;
+        glossPop.hidden = true;
+        if (refocus && glossAnchor && glossAnchor.focus) glossAnchor.focus();
+        glossAnchor = null;
+      }
+      document.getElementById('glossClose').addEventListener('click', function () {
+        closeGlossPop(true);
+      });
+      document.addEventListener('click', function (e) {
+        if (glossPop.hidden) return;
+        if (e.target.closest && (e.target.closest('.gloss') || e.target.closest('#glossPop'))) return;
+        closeGlossPop();
+      });
+      document.getElementById('glossBtn').addEventListener('click', function () {
+        glossOn = !glossOn;
+        try { localStorage.setItem(GLOSS_KEY, glossOn ? '1' : '0'); } catch (e) {}
+        paintGlossBtn();
+        refreshGlossMarks();
+      });
+
       function loadPart(i, autoplay, startAt) {
+        closeGlossPop();
         cur = i;
         userPaused = !autoplay;
         pendingSeek = (typeof startAt === 'number' && startAt > 0) ? startAt : null;
@@ -1899,15 +2057,16 @@
         document.getElementById('nowPart').textContent =
           ui().nowPart(p.n, PARTS.length);
 
+        var glossSeen = {};
         if (p.header) {
           var h = document.createElement('p');
           h.className = 'spoken-head';
           var hs = document.createElement('span');
           hs.className = 's';
-          hs.textContent = p.header;
+          renderSentence(hs, p.header, glossSeen);
           h.appendChild(hs);
           textEl.appendChild(h);
-          flat.push({ el: hs, start: 0, w: p.header.length + 14 });
+          flat.push({ el: hs, start: 0, w: p.header.length + 14, text: p.header });
         }
         var base = flat.length ? flat[0].w : 0;
         var acc = base;
@@ -1916,7 +2075,7 @@
           para.forEach(function (s, si) {
             var sp = document.createElement('span');
             sp.className = 's';
-            sp.textContent = s;
+            renderSentence(sp, s, glossSeen);
             pel.appendChild(sp);
             pel.appendChild(document.createTextNode(' '));
             // Peso de tempo da frase: caracteres + pausas de pontuação.
@@ -1928,7 +2087,7 @@
             w += commas * 2.5;
             if (/[.!?…]["'»”)]?$/.test(s.trim())) w += 3;
             if (si === para.length - 1) w += 12; // pausa de parágrafo
-            flat.push({ el: sp, start: acc, w: w });
+            flat.push({ el: sp, start: acc, w: w, text: s });
             acc += w;
           });
           textEl.appendChild(pel);
@@ -1995,6 +2154,15 @@
       }
 
       textEl.addEventListener('click', function (e) {
+        // palavra do glossário tem prioridade: abre o significado sem
+        // pular o áudio e sem pausar a narração
+        var g = e.target.closest ? e.target.closest('.gloss') : null;
+        if (g) {
+          e.stopPropagation();
+          if (glossAnchor === g && !glossPop.hidden) closeGlossPop();
+          else openGlossPop(g);
+          return;
+        }
         var t = e.target;
         if (!t.classList || !t.classList.contains('s')) return;
         var idx = flat.findIndex(function (r) { return r.el === t; });
@@ -2416,7 +2584,17 @@
 
       document.addEventListener('keydown', function (e) {
         if (currentView !== 'reader') return;
-        if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+        if (e.code === 'Escape' && !glossPop.hidden) { closeGlossPop(true); return; }
+        // Enter/Espaço numa palavra do glossário abre o significado,
+        // em vez de pausar/tocar a narração
+        if (e.target.classList && e.target.classList.contains('gloss') &&
+            (e.code === 'Enter' || e.code === 'Space')) {
+          e.preventDefault();
+          if (glossAnchor === e.target && !glossPop.hidden) closeGlossPop();
+          else openGlossPop(e.target);
+          return;
+        }
+        if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
         if (e.code === 'Space') { e.preventDefault(); if (audio.paused) { userPaused = false; tryPlay(); } else { userPaused = true; audio.pause(); } }
         if (e.code === 'ArrowRight') audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
         if (e.code === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 15);
@@ -2708,14 +2886,23 @@
         readerReady = false;
         playerBar.hidden = true;
         showBookLoading(false);
-        ensureParts(BOOK, BOOK.lang || 'pt', loadRetries, function (ok) {
+        // texto e glossário (quando o livro tem) baixam em paralelo;
+        // o glossário nunca segura a abertura: se falhar, abre sem ele
+        var pending = 2, textOk = false;
+        function step() {
+          if (--pending > 0) return;
           if (token !== loadToken || currentView !== 'reader') return;
-          if (!ok) { showBookLoading(true); return; }
+          if (!textOk) { showBookLoading(true); return; }
           loadRetries = 0;
           hideBookLoading();
           loadBookIntoReader();
           playerBar.hidden = false;
+        }
+        ensureParts(BOOK, BOOK.lang || 'pt', loadRetries, function (ok) {
+          textOk = ok;
+          step();
         });
+        ensureGlossario(BOOK, step);
       }
       document.getElementById('bookLoadRetry').addEventListener('click', function () {
         loadRetries++;
@@ -2799,6 +2986,7 @@
         window.scrollTo({ top: 0 });
       }
       function showShelf(skipHash) {
+        closeGlossPop();
         restoreDetails();
         loadToken++; // cancela qualquer texto ainda a caminho
         hideBookLoading();
