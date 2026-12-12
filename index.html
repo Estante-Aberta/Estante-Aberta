@@ -500,14 +500,6 @@
         margin: 0; font-size: .8rem; line-height: 1.35; color: var(--ink-soft);
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
-      .soon-cover-temp {
-        width: 100%; aspect-ratio: 1; border-radius: 12px;
-        border: 1px dashed var(--line); background: var(--card, #f3ead9);
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        text-align: center; padding: 14px; gap: 6px; box-sizing: border-box;
-      }
-      .soon-cover-temp .t { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 1.15rem; line-height: 1.2; }
-      .soon-cover-temp .a { font-size: .8rem; color: var(--ink-soft); }
       .soon-when { margin: 3px 0 0; font-size: .78rem; font-weight: 600; color: var(--ink); }
 
       /* ---- Salvar/restaurar progresso ---- */
@@ -1130,10 +1122,7 @@
               </div>
             </article>
             <article class="soon-card">
-              <div class="soon-cover-temp" role="img" aria-label="Capa provisória de O Ateneu, de Raul Pompeia">
-                <span class="t">O Ateneu</span>
-                <span class="a">Raul Pompeia</span>
-              </div>
+              <img class="cover" src="assets/ateneu-capa.webp" alt="Pintura de um menino de uniforme escolar do século XIX, de costas, diante da fachada imponente de um internato brasileiro antigo, em luz melancólica de fim de tarde" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>O Ateneu</h3>
