@@ -500,6 +500,14 @@
         margin: 0; font-size: .8rem; line-height: 1.35; color: var(--ink-soft);
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
+      .soon-cover-temp {
+        width: 100%; aspect-ratio: 1; border-radius: 12px;
+        border: 1px dashed var(--line); background: var(--card, #f3ead9);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 14px; gap: 6px; box-sizing: border-box;
+      }
+      .soon-cover-temp .t { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 1.15rem; line-height: 1.2; }
+      .soon-cover-temp .a { font-size: .8rem; color: var(--ink-soft); }
       .soon-when { margin: 3px 0 0; font-size: .78rem; font-weight: 600; color: var(--ink); }
 
       /* ---- Salvar/restaurar progresso ---- */
@@ -1008,21 +1016,44 @@
             </article>
             </div>
           </section>
+          <section class="genre">
+            <div class="genre-head">
+              <h2 class="genre-title">Filosofia e política</h2>
+              <span class="genre-count">1 livro</span>
+            </div>
+            <div class="shelf-grid">
+            <article class="book-card" data-search="o príncipe principe nicolau maquiavel niccolo machiavelli il principe the prince el príncipe filosofia política poder">
+              <img class="cover" src="assets/principe-capa.webp" alt="Pintura de um príncipe renascentista italiano de perfil, com traje do século XVI e uma cidade italiana ao fundo ao entardecer" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>O Príncipe</h2>
+                <p class="book-author">Nicolau Maquiavel · 1532</p>
+                <p class="book-credit">Tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do italiano · compartilhamento gratuito sem fins comerciais · italiano: texto original, edição Einaudi a cura di Luigi Firpo (1961), via Liber Liber · inglês: tradução de Luigi Ricci, Project Gutenberg · espanhol: tradução de 1854</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Escrito em 1513 e publicado em 1532, o tratado de Maquiavel sobre como conquistar e manter o poder: virtude e fortuna, armas próprias e mercenárias, ser amado ou temido — o livro que fundou a ciência política moderna.</p>
+                <p class="book-meta" id="prMeta">51 partes · 3 h 6 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de O Príncipe">
+                  <button type="button" data-set-lang="pt" data-book="o-principe" aria-pressed="true">Português</button>
+                  <button type="button" data-set-lang="it" data-book="o-principe" aria-pressed="false">Italiano</button>
+                  <button type="button" data-set-lang="en" data-book="o-principe" aria-pressed="false">English</button>
+                  <button type="button" data-set-lang="es-MX" data-book="o-principe" aria-pressed="false">Español latino</button>
+                  <button type="button" data-set-lang="es-ES" data-book="o-principe" aria-pressed="false">Español europeo</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="o-principe">Outros idiomas</button>
+                <div class="track"><div id="prBar" style="width:0%"></div></div>
+                <p class="book-prog" id="prProg"></p>
+                <p class="book-dl" id="prDl" hidden></p>
+                <button class="open-btn" id="prBtn" data-open-book="o-principe" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            </div>
+          </section>
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
               <span class="genre-count">10 livros a caminho</span>
             </div>
             <div class="shelf-grid">
-            <article class="soon-card">
-              <img class="cover" src="assets/principe-capa.webp" alt="Pintura de um príncipe renascentista italiano de perfil, com traje do século XVI e uma cidade italiana ao fundo ao entardecer" loading="lazy">
-              <p class="soon-badge">Em produção</p>
-              <div class="soon-info">
-                <h3>O Príncipe</h3>
-                <p class="soon-author">Nicolau Maquiavel</p>
-                <p class="soon-when">Em produção</p>
-              </div>
-            </article>
             <article class="soon-card">
               <img class="cover" src="assets/etica-capa.webp" alt="Pintura de Baruch Spinoza polindo lentes à luz de vela numa oficina humilde do século XVII" loading="lazy">
               <p class="soon-badge">18 de dezembro</p>
@@ -1096,6 +1127,17 @@
               <div class="soon-info">
                 <h3>O Retrato de Dorian Gray</h3>
                 <p class="soon-author">Oscar Wilde</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <div class="soon-cover-temp" role="img" aria-label="Capa provisória de O Ateneu, de Raul Pompeia">
+                <span class="t">O Ateneu</span>
+                <span class="a">Raul Pompeia</span>
+              </div>
+              <p class="soon-badge">Em breve</p>
+              <div class="soon-info">
+                <h3>O Ateneu</h3>
+                <p class="soon-author">Raul Pompeia</p>
               </div>
             </article>
             </div>
@@ -1231,6 +1273,7 @@
           <button type="button" data-set-lang="en" aria-pressed="false">English</button>
           <button type="button" data-set-lang="es-MX" aria-pressed="false">Español latino</button>
           <button type="button" data-set-lang="es-ES" aria-pressed="false">Español europeo</button>
+          <button type="button" data-set-lang="it" aria-pressed="false">Italiano</button>
         </span>
         <button class="tbtn" id="otherLangBtn" type="button">Outros idiomas</button>
         <span class="spacer"></span>
@@ -1601,6 +1644,58 @@
             endText: 'Fin del libro: has leído y escuchado El Principito entero, hasta la última parte.',
             shelfMeta: '19 partes · 1 h 30 min de narración'
           }
+        },
+        'o-principe': {
+          id: 'o-principe', parts: null, totalParts: 51,
+          glossario: 'assets/livros/o-principe-glossario.js',
+          saveKey: 'o-principe-progress-v1', prefix: 'https://archive.org/download/o-principe-maquiavel-audiobook-pt-br/o-principe-parte-',
+          over: 'Ler ouvindo · Tratado de 1532 · Domínio público',
+          title: 'O Príncipe',
+          authorName: 'Nicolau Maquiavel', cover: 'assets/principe-capa.webp',
+          byline: 'de <strong>Nicolau Maquiavel</strong> — tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do italiano, compartilhamento gratuito sem fins comerciais · narração em voz masculina grave e firme, gerada por IA',
+          lede: 'Escrito em 1513, no exílio, e publicado em 1532: Maquiavel explica a Lourenço de Médici como os principados são conquistados, mantidos e perdidos — virtude e fortuna, armas próprias e mercenárias, ser amado ou temido. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 51 partes, da dedicatória à exortação final.',
+          endText: 'Fim do livro — você leu e ouviu O Príncipe inteiro, até a última parte.',
+          cardPrefix: 'pr', shelfMeta: '51 partes · 3 h 6 min de narração', lang: 'pt', langs: ['pt', 'it', 'en', 'es-MX', 'es-ES'],
+          it: {
+            parts: null, totalParts: 43,
+            saveKey: 'o-principe-it-progress-v1', prefix: 'https://archive.org/download/il-principe-machiavelli-audiobook-it/il-principe-parte-',
+            over: 'Leggere ascoltando · Trattato del 1532 · Dominio pubblico',
+            title: 'Il Principe',
+            byline: 'di <strong>Niccolò Machiavelli</strong> — testo originale, edizione Einaudi a cura di Luigi Firpo (1961), via Liber Liber · narrazione in voce maschile grave e ferma, generata da IA',
+            lede: 'Scritto nel 1513, in esilio, e pubblicato nel 1532: Machiavelli spiega a Lorenzo de’ Medici come i principati si acquistano, si mantengono e si perdono — virtù e fortuna, armi proprie e mercenarie, essere amato o temuto. Premi play e segui il testo: la frase narrata viene evidenziata e la pagina scorre da sola. Il libro è <strong>completo</strong>: le 43 parti, dalla dedica all’esortazione finale.',
+            endText: 'Fine del libro: hai letto e ascoltato Il Principe per intero, fino all’ultima parte.',
+            shelfMeta: '43 parti · 2 h 59 min di narrazione'
+          },
+          en: {
+            parts: null, totalParts: 48,
+            saveKey: 'o-principe-en-progress-v1', prefix: 'https://archive.org/download/the-prince-machiavelli-audiobook-en/the-prince-part-',
+            over: 'Read along · A treatise from 1532 · Public domain',
+            title: 'The Prince',
+            byline: 'by <strong>Niccolò Machiavelli</strong> — translated by Luigi Ricci, Project Gutenberg · narration in a deep, firm male voice, generated by AI',
+            lede: 'Written in 1513, in exile, and published in 1532: Machiavelli tells Lorenzo de’ Medici how principalities are won, held and lost — virtue and fortune, one’s own arms and mercenaries, being loved or feared. Press play and follow the text — the sentence being narrated is highlighted and the page scrolls on its own. The book is <strong>complete</strong>: all 48 parts, from the dedication to the final exhortation.',
+            endText: 'The end — you have read and heard The Prince all the way through, to the very last part.',
+            shelfMeta: '48 parts · 2 h 46 min of narration'
+          },
+          'es-MX': {
+            parts: null, totalParts: 53,
+            saveKey: 'o-principe-esmx-progress-v1', prefix: 'https://archive.org/download/el-principe-maquiavelo-audiobook-es-mx/el-principe-parte-',
+            over: 'Leer escuchando · Tratado de 1532 · Dominio público',
+            title: 'El Príncipe',
+            byline: 'de <strong>Nicolás Maquiavelo</strong> — traducción española de 1854 · narración en voz masculina grave y firme, generada por IA · español de América Latina',
+            lede: 'Escrito en 1513, en el exilio, y publicado en 1532: Maquiavelo explica a Lorenzo de Médici cómo se conquistan, se mantienen y se pierden los principados: virtud y fortuna, armas propias y mercenarias, ser amado o temido. Pulsa el play y sigue el texto: la frase que se está narrando queda resaltada y la página se desplaza sola. El libro está <strong>completo</strong>: las 53 partes, de la dedicatoria a la exhortación final.',
+            endText: 'Fin del libro: has leído y escuchado El Príncipe entero, hasta la última parte.',
+            shelfMeta: '53 partes · 2 h 54 min de narración'
+          },
+          'es-ES': {
+            parts: null, totalParts: 53,
+            saveKey: 'o-principe-eses-progress-v1', prefix: 'https://archive.org/download/el-principe-maquiavelo-audiobook-es-es/el-principe-parte-',
+            over: 'Leer escuchando · Tratado de 1532 · Dominio público',
+            title: 'El Príncipe',
+            byline: 'de <strong>Nicolás Maquiavelo</strong> — traducción española de 1854 · narración en voz masculina grave y firme, generada por IA · español de España',
+            lede: 'Escrito en 1513, en el exilio, y publicado en 1532: Maquiavelo explica a Lorenzo de Médici cómo se conquistan, se mantienen y se pierden los principados: virtud y fortuna, armas propias y mercenarias, ser amado o temido. Pulsa el play y sigue el texto: la frase que se está narrando queda resaltada y la página se desplaza sola. El libro está <strong>completo</strong>: las 53 partes, de la dedicatoria a la exhortación final.',
+            endText: 'Fin del libro: has leído y escuchado El Príncipe entero, hasta la última parte.',
+            shelfMeta: '53 partes · 2 h 54 min de narración'
+          }
         }
       };
       /* ---- Textos sob demanda ----
@@ -1868,10 +1963,50 @@
           noteTitle: 'Marcar este pasaje', noteLabel: 'Tu nota (opcional)',
           notePlaceholder: 'Escribe una nota corta sobre este pasaje…',
           noteSave: 'Guardar marcador', noteCancel: 'Cancelar', marksClose: 'Cerrar'
+        },
+        it: {
+          covParts: function (n) { return n + ' parti · il libro completo, da leggere e ascoltare'; },
+          covTime: function (mins) { return (Math.floor(mins / 60) > 0 ? Math.floor(mins / 60) + ' h ' : '') + Math.floor(mins % 60) + ' min di narrazione in totale'; },
+          partOpt: function (n, dur, total) { return 'Parte ' + n + ' di ' + total + ' · ' + dur; },
+          partTitle: function (n) { return 'Parte ' + n; },
+          partMeta: function (dur, n, total) { return 'Narrazione di ' + dur + ' · parte ' + n + ' di ' + total + ' del libro'; },
+          nowPart: function (n, total) { return 'Parte ' + n + ' di ' + total; },
+          endPart: function (n) { return 'Fine della parte ' + n + '.'; },
+          docTitle: function (t) { return t + ' — leggere ascoltando'; },
+          partLabel: 'Parte', follow: 'Seguire il testo', speed: 'Velocità',
+          nextPart: 'Ascoltare la parte successiva →',
+          resumeKicker: 'Riprendere da dove eri', resumeReset: 'Ricominciare dall’inizio',
+          resumeTitle: function (n, t, dur) { return 'Parte ' + n + ': eri a ' + t + ' di ' + dur; },
+          resumeSub: function (left) { return 'Mancano ' + left + ' in questa parte. Il libro si è aperto proprio in quel punto: premi play per continuare da lì.'; },
+          resumeBtn: function (n, t) { return 'Ascoltare dalla parte ' + n + ' · ' + t; },
+          shelfProg: function (n, t, pct) { return 'Eri alla parte ' + n + ', a ' + t + ' (' + pct + '% del libro): il libro si apre proprio lì.'; },
+          continueBtn: function (n) { return 'Continuare · parte ' + n; },
+          openBtn: 'Aprire il libro',
+          markDone: 'Segnare come letto/ascoltato', doneMarked: '✓ Letto/ascoltato',
+          sleep: 'Sonno', sleepOff: 'Spento',
+          markBtn: 'Segnare il brano',
+          dlPart: 'Scaricare questa parte (MP3)',
+          audioErr: 'L’audio di questa parte non si è caricato. Controlla la connessione e riprova, oppure scarica la parte e ascoltala nel lettore del telefono.',
+          audioRetry: 'Riprovare',
+          bookLoading: 'Caricamento del testo del libro…',
+          bookLoadErr: 'Il testo di questo libro non si è caricato. Controlla la connessione e riprova: i tuoi progressi restano salvati su questo dispositivo.',
+          otherLang: 'Altre lingue',
+          readOnly: 'Solo leggere', listen: 'Ascoltare',
+          readOnlyTitle: 'Nascondere il lettore e restare solo con il testo',
+          listenTitle: 'Mostrare il lettore per ascoltare la narrazione',
+          nextPartRead: 'Leggere la parte successiva →',
+          marksBtn: function (n) { return 'Segnalibri' + (n ? ' (' + n + ')' : ''); },
+          marksTitle: 'I tuoi segnalibri in questo libro',
+          marksEmpty: 'Non hai ancora segnato nessun brano di questo libro. Tocca «Segnare il brano» per salvare la frase che stai ascoltando o leggendo.',
+          marksGo: 'Andare al brano', marksDel: 'Eliminare',
+          noteTitle: 'Segnare questo brano', noteLabel: 'La tua nota (facoltativa)',
+          notePlaceholder: 'Scrivi una breve nota su questo brano…',
+          noteSave: 'Salvare il segnalibro', noteCancel: 'Annullare', marksClose: 'Chiudere'
         }
       };
       function uiFor(lang) {
         if (lang === 'en') return UI.en;
+        if (lang === 'it') return UI.it;
         if (lang && lang.indexOf('es') === 0) return UI.es;
         return UI.pt;
       }
@@ -2819,6 +2954,7 @@
         shelfProgress(BOOKS['frankenstein'], 'fk');
         shelfProgress(BOOKS['ivan-ilitch'], 'ii');
         shelfProgress(BOOKS['pequeno-principe'], 'pp');
+        shelfProgress(BOOKS['o-principe'], 'pr');
         renderShelves();
       }
 
@@ -3189,7 +3325,8 @@
           dcNote: 'Por enquanto este livro só tem a versão em português: não há tradução dele em domínio público em outros idiomas para a estante usar.',
           ivanNote: 'O espanhol ainda não entrou: não achamos uma tradução livre confirmada de A Morte de Ivan Ilitch em espanhol. Está nos planos — quando aparecer uma tradução em domínio público ou liberada com crédito, ela entra na estante.',
           ppNote: 'O francês e o inglês ainda estão protegidos por direitos autorais, então não entram por enquanto. O espanhol europeu está nos planos, ao lado do latino que já está na estante.',
-          fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
+          fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
+          principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
         },
         en: {
           title: 'Other languages', avail: 'Available for this book',
@@ -3200,7 +3337,8 @@
           dcNote: 'For now this book only has the Portuguese version: there is no public-domain translation of it in other languages for this shelf to use.',
           ivanNote: 'Spanish is not here yet: we have not found a confirmed free Spanish translation of The Death of Ivan Ilyitch. It is in the plans — when a public-domain or credit-released translation turns up, it will join the shelf.',
           ppNote: 'French and English are still under copyright, so they cannot join yet. European Spanish is in the plans, alongside the Latin American Spanish already on the shelf.',
-          fullNote: 'This book already has every version this shelf offers: Portuguese, English and Spanish (Latin American and European), each with its own text, narration and progress.'
+          fullNote: 'This book already has every version this shelf offers: Portuguese, English and Spanish (Latin American and European), each with its own text, narration and progress.',
+          principeNote: 'This book has five versions on the shelf: Portuguese, Italian (Machiavelli’s original text), English and Spanish (Latin American and European), each with its own text, narration and progress.'
         },
         es: {
           title: 'Otros idiomas', avail: 'Disponible en este libro',
@@ -3211,7 +3349,15 @@
           dcNote: 'Por ahora este libro solo tiene la versión en portugués: no hay una traducción suya en dominio público en otros idiomas para esta estantería.',
           ivanNote: 'El español todavía no está: no encontramos una traducción libre confirmada de La muerte de Iván Ilich al español. Está en los planes: cuando aparezca una traducción en dominio público o liberada con crédito, entrará en la estantería.',
           ppNote: 'El francés y el inglés todavía están protegidos por derechos de autor, así que no pueden entrar por ahora. El español europeo está en los planes, junto al latino que ya está en la estantería.',
-          fullNote: 'Este libro ya tiene todas las versiones que ofrece esta estantería: portugués, inglés y español (latino y europeo), cada una con su texto, su narración y su progreso.'
+          fullNote: 'Este libro ya tiene todas las versiones que ofrece esta estantería: portugués, inglés y español (latino y europeo), cada una con su texto, su narración y su progreso.',
+          principeNote: 'Este libro tiene cinco versiones en la estantería: portugués, italiano (el texto original de Maquiavelo), inglés y español (latino y europeo), cada una con su texto, su narración y su progreso.'
+        },
+        it: {
+          title: 'Altre lingue', avail: 'Disponibile per questo libro',
+          req: 'Richiedere una lingua mancante',
+          hint: 'La richiesta resta salvata su questo dispositivo ed entra nella lista delle lingue richieste di questa libreria.',
+          noted: 'Richiesta salvata', close: 'Chiudere',
+          principeNote: 'Questo libro ha cinque versioni nella libreria: portoghese, italiano (il testo originale di Machiavelli), inglese e spagnolo (latinoamericano ed europeo), ciascuna con testo, narrazione e progressi propri.'
         }
       };
       function langPedidos() {
@@ -3234,6 +3380,7 @@
           var bl = BOOK.lang || 'pt';
           if (bl === 'en') m = LANGMOD.en;
           else if (bl.indexOf('es') === 0) m = LANGMOD.es;
+          else if (bl === 'it') m = LANGMOD.it;
         }
         var avail = bookLangs(book);
         document.getElementById('langModalTitle').textContent = m.title;
@@ -3244,6 +3391,7 @@
         if (bookId === 'o-cortico') note = m.corticoNote;
         else if (bookId === 'ivan-ilitch') note = m.ivanNote;
         else if (bookId === 'pequeno-principe') note = m.ppNote;
+        else if (bookId === 'o-principe') note = m.principeNote;
         else if (bookId === 'dom-casmurro' || bookId === 'iracema' || bookId === 'bras-cubas') note = m.dcNote;
         else if (avail.length >= 4) note = m.fullNote;
         var noteEl = document.getElementById('langNote');
@@ -3862,7 +4010,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr' };
         function variantFor(book) {
           var lang = 'pt';
           try {
