@@ -364,6 +364,58 @@
         .player .nowpart { display: none; }
         .pbtn .lbl { display: none; }
       }
+      /* ---- Pílula flutuante: player recolhido minimalista; o toque na
+         área de informações expande os controles completos ---- */
+      body.player-pill { padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      body.player-expanded { padding-bottom: calc(240px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .player { border-radius: 26px 26px 0 0; }
+      .pill-row { display: flex; align-items: center; gap: 10px; }
+      .pill-info {
+        flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px;
+        background: transparent; border: 0; color: var(--player-ink);
+        font: inherit; text-align: left; cursor: pointer; padding: 2px;
+        border-radius: 16px; min-height: 52px;
+      }
+      .pill-info:focus-visible, .pill-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .pill-cover { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex: none; background: rgba(255,255,255,.12); }
+      .pill-text { flex: 1; min-width: 0; }
+      .pill-title { display: block; font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pill-part { display: block; font-size: .8rem; color: var(--player-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pill-track { display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,.22); margin-top: 6px; overflow: hidden; }
+      .pill-track > span { display: block; height: 100%; width: 0%; background: var(--hl); border-radius: 2px; }
+      .pill-btn {
+        font: inherit; cursor: pointer; flex: none;
+        border: 1px solid rgba(255,255,255,.22); background: transparent;
+        color: var(--player-ink); border-radius: 50%;
+        width: 44px; height: 44px; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: .72rem; font-weight: 700;
+      }
+      .pill-btn.play { background: var(--hl); color: #221a05; border-color: var(--hl); width: 50px; height: 50px; }
+      .pill-btn svg { width: 20px; height: 20px; }
+      .player-full { margin-top: 10px; }
+      .player-full[hidden] { display: none !important; }
+      /* ---- Modo só ouvir: capa grande, texto escondido ---- */
+      .listen-view { padding: 26px 0 10px; text-align: center; scroll-margin-top: 76px; }
+      .listen-view[hidden] { display: none !important; }
+      .listen-cover {
+        width: min(62vw, 300px); aspect-ratio: 1; object-fit: cover;
+        border-radius: 18px; border: 1px solid var(--line);
+        box-shadow: var(--shadow); background: var(--bg-raise);
+      }
+      .listen-title {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.08; margin: 20px 0 6px;
+      }
+      .listen-author { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
+      .listen-part { margin: 8px 0 0; color: var(--ink-soft); font-size: .95rem; font-variant-numeric: tabular-nums; }
+      body.listen-only #readerMain, body.listen-only .marks-panel { display: none !important; }
+      .modectl { display: inline-flex; gap: 0; }
+      .modectl .tbtn { border-radius: 0; margin-left: -1px; }
+      .modectl .tbtn:first-child { margin-left: 0; }
+      .modectl .tbtn:first-child { border-radius: 10px 0 0 10px; }
+      .modectl .tbtn:last-child { border-radius: 0 10px 10px 0; }
+      .modectl .tbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
       /* ---- Estante (biblioteca) ---- */
       #readerView[hidden], #shelfView[hidden], .player[hidden] { display: none !important; }
@@ -1250,7 +1302,11 @@
         <select id="partSel" aria-label="Escolher parte do livro"></select>
         <button class="tbtn" id="followBtn" aria-pressed="true" type="button">Acompanhar o texto</button>
         <button class="tbtn" id="glossBtn" aria-pressed="true" type="button" hidden title="Sublinhar palavras difíceis e mostrar o significado ao tocar">Glossário</button>
-        <button class="tbtn" id="readOnlyBtn" aria-pressed="false" type="button" title="Esconder o player e ficar só com o texto">Só ler</button>
+        <span class="modectl" role="group" id="modeCtl" aria-label="Modo de leitura">
+          <button class="tbtn" id="modeBothBtn" aria-pressed="true" type="button" title="Ler acompanhando a narração">Ler e ouvir</button>
+          <button class="tbtn" id="readOnlyBtn" aria-pressed="false" type="button" title="Esconder o player e ficar só com o texto">Só ler</button>
+          <button class="tbtn" id="listenOnlyBtn" aria-pressed="false" type="button" title="Esconder o texto e ficar só com a narração">Só ouvir</button>
+        </span>
         <button class="tbtn" id="markBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span id="markBtnLabel">Marcar trecho</span>
@@ -1306,7 +1362,16 @@
       </div>
     </div>
 
-    <main>
+    <section class="listen-view" id="listenView" hidden aria-label="Modo só ouvir">
+      <div class="wrap">
+        <img class="listen-cover" id="listenCover" alt="" />
+        <h2 class="listen-title" id="listenTitle"></h2>
+        <p class="listen-author" id="listenAuthor"></p>
+        <p class="listen-part" id="listenPart"></p>
+      </div>
+    </section>
+
+    <main id="readerMain">
       <div class="wrap">
         <div class="part-head">
           <h2 id="partTitle">Parte 1</h2>
@@ -1345,6 +1410,23 @@
 
     <div class="player" id="playerBar" role="region" aria-label="Player de áudio" hidden>
       <div class="inner">
+        <div class="pill-row">
+          <button class="pill-info" id="pillToggle" type="button" aria-expanded="false" aria-controls="playerFull" aria-label="Mostrar os controles completos do player">
+            <img class="pill-cover" id="pillCover" alt="" />
+            <span class="pill-text">
+              <span class="pill-title" id="pillTitle"></span>
+              <span class="pill-part" id="pillPart"></span>
+              <span class="pill-track" aria-hidden="true"><span id="pillProgress"></span></span>
+            </span>
+          </button>
+          <button class="pill-btn" id="pillBack" type="button" aria-label="Voltar 30 segundos">−30</button>
+          <button class="pill-btn play" id="pillPlay" type="button" aria-label="Ouvir ou pausar">
+            <svg id="pillIcoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pillIcoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <button class="pill-btn" id="pillFwd" type="button" aria-label="Avançar 30 segundos">+30</button>
+        </div>
+        <div class="player-full" id="playerFull" hidden>
         <div class="seekrow">
           <span id="tCur">0:00</span>
           <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posição no áudio" />
@@ -1393,6 +1475,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 19h14v2H5z"/></svg>
             <span id="dlPartLabel">Baixar esta parte (MP3)</span>
           </a>
+        </div>
         </div>
       </div>
     </div>
@@ -1762,35 +1845,156 @@
         el.onerror = done;
         document.head.appendChild(el);
       }
-      /* ---- Modo só ler ----
-         Esconde o player e deixa a página só com o texto, para quem quer
-         ler sem a narração ocupando a tela. A preferência fica salva no
-         aparelho e vale para os próximos livros. */
+      /* ---- Modos de leitura: ler e ouvir (padrão), só ler (sem player,
+         página só com o texto) e só ouvir (capa grande, texto escondido).
+         A preferência fica salva no aparelho e vale para os próximos
+         livros. A chave antiga do só ler continua valendo na migração e
+         é mantida em sincronia para exportações antigas. */
       var READ_ONLY_KEY = 'estante-so-ler-v1';
-      var readOnly = false;
-      try { readOnly = localStorage.getItem(READ_ONLY_KEY) === '1'; } catch (e) {}
+      var MODE_KEY = 'estante-modo-leitura-v1';
+      var readerMode = 'both';
+      try {
+        var savedMode = localStorage.getItem(MODE_KEY);
+        if (savedMode === 'read' || savedMode === 'listen' || savedMode === 'both') readerMode = savedMode;
+        else if (localStorage.getItem(READ_ONLY_KEY) === '1') readerMode = 'read';
+      } catch (e) {}
+      var readOnly = readerMode === 'read';
+      var playerExpanded = false; // pílula recolhida é o padrão; toque expande
       var GLOSS_KEY = 'estante-glossario-v1';
       var glossOn = true;
       try { glossOn = localStorage.getItem(GLOSS_KEY) !== '0'; } catch (e) {}
       function glossMapa() {
         return (glossOn && BOOK.glossario && (!BOOK.lang || BOOK.lang === 'pt')) ? (glossCache[BOOK.id] || null) : null;
       }
+      // Informações da pílula e da tela só ouvir (capa, título, parte)
+      function paintPlayerChrome() {
+        var u = ui();
+        var partTxt = (typeof PARTS !== 'undefined' && PARTS && PARTS[cur])
+          ? u.nowPart(PARTS[cur].n, PARTS.length) : '';
+        var pt = document.getElementById('pillTitle');
+        if (pt) pt.textContent = BOOK.title || '';
+        var pp = document.getElementById('pillPart');
+        if (pp) pp.textContent = partTxt;
+        ['pillCover', 'listenCover'].forEach(function (id) {
+          var img = document.getElementById(id);
+          if (img && BOOK.cover && img.getAttribute('src') !== BOOK.cover) img.src = BOOK.cover;
+        });
+        var lc = document.getElementById('listenCover');
+        if (lc) lc.alt = BOOK.title || '';
+        var lt = document.getElementById('listenTitle');
+        if (lt) lt.textContent = BOOK.title || '';
+        var la = document.getElementById('listenAuthor');
+        if (la) la.textContent = BOOK.authorName || '';
+        var lp = document.getElementById('listenPart');
+        if (lp && !lp.dataset.live) lp.textContent = partTxt;
+        var tg = document.getElementById('pillToggle');
+        if (tg) {
+          tg.setAttribute('aria-expanded', playerExpanded ? 'true' : 'false');
+          tg.setAttribute('aria-label', playerExpanded ? u.pillCollapse : u.pillExpand);
+        }
+        var pb = document.getElementById('pillBack');
+        if (pb) pb.setAttribute('aria-label', u.skipBack30);
+        var pf = document.getElementById('pillFwd');
+        if (pf) pf.setAttribute('aria-label', u.skipFwd30);
+        var ppl = document.getElementById('pillPlay');
+        if (ppl) ppl.setAttribute('aria-label', u.playPause);
+        var bar = document.getElementById('playerBar');
+        if (bar) bar.setAttribute('aria-label', u.playerLabel);
+      }
+      function paintPillProgress() {
+        var bar = document.getElementById('pillProgress');
+        var frac = null;
+        if (typeof audio !== 'undefined' && audio && audio.duration && isFinite(audio.duration)) {
+          frac = audio.currentTime / audio.duration;
+        } else {
+          var sk = document.getElementById('seek');
+          if (sk) frac = sk.value / 1000;
+        }
+        if (bar && frac !== null && isFinite(frac)) {
+          bar.style.width = Math.min(100, Math.max(0, frac * 100)) + '%';
+        }
+        if (readerMode === 'listen' && typeof audio !== 'undefined' && audio && audio.duration) {
+          var lp = document.getElementById('listenPart');
+          if (lp && typeof PARTS !== 'undefined' && PARTS && PARTS[cur]) {
+            lp.dataset.live = '1';
+            lp.textContent = ui().nowPart(PARTS[cur].n, PARTS.length) +
+              ' · ' + fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+          }
+        }
+      }
+      function paintPlayIcons() {
+        var playing = (typeof audio !== 'undefined' && audio && !audio.paused);
+        var pairs = [['icoPlay', 'icoPause'], ['pillIcoPlay', 'pillIcoPause']];
+        pairs.forEach(function (pr) {
+          var a = document.getElementById(pr[0]), b = document.getElementById(pr[1]);
+          if (a) a.style.display = playing ? 'none' : '';
+          if (b) b.style.display = playing ? '' : 'none';
+        });
+      }
+      // Nome antigo mantido: é a pintura dos três modos + pílula
       function paintReadOnly() {
-        var b = document.getElementById('readOnlyBtn');
-        if (b) {
-          var u = ui();
-          b.textContent = readOnly ? u.listen : u.readOnly;
-          b.title = readOnly ? u.listenTitle : u.readOnlyTitle;
-          b.setAttribute('aria-pressed', readOnly ? 'true' : 'false');
+        readOnly = readerMode === 'read';
+        var u = ui();
+        var defs = [
+          ['modeBothBtn', 'both', u.modeBoth, u.modeBothTitle],
+          ['readOnlyBtn', 'read', u.readOnly, u.readOnlyTitle],
+          ['listenOnlyBtn', 'listen', u.listenOnly, u.listenOnlyTitle]
+        ];
+        defs.forEach(function (d) {
+          var b = document.getElementById(d[0]);
+          if (!b) return;
+          b.textContent = d[2];
+          b.title = d[3];
+          b.setAttribute('aria-pressed', readerMode === d[1] ? 'true' : 'false');
+        });
+        var mc = document.getElementById('modeCtl');
+        if (mc) mc.setAttribute('aria-label', u.modeGroup);
+        var lv = document.getElementById('listenView');
+        if (lv) {
+          lv.hidden = readerMode !== 'listen';
+          lv.setAttribute('aria-label', u.listenViewLabel);
         }
         document.body.classList.toggle('read-only', readOnly);
+        document.body.classList.toggle('listen-only', readerMode === 'listen');
+        var showPlayer = !readOnly && currentView === 'reader' && readerReady;
+        document.body.classList.toggle('player-pill', showPlayer && !playerExpanded);
+        document.body.classList.toggle('player-expanded', showPlayer && playerExpanded);
         var bar = document.getElementById('playerBar');
         if (bar) {
           if (readOnly) bar.hidden = true;
           else if (currentView === 'reader' && readerReady) bar.hidden = false;
         }
+        var full = document.getElementById('playerFull');
+        if (full) full.hidden = !playerExpanded;
         var nb2 = document.getElementById('nextBtn2');
-        if (nb2) nb2.textContent = readOnly ? ui().nextPartRead : ui().nextPart;
+        if (nb2) nb2.textContent = readOnly ? u.nextPartRead : u.nextPart;
+        paintPlayerChrome();
+        paintPillProgress();
+      }
+      function setReaderMode(mode) {
+        if (mode !== 'both' && mode !== 'read' && mode !== 'listen') return;
+        if (mode === readerMode) { paintReadOnly(); return; }
+        readerMode = mode;
+        readOnly = mode === 'read';
+        try {
+          localStorage.setItem(MODE_KEY, mode);
+          localStorage.setItem(READ_ONLY_KEY, readOnly ? '1' : '0');
+        } catch (e) {}
+        if (readOnly) {
+          // pausa como escolha do usuário: nada de retomada automática
+          userPaused = true;
+          playWanted = false;
+          clearSleepTimer();
+          if (!audio.paused) audio.pause();
+        }
+        if (mode === 'listen') closeGlossPop();
+        paintReadOnly();
+        if (mode === 'listen') {
+          var lv = document.getElementById('listenView');
+          if (lv) lv.scrollIntoView({ block: 'start' });
+        } else if (mode === 'both' && curSent >= 0 && flat[curSent]) {
+          flat[curSent].el.scrollIntoView({ block: 'center' });
+        }
       }
       function paintGlossBtn() {
         var b = document.getElementById('glossBtn');
@@ -1866,6 +2070,13 @@
           readOnly: 'Só ler', listen: 'Ouvir',
           readOnlyTitle: 'Esconder o player e ficar só com o texto',
           listenTitle: 'Mostrar o player para ouvir a narração',
+          modeBoth: 'Ler e ouvir', modeBothTitle: 'Ler acompanhando a narração',
+          listenOnly: 'Só ouvir', listenOnlyTitle: 'Esconder o texto e ficar só com a narração',
+          modeGroup: 'Modo de leitura', listenViewLabel: 'Modo só ouvir',
+          pillExpand: 'Mostrar os controles completos do player',
+          pillCollapse: 'Recolher os controles do player',
+          skipBack30: 'Voltar 30 segundos', skipFwd30: 'Avançar 30 segundos',
+          playPause: 'Ouvir ou pausar', playerLabel: 'Player de áudio',
           nextPartRead: 'Ler a próxima parte →',
           marksBtn: function (n) { return 'Marcadores' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'Seus marcadores neste livro',
@@ -1905,6 +2116,13 @@
           readOnly: 'Read only', listen: 'Listen',
           readOnlyTitle: 'Hide the player and keep only the text',
           listenTitle: 'Show the player to listen to the narration',
+          modeBoth: 'Read & listen', modeBothTitle: 'Read along with the narration',
+          listenOnly: 'Listen only', listenOnlyTitle: 'Hide the text and keep only the narration',
+          modeGroup: 'Reading mode', listenViewLabel: 'Listen-only mode',
+          pillExpand: 'Show the full player controls',
+          pillCollapse: 'Collapse the player controls',
+          skipBack30: 'Back 30 seconds', skipFwd30: 'Forward 30 seconds',
+          playPause: 'Play or pause', playerLabel: 'Audio player',
           nextPartRead: 'Read the next part →',
           marksBtn: function (n) { return 'Bookmarks' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'Your bookmarks in this book',
@@ -1944,6 +2162,13 @@
           readOnly: 'Solo leer', listen: 'Escuchar',
           readOnlyTitle: 'Ocultar el reproductor y quedarse solo con el texto',
           listenTitle: 'Mostrar el reproductor para escuchar la narración',
+          modeBoth: 'Leer y escuchar', modeBothTitle: 'Leer siguiendo la narración',
+          listenOnly: 'Solo escuchar', listenOnlyTitle: 'Ocultar el texto y quedarse solo con la narración',
+          modeGroup: 'Modo de lectura', listenViewLabel: 'Modo solo escuchar',
+          pillExpand: 'Mostrar los controles completos del reproductor',
+          pillCollapse: 'Recoger los controles del reproductor',
+          skipBack30: 'Retroceder 30 segundos', skipFwd30: 'Avanzar 30 segundos',
+          playPause: 'Escuchar o pausar', playerLabel: 'Reproductor de audio',
           nextPartRead: 'Leer la parte siguiente →',
           marksBtn: function (n) { return 'Marcadores' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'Tus marcadores en este libro',
@@ -1983,6 +2208,13 @@
           readOnly: 'Solo leggere', listen: 'Ascoltare',
           readOnlyTitle: 'Nascondere il lettore e restare solo con il testo',
           listenTitle: 'Mostrare il lettore per ascoltare la narrazione',
+          modeBoth: 'Leggere e ascoltare', modeBothTitle: 'Leggere seguendo la narrazione',
+          listenOnly: 'Solo ascoltare', listenOnlyTitle: 'Nascondere il testo e restare solo con la narrazione',
+          modeGroup: 'Modalità di lettura', listenViewLabel: 'Modalità solo ascolto',
+          pillExpand: 'Mostrare i controlli completi del lettore',
+          pillCollapse: 'Richiudere i controlli del lettore',
+          skipBack30: 'Indietro di 30 secondi', skipFwd30: 'Avanti di 30 secondi',
+          playPause: 'Ascoltare o mettere in pausa', playerLabel: 'Lettore audio',
           nextPartRead: 'Leggere la parte successiva →',
           marksBtn: function (n) { return 'Segnalibri' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'I tuoi segnalibri in questo libro',
@@ -2100,7 +2332,7 @@
         seek.value = Math.round(t / audio.duration * 1000);
         tCur.textContent = fmt(t);
         var idx = markHeardUpTo(t / audio.duration);
-        if (flat[idx]) flat[idx].el.scrollIntoView({ block: 'center' });
+        if (flat[idx] && readerMode !== 'listen') flat[idx].el.scrollIntoView({ block: 'center' });
         writeSaved(true);
         if (shouldPlay) { userPaused = false; tryPlay(); }
       }
@@ -2239,18 +2471,9 @@
         if (e.target.closest && (e.target.closest('.gloss') || e.target.closest('#glossPop'))) return;
         closeGlossPop();
       });
-      document.getElementById('readOnlyBtn').addEventListener('click', function () {
-        readOnly = !readOnly;
-        try { localStorage.setItem(READ_ONLY_KEY, readOnly ? '1' : '0'); } catch (e) {}
-        if (readOnly) {
-          // pausa como escolha do usuário: nada de retomada automática
-          userPaused = true;
-          playWanted = false;
-          clearSleepTimer();
-          if (!audio.paused) audio.pause();
-        }
-        paintReadOnly();
-      });
+      document.getElementById('modeBothBtn').addEventListener('click', function () { setReaderMode('both'); });
+      document.getElementById('readOnlyBtn').addEventListener('click', function () { setReaderMode('read'); });
+      document.getElementById('listenOnlyBtn').addEventListener('click', function () { setReaderMode('listen'); });
       paintReadOnly(); // preferência salva já vale ao abrir a página
       document.getElementById('glossBtn').addEventListener('click', function () {
         glossOn = !glossOn;
@@ -2349,6 +2572,10 @@
           tCur.textContent = fmt(pendingSeek);
           seek.value = Math.round(pendingSeek / p.dur * 1000);
         }
+        var lpReset = document.getElementById('listenPart');
+        if (lpReset) delete lpReset.dataset.live;
+        paintPlayerChrome();
+        paintPillProgress();
         if (autoplay && pendingSeek === null) { tryPlay(); }
         window.scrollTo({ top: 0 });
       }
@@ -2374,7 +2601,7 @@
         if (!rec) return;
         rec.el.classList.add('now');
         rec.el.classList.remove('done');
-        if (follow && !audio.paused) {
+        if (follow && !audio.paused && readerMode !== 'listen') {
           rec.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
         }
       }
@@ -2405,6 +2632,7 @@
         if (seeking || !audio.duration) return;
         seek.value = Math.round(audio.currentTime / audio.duration * 1000);
         tCur.textContent = fmt(audio.currentTime);
+        paintPillProgress();
         highlight(sentenceAt(audio.currentTime / audio.duration));
         writeSaved(false);
         // Avanço antecipado de parte: troca para a próxima um instante ANTES
@@ -2421,6 +2649,7 @@
       });
       audio.addEventListener('loadedmetadata', function () {
         tDur.textContent = fmt(audio.duration);
+        paintPillProgress();
         syncMediaState();
         if (pendingSeek !== null) {
           var t = pendingSeek, play = pendingPlay;
@@ -2429,10 +2658,10 @@
         }
       });
       audio.addEventListener('seeked', function () { writeSaved(true); syncMediaState(); });
-      audio.addEventListener('play', function () { icoPlay.style.display = 'none'; icoPause.style.display = ''; userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); });
+      audio.addEventListener('play', function () { paintPlayIcons(); userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); });
       audio.addEventListener('pause', function () {
         releaseWakeLock();
-        icoPlay.style.display = ''; icoPause.style.display = 'none'; writeSaved(true); syncMediaState();
+        paintPlayIcons(); writeSaved(true); syncMediaState();
         // Se o sistema pausou a narração com a página oculta (tela apagada ou outro
         // app por cima) sem o usuário ter pedido pausa, tenta retomar sozinho.
         if (!userPaused && !audio.ended && document.visibilityState === 'hidden') {
@@ -2472,6 +2701,7 @@
         if (audio.paused || audio.ended || document.visibilityState !== 'visible') return;
         if (audio.duration && !seeking) {
           highlight(sentenceAt(audio.currentTime / audio.duration));
+          paintPillProgress();
         }
         syncRaf = requestAnimationFrame(syncTick);
       }
@@ -2556,7 +2786,10 @@
       var viaBlob = false;       // a fonte atual é o arquivo baixado por fetch (blob)
       var blobUrl = null;
       function hideAudioErr() { if (audioErrEl) audioErrEl.hidden = true; }
-      function showAudioErr() { if (audioErrEl) audioErrEl.hidden = false; }
+      function showAudioErr() {
+        if (audioErrEl) audioErrEl.hidden = false;
+        if (!playerExpanded) { playerExpanded = true; paintReadOnly(); }
+      }
       function resetLoadRecovery() {
         directFails = 0;
         blobAttempted = false;
@@ -2740,6 +2973,21 @@
       playBtn.addEventListener('click', function () {
         if (audio.paused) { userPaused = false; tryPlay(); } else { userPaused = true; playWanted = false; audio.pause(); }
       });
+      document.getElementById('pillPlay').addEventListener('click', function () {
+        if (audio.paused) { userPaused = false; tryPlay(); } else { userPaused = true; playWanted = false; audio.pause(); }
+      });
+      document.getElementById('pillBack').addEventListener('click', function () {
+        audio.currentTime = Math.max(0, audio.currentTime - 30);
+        paintPillProgress();
+      });
+      document.getElementById('pillFwd').addEventListener('click', function () {
+        if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 30);
+        paintPillProgress();
+      });
+      document.getElementById('pillToggle').addEventListener('click', function () {
+        playerExpanded = !playerExpanded;
+        paintReadOnly();
+      });
       document.getElementById('prevBtn').addEventListener('click', function () { if (cur > 0) loadPart(cur - 1, !audio.paused); });
       document.getElementById('nextBtn').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, !audio.paused); });
       document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, !readOnly); });
@@ -2783,6 +3031,8 @@
       seek.addEventListener('input', function () {
         seeking = true;
         if (audio.duration) tCur.textContent = fmt(seek.value / 1000 * audio.duration);
+        var pb = document.getElementById('pillProgress');
+        if (pb) pb.style.width = (seek.value / 10) + '%';
       });
       seek.addEventListener('change', function () {
         if (audio.duration) {
@@ -2799,7 +3049,7 @@
       followBtn.addEventListener('click', function () {
         follow = !follow;
         followBtn.setAttribute('aria-pressed', follow ? 'true' : 'false');
-        if (follow && curSent >= 0 && flat[curSent]) {
+        if (follow && curSent >= 0 && flat[curSent] && readerMode !== 'listen') {
           flat[curSent].el.scrollIntoView({ block: 'center' });
         }
       });
@@ -2822,6 +3072,9 @@
           return;
         }
         if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        // Espaço/Enter num botão é o clique nativo dele; sem isto, o atalho
+        // global de espaço tocava/pausava junto com o botão focado
+        if (e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return;
         if (e.code === 'Space') { e.preventDefault(); if (readOnly) return; if (audio.paused) { userPaused = false; tryPlay(); } else { userPaused = true; audio.pause(); } }
         if (e.code === 'ArrowRight') audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
         if (e.code === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 15);
@@ -3129,6 +3382,7 @@
           hideBookLoading();
           loadBookIntoReader();
           playerBar.hidden = readOnly;
+          paintReadOnly();
         }
         ensureParts(BOOK, BOOK.lang || 'pt', loadRetries, function (ok) {
           textOk = ok;
@@ -4143,6 +4397,7 @@
             k.indexOf('estante-marks-v1-') === 0 ||
             k === 'estante-estado-v1' || k === 'estante-tema-v1' ||
             k === 'estante-lang-pedidos-v1' || k === 'estante-so-ler-v1' ||
+            k === 'estante-modo-leitura-v1' ||
             k === 'estante-glossario-v1';
         }
         var status = document.getElementById('progressStatus');
