@@ -368,6 +368,8 @@
       /* ---- Estante (biblioteca) ---- */
       #readerView[hidden], #shelfView[hidden], .player[hidden] { display: none !important; }
       body.on-shelf { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      /* Modo só ler: sem o player fixo, a página ganha o espaço dele */
+      body.read-only { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       .shelf-head { padding: 38px 0 6px; }
       .shelf-logo {
         display: block; width: 96px; height: 96px; object-fit: cover;
@@ -1216,6 +1218,7 @@
         <select id="partSel" aria-label="Escolher parte do livro"></select>
         <button class="tbtn" id="followBtn" aria-pressed="true" type="button">Acompanhar o texto</button>
         <button class="tbtn" id="glossBtn" aria-pressed="true" type="button" hidden title="Sublinhar palavras difíceis e mostrar o significado ao tocar">Glossário</button>
+        <button class="tbtn" id="readOnlyBtn" aria-pressed="false" type="button" title="Esconder o player e ficar só com o texto">Só ler</button>
         <button class="tbtn" id="markBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span id="markBtnLabel">Marcar trecho</span>
@@ -1674,11 +1677,35 @@
         el.onerror = done;
         document.head.appendChild(el);
       }
+      /* ---- Modo só ler ----
+         Esconde o player e deixa a página só com o texto, para quem quer
+         ler sem a narração ocupando a tela. A preferência fica salva no
+         aparelho e vale para os próximos livros. */
+      var READ_ONLY_KEY = 'estante-so-ler-v1';
+      var readOnly = false;
+      try { readOnly = localStorage.getItem(READ_ONLY_KEY) === '1'; } catch (e) {}
       var GLOSS_KEY = 'estante-glossario-v1';
       var glossOn = true;
       try { glossOn = localStorage.getItem(GLOSS_KEY) !== '0'; } catch (e) {}
       function glossMapa() {
         return (glossOn && BOOK.glossario && (!BOOK.lang || BOOK.lang === 'pt')) ? (glossCache[BOOK.id] || null) : null;
+      }
+      function paintReadOnly() {
+        var b = document.getElementById('readOnlyBtn');
+        if (b) {
+          var u = ui();
+          b.textContent = readOnly ? u.listen : u.readOnly;
+          b.title = readOnly ? u.listenTitle : u.readOnlyTitle;
+          b.setAttribute('aria-pressed', readOnly ? 'true' : 'false');
+        }
+        document.body.classList.toggle('read-only', readOnly);
+        var bar = document.getElementById('playerBar');
+        if (bar) {
+          if (readOnly) bar.hidden = true;
+          else if (currentView === 'reader' && readerReady) bar.hidden = false;
+        }
+        var nb2 = document.getElementById('nextBtn2');
+        if (nb2) nb2.textContent = readOnly ? ui().nextPartRead : ui().nextPart;
       }
       function paintGlossBtn() {
         var b = document.getElementById('glossBtn');
@@ -1751,6 +1778,10 @@
           bookLoading: 'Carregando o texto do livro…',
           bookLoadErr: 'O texto deste livro não carregou. Confira a conexão e tente de novo — seu progresso continua guardado neste aparelho.',
           otherLang: 'Outros idiomas',
+          readOnly: 'Só ler', listen: 'Ouvir',
+          readOnlyTitle: 'Esconder o player e ficar só com o texto',
+          listenTitle: 'Mostrar o player para ouvir a narração',
+          nextPartRead: 'Ler a próxima parte →',
           marksBtn: function (n) { return 'Marcadores' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'Seus marcadores neste livro',
           marksEmpty: 'Você ainda não marcou nenhum trecho deste livro. Toque em “Marcar trecho” para guardar a frase que você está ouvindo ou lendo.',
@@ -1786,6 +1817,10 @@
           bookLoading: 'Loading the book text…',
           bookLoadErr: 'This book’s text did not load. Check your connection and try again — your progress is still saved on this device.',
           otherLang: 'Other languages',
+          readOnly: 'Read only', listen: 'Listen',
+          readOnlyTitle: 'Hide the player and keep only the text',
+          listenTitle: 'Show the player to listen to the narration',
+          nextPartRead: 'Read the next part →',
           marksBtn: function (n) { return 'Bookmarks' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'Your bookmarks in this book',
           marksEmpty: 'You have not bookmarked any passage in this book yet. Tap “Bookmark passage” to save the sentence you are hearing or reading.',
@@ -1821,6 +1856,10 @@
           bookLoading: 'Cargando el texto del libro…',
           bookLoadErr: 'El texto de este libro no se cargó. Revisa tu conexión e inténtalo de nuevo: tu progreso sigue guardado en este dispositivo.',
           otherLang: 'Otros idiomas',
+          readOnly: 'Solo leer', listen: 'Escuchar',
+          readOnlyTitle: 'Ocultar el reproductor y quedarse solo con el texto',
+          listenTitle: 'Mostrar el reproductor para escuchar la narración',
+          nextPartRead: 'Leer la parte siguiente →',
           marksBtn: function (n) { return 'Marcadores' + (n ? ' (' + n + ')' : ''); },
           marksTitle: 'Tus marcadores en este libro',
           marksEmpty: 'Todavía no has marcado ningún pasaje de este libro. Toca «Marcar pasaje» para guardar la frase que estás escuchando o leyendo.',
@@ -1973,7 +2012,7 @@
         document.getElementById('partLabel').textContent = u.partLabel;
         document.getElementById('followBtn').textContent = u.follow;
         document.getElementById('speedLabel').textContent = u.speed;
-        document.getElementById('nextBtn2').textContent = u.nextPart;
+        document.getElementById('nextBtn2').textContent = readOnly ? u.nextPartRead : u.nextPart;
         document.getElementById('resumeKicker').textContent = u.resumeKicker;
         document.getElementById('resumeResetBtn').textContent = u.resumeReset;
         document.getElementById('sleepLabel').textContent = u.sleep;
@@ -1996,6 +2035,7 @@
         renderMarks();
         paintLangToggles();
         paintGlossBtn();
+        paintReadOnly();
       }
 
       /* Monta o texto de uma frase dentro do span dela, sublinhando a
@@ -2074,6 +2114,19 @@
         if (e.target.closest && (e.target.closest('.gloss') || e.target.closest('#glossPop'))) return;
         closeGlossPop();
       });
+      document.getElementById('readOnlyBtn').addEventListener('click', function () {
+        readOnly = !readOnly;
+        try { localStorage.setItem(READ_ONLY_KEY, readOnly ? '1' : '0'); } catch (e) {}
+        if (readOnly) {
+          // pausa como escolha do usuário: nada de retomada automática
+          userPaused = true;
+          playWanted = false;
+          clearSleepTimer();
+          if (!audio.paused) audio.pause();
+        }
+        paintReadOnly();
+      });
+      paintReadOnly(); // preferência salva já vale ao abrir a página
       document.getElementById('glossBtn').addEventListener('click', function () {
         glossOn = !glossOn;
         try { localStorage.setItem(GLOSS_KEY, glossOn ? '1' : '0'); } catch (e) {}
@@ -2220,7 +2273,7 @@
         flat.forEach(function (r, j) { r.el.classList.toggle('done', j < idx); });
         curSent = -1;
         highlight(idx);
-        if (audio.paused) { userPaused = false; tryPlay(); }
+        if (!readOnly && audio.paused) { userPaused = false; tryPlay(); }
       });
 
       audio.addEventListener('timeupdate', function () {
@@ -2343,6 +2396,7 @@
       var userPaused = true;   // true só quando a pausa foi escolha do usuário
       var playWanted = false;  // true quando a última intenção foi ouvir (play, virada de parte)
       function tryPlay() {
+        if (readOnly) return;
         playWanted = true;
         var pr = audio.play();
         if (pr && pr.catch) {
@@ -2563,7 +2617,7 @@
       });
       document.getElementById('prevBtn').addEventListener('click', function () { if (cur > 0) loadPart(cur - 1, !audio.paused); });
       document.getElementById('nextBtn').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, !audio.paused); });
-      document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, true); });
+      document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, !readOnly); });
       document.getElementById('rewBtn').addEventListener('click', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
       partSel.addEventListener('change', function () {
         var target = parseInt(partSel.value, 10);
@@ -2643,7 +2697,7 @@
           return;
         }
         if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        if (e.code === 'Space') { e.preventDefault(); if (audio.paused) { userPaused = false; tryPlay(); } else { userPaused = true; audio.pause(); } }
+        if (e.code === 'Space') { e.preventDefault(); if (readOnly) return; if (audio.paused) { userPaused = false; tryPlay(); } else { userPaused = true; audio.pause(); } }
         if (e.code === 'ArrowRight') audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
         if (e.code === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 15);
       });
@@ -2944,7 +2998,7 @@
           loadRetries = 0;
           hideBookLoading();
           loadBookIntoReader();
-          playerBar.hidden = false;
+          playerBar.hidden = readOnly;
         }
         ensureParts(BOOK, BOOK.lang || 'pt', loadRetries, function (ok) {
           textOk = ok;
@@ -3245,9 +3299,9 @@
         var target = resumeTarget;
         hideResume();
         if (target.part !== cur) {
-          loadPart(target.part, true, target.time);
+          loadPart(target.part, !readOnly, target.time);
         } else {
-          jumpTo(target.time, true);
+          jumpTo(target.time, !readOnly);
         }
         resumeTarget = null;
       });
@@ -3946,7 +4000,8 @@
           return /-progress-v1$/.test(k) || /-lang-v1$/.test(k) ||
             k.indexOf('estante-marks-v1-') === 0 ||
             k === 'estante-estado-v1' || k === 'estante-tema-v1' ||
-            k === 'estante-lang-pedidos-v1';
+            k === 'estante-lang-pedidos-v1' || k === 'estante-so-ler-v1' ||
+            k === 'estante-glossario-v1';
         }
         var status = document.getElementById('progressStatus');
         function say(msg) { if (status) status.textContent = msg; }
