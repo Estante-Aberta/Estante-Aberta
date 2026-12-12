@@ -2637,13 +2637,45 @@
       // (medido nos MP3: erro médio ~0,1s), mas o destaque trocava
       // exatamente quando a voz começava a frase — somando a pausa
       // anterior, a transição de cor e a rolagem suave, parecia
-      // atrasado. O destaque agora entra 0,45s antes (durante a pausa
-      // entre frases), mais o ajuste fino da pessoa, salvo no aparelho.
+      // atrasado. O destaque entra 1,2s antes (durante a pausa entre
+      // frases), mais o ajuste fino da pessoa, salvo no aparelho.
+      // A antecipação padrão subiu de 0,45s para 1,2s depois do relato
+      // de que mesmo no máximo do ajuste (+2s) o destaque ficava atrás
+      // da voz; quem já tinha ajuste salvo tem o valor migrado uma
+      // única vez, subtraindo o aumento do padrão (0,75s), para o
+      // efeito total não dobrar — e a faixa nova (−2s a +4s) deixa
+      // espaço para adiantar mais, se ainda precisar.
       var SYNC_KEY = 'estante-sincronia-v1';
+      var SYNC_MIGRATED_KEY = 'estante-sincronia-padrao-v2';
       var syncOffset = 0;
-      try { syncOffset = Math.max(-2, Math.min(2, parseFloat(localStorage.getItem(SYNC_KEY)) || 0)); } catch (e) {}
+      try {
+        syncOffset = parseFloat(localStorage.getItem(SYNC_KEY)) || 0;
+        if (syncOffset && !localStorage.getItem(SYNC_MIGRATED_KEY)) {
+          syncOffset = Math.round((syncOffset - 0.75) * 4) / 4;
+          localStorage.setItem(SYNC_KEY, String(syncOffset));
+        }
+        localStorage.setItem(SYNC_MIGRATED_KEY, '1');
+        syncOffset = Math.max(-2, Math.min(4, syncOffset));
+      } catch (e) { syncOffset = Math.max(-2, Math.min(4, syncOffset)); }
+      // Em algumas webviews (ex.: navegador embutido de rede social) o
+      // currentTime só atualiza em saltos, e o destaque herdava esse
+      // atraso. Entre uma leitura e outra, estima o tempo pelo relógio
+      // da página e pela velocidade de reprodução, com teto de 0,5s
+      // além da última leitura para nunca passar da voz de verdade.
+      var syncAnchor = { raw: -1, at: 0 };
+      function smoothAudioTime() {
+        var raw = audio.currentTime || 0;
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        if (raw !== syncAnchor.raw || audio.paused) {
+          syncAnchor = { raw: raw, at: now };
+          return raw;
+        }
+        var rate = audio.playbackRate || 1;
+        var est = raw + (now - syncAnchor.at) / 1000 * rate;
+        return Math.min(est, raw + 0.5 * rate);
+      }
       function syncTime() {
-        return Math.max(0, audio.currentTime + 0.45 + syncOffset);
+        return Math.max(0, smoothAudioTime() + 1.2 + syncOffset);
       }
       function paintSyncCtl() {
         var v = document.getElementById('syncVal');
@@ -2656,7 +2688,7 @@
         v.title = u.syncReset;
       }
       function setSyncOffset(v) {
-        syncOffset = Math.max(-2, Math.min(2, Math.round(v * 4) / 4));
+        syncOffset = Math.max(-2, Math.min(4, Math.round(v * 4) / 4));
         try { localStorage.setItem(SYNC_KEY, String(syncOffset)); } catch (e) {}
         paintSyncCtl();
         if (audio.duration && flat.length) { curSent = -1; highlight(sentenceAt(syncTime() / audio.duration)); }
@@ -4577,7 +4609,7 @@
             k === 'estante-lang-pedidos-v1' || k === 'estante-so-ler-v1' ||
             k === 'estante-modo-leitura-v1' ||
             k === 'estante-glossario-v1' ||
-            k === 'estante-sincronia-v1';
+            k === 'estante-sincronia-v1' || k === 'estante-sincronia-padrao-v2';
         }
         var status = document.getElementById('progressStatus');
         function say(msg) { if (status) status.textContent = msg; }
@@ -4634,6 +4666,12 @@
               }
               try {
                 keys.forEach(function (k) { localStorage.setItem(k, data[k]); });
+                // arquivo antigo, de antes do novo padrão de sincronia:
+                // sem a marca de migração, o ajuste importado é migrado
+                // na recarga, sem dobrar o efeito
+                if (data['estante-sincronia-v1'] && !data['estante-sincronia-padrao-v2']) {
+                  localStorage.removeItem('estante-sincronia-padrao-v2');
+                }
               } catch (e) {
                 say('Não consegui restaurar o progresso neste aparelho. Nada foi alterado.');
                 return;
