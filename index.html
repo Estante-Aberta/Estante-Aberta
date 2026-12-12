@@ -2343,7 +2343,9 @@
       }
       function hideResume() { resumeBar.hidden = true; }
       function markHeardUpTo(frac) {
-        var idx = sentenceAt(frac);
+        var idx = (flat.tempos && audio.duration)
+          ? sentenceAtTime(frac * audio.duration + 1.2 + syncOffset)
+          : sentenceAt(frac);
         flat.forEach(function (r, j) { r.el.classList.toggle('done', j < idx); r.el.classList.remove('now'); });
         curSent = -1;
         highlight(idx);
@@ -2602,6 +2604,12 @@
           textEl.appendChild(pel);
         });
         flat.total = acc;
+        // Sincronia medida: quando a parte traz "tempos" (segundo real
+        // em que cada frase começa a ser falada, medido no áudio), o
+        // destaque segue esses tempos; sem tempos, vale a estimativa
+        // por pesos de sempre. A lista acompanha a ordem de flat
+        // (cabeçalho falado primeiro, depois as frases dos parágrafos).
+        flat.tempos = (p.tempos && p.tempos.length === flat.length) ? p.tempos : null;
 
         document.getElementById('prevBtn').disabled = i === 0;
         document.getElementById('nextBtn').disabled = i === PARTS.length - 1;
@@ -2691,7 +2699,7 @@
         syncOffset = Math.max(-2, Math.min(4, Math.round(v * 4) / 4));
         try { localStorage.setItem(SYNC_KEY, String(syncOffset)); } catch (e) {}
         paintSyncCtl();
-        if (audio.duration && flat.length) { curSent = -1; highlight(sentenceAt(syncTime() / audio.duration)); }
+        if (audio.duration && flat.length) { curSent = -1; highlight(currentSentence()); }
       }
       document.getElementById('syncDown').addEventListener('click', function () { setSyncOffset(syncOffset - 0.25); });
       document.getElementById('syncUp').addEventListener('click', function () { setSyncOffset(syncOffset + 0.25); });
@@ -2699,8 +2707,16 @@
       function paintSentenceProgress() {
         var rec = flat[curSent];
         if (!rec || !audio.duration || !flat.total) return;
-        var target = syncTime() / audio.duration * flat.total;
-        var frac = Math.max(0, Math.min(1, (target - rec.start) / rec.w));
+        var frac;
+        if (flat.tempos) {
+          var t0 = flat.tempos[curSent];
+          var t1 = curSent + 1 < flat.tempos.length ? flat.tempos[curSent + 1] : audio.duration;
+          frac = t1 > t0 ? (syncTime() - t0) / (t1 - t0) : 1;
+        } else {
+          var target = syncTime() / audio.duration * flat.total;
+          frac = (target - rec.start) / rec.w;
+        }
+        frac = Math.max(0, Math.min(1, frac));
         rec.el.style.setProperty('--p', Math.round(frac * 100) + '%');
       }
 
@@ -2712,6 +2728,24 @@
           if (flat[mid].start <= target) { ans = mid; lo = mid + 1; } else { hi = mid - 1; }
         }
         return ans;
+      }
+
+      // Frase no instante t (segundos) pelos tempos medidos da parte.
+      function sentenceAtTime(t) {
+        var tempos = flat.tempos;
+        var lo = 0, hi = tempos.length - 1, ans = 0;
+        while (lo <= hi) {
+          var mid = (lo + hi) >> 1;
+          if (tempos[mid] <= t) { ans = mid; lo = mid + 1; } else { hi = mid - 1; }
+        }
+        return ans;
+      }
+      // Frase atual da narração: tempos medidos quando a parte os tem
+      // (com a mesma antecipação e o mesmo ajuste fino por cima);
+      // senão, a estimativa por pesos.
+      function currentSentence() {
+        if (flat.tempos) return sentenceAtTime(syncTime());
+        return sentenceAt(syncTime() / audio.duration);
       }
 
       function highlight(i) {
@@ -2753,7 +2787,9 @@
         var idx = flat.findIndex(function (r) { return r.el === t; });
         if (idx < 0 || !isFinite(audio.duration) || !audio.duration) return;
         selectedSent = idx;
-        audio.currentTime = (flat[idx].start / flat.total) * audio.duration + 0.01;
+        audio.currentTime = flat.tempos
+          ? flat.tempos[idx] + 0.01
+          : (flat[idx].start / flat.total) * audio.duration + 0.01;
         flat.forEach(function (r, j) { r.el.classList.toggle('done', j < idx); });
         curSent = -1;
         highlight(idx);
@@ -2765,7 +2801,7 @@
         seek.value = Math.round(audio.currentTime / audio.duration * 1000);
         tCur.textContent = fmt(audio.currentTime);
         paintPillProgress();
-        highlight(sentenceAt(syncTime() / audio.duration));
+        highlight(currentSentence());
         paintSentenceProgress();
         writeSaved(false);
         // Avanço antecipado de parte: troca para a próxima um instante ANTES
@@ -2822,7 +2858,7 @@
           // Ao voltar para a aba, ressincroniza o destaque na hora, sem
           // esperar o próximo timeupdate (que o sistema estrangula em
           // segundo plano e fazia o texto parecer atrasado).
-          highlight(sentenceAt(syncTime() / audio.duration));
+          highlight(currentSentence());
           startSyncLoop();
         }
       });
@@ -2835,7 +2871,7 @@
         syncRaf = null;
         if (audio.paused || audio.ended || document.visibilityState !== 'visible') return;
         if (audio.duration && !seeking) {
-          highlight(sentenceAt(syncTime() / audio.duration));
+          highlight(currentSentence());
           paintSentenceProgress();
           paintPillProgress();
           // o timeupdate só dispara ~4x/s e podia perder a janelinha de
@@ -3227,7 +3263,7 @@
         if (audio.duration) {
           audio.currentTime = seek.value / 1000 * audio.duration;
           curSent = -1;
-          var idx = sentenceAt(syncTime() / audio.duration);
+          var idx = currentSentence();
           flat.forEach(function (r, j) { r.el.classList.toggle('done', j < idx); r.el.classList.remove('now'); });
           highlight(idx);
         }
@@ -3936,7 +3972,7 @@
       function sentenceToMark() {
         if (selectedSent >= 0 && flat[selectedSent]) return selectedSent;
         if (curSent >= 0 && flat[curSent]) return curSent;
-        if (audio.duration && flat.length) return sentenceAt(syncTime() / audio.duration);
+        if (audio.duration && flat.length) return currentSentence();
         return flat.length ? 0 : -1;
       }
       function renderMarks() {
@@ -3991,8 +4027,13 @@
         document.getElementById('marksBtn').setAttribute('aria-expanded', 'false');
         loadPart(mk.part, false);
         if (flat[mk.sent]) {
-          var frac = flat[mk.sent].start / flat.total;
-          jumpTo(frac * PARTS[mk.part].dur, false);
+          var temposMk = PARTS[mk.part].tempos;
+          if (temposMk && temposMk[mk.sent] !== undefined) {
+            jumpTo(temposMk[mk.sent], false);
+          } else {
+            var frac = flat[mk.sent].start / flat.total;
+            jumpTo(frac * PARTS[mk.part].dur, false);
+          }
           flat[mk.sent].el.scrollIntoView({ block: 'center' });
         }
       }
