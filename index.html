@@ -714,6 +714,26 @@
         border-radius: 12px; padding: 10px 16px; min-height: 48px;
       }
       .req-closebtn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+
+      /* ---- Rodapé da estante + "Sobre" ---- */
+      .shelf-footer {
+        margin: 36px 0 0; padding: 18px 0 6px;
+        border-top: 1px solid var(--line);
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .shelf-footer-name {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: 1rem; color: var(--ink-soft); margin: 0;
+      }
+      .about-btn {
+        font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+        background: transparent; border: 0; color: var(--ink-soft);
+        text-decoration: underline; text-underline-offset: 3px;
+        padding: 8px 2px; min-height: 40px;
+      }
+      .about-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .about-modal-card { max-width: 560px; max-height: calc(100dvh - 40px); overflow-y: auto; }
+      .about-modal-card p:last-of-type { margin-bottom: 20px; }
     </style>
   </head>
   <body class="on-shelf">
@@ -1095,6 +1115,23 @@
             </div>
             <p class="progress-status" id="progressStatus" role="status" aria-live="polite"></p>
           </section>
+          <footer class="shelf-footer">
+            <p class="shelf-footer-name">Estante Aberta</p>
+            <button class="about-btn" id="aboutBtn" type="button" aria-haspopup="dialog">Sobre</button>
+          </footer>
+          <div class="req-modal" id="aboutModal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+            <div class="req-modal-backdrop" data-about-close></div>
+            <div class="req-modal-card about-modal-card">
+              <h2 id="aboutModalTitle">Sobre a Estante Aberta</h2>
+              <p>A Estante Aberta é uma biblioteca gratuita de clássicos da literatura em domínio público, feita para ler e ouvir ao mesmo tempo: o texto acompanha a narração, frase a frase, como um audiolivro que você também lê.</p>
+              <p>Aqui você não precisa de conta e não entrega dado nenhum. Seu progresso de leitura fica salvo só no seu aparelho, e você pode exportar e importar esse progresso quando trocar de celular.</p>
+              <p>Cada livro traz os créditos da fonte do texto e da tradução, porque é graças a quem disponibiliza essas obras que elas podem circular de graça. As narrações são geradas por inteligência artificial e publicadas com licença livre, para qualquer pessoa usar com crédito.</p>
+              <p>Livro novo entra toda semana. Se um clássico que você ama ainda não está aqui, ele provavelmente está a caminho.</p>
+              <div class="req-modal-actions">
+                <button class="req-closebtn" id="aboutModalClose" type="button">Fechar</button>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
@@ -3974,6 +4011,32 @@
             reader.readAsText(f);
           });
         }
+      })();
+    </script>
+
+    <script>
+      /* "Sobre" no rodapé da estante: abre o texto do projeto num modal,
+         fecha no botão, tocando fora ou com Esc, devolvendo o foco. */
+      (function () {
+        var btn = document.getElementById('aboutBtn');
+        var modal = document.getElementById('aboutModal');
+        if (!btn || !modal) return;
+        var closeBtn = document.getElementById('aboutModalClose');
+        function openAbout() {
+          modal.hidden = false;
+          if (closeBtn) closeBtn.focus();
+        }
+        function closeAbout() {
+          modal.hidden = true;
+          btn.focus();
+        }
+        btn.addEventListener('click', openAbout);
+        if (closeBtn) closeBtn.addEventListener('click', closeAbout);
+        var backdrop = modal.querySelector('[data-about-close]');
+        if (backdrop) backdrop.addEventListener('click', closeAbout);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) closeAbout();
+        });
       })();
     </script>
 
