@@ -384,6 +384,8 @@
       }
       .shelf-lede { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); max-width: 58ch; margin: 0; }
       .shelf-lede strong { color: var(--ink); }
+      .shelf-greeting { font-size: 1.05rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 10px; }
+      .shelf-greeting strong { color: var(--ink); font-weight: 600; }
       .shelf-main .wrap { padding-top: 26px; padding-bottom: 30px; }
       .genre { margin: 0 0 26px; }
       .genre-head {
@@ -743,6 +745,7 @@
           <img class="shelf-logo" src="assets/logo.webp" alt="Ilustração do assistente trabalhando no notebook, com uma pilha de livros ao lado" width="96" height="96" />
           <p class="over">Biblioteca · Clássicos em domínio público</p>
           <h1>Sua estante</h1>
+          <p class="shelf-greeting" id="shelfGreeting"></p>
           <p class="shelf-lede">Todos os seus livros num lugar só, <strong>cada um com texto e narração lado a lado</strong>. A estante abre leve: o texto e a narração de cada livro <strong>carregam em separado</strong>, só quando você abre aquele livro — e a leitura acompanhada continua do mesmo jeito. A estante lembra onde você parou em cada livro. Marque os que você quer ler e os que já terminou: as prateleiras se organizam sozinhas, tudo salvo neste aparelho, sem conta.</p>
           <button class="req-cta" id="reqCta" type="button" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
@@ -4040,6 +4043,30 @@
       })();
     </script>
 
+    <script>
+      /* Saudação por horário: usa só o relógio do aparelho do visitante,
+         sem nome e sem coletar nada. */
+      (function () {
+        var el = document.getElementById('shelfGreeting');
+        if (!el) return;
+        var h = new Date().getHours();
+        var saudacao, frase;
+        if (h >= 5 && h < 12) {
+          saudacao = 'Bom dia.';
+          frase = 'Que livro vai acompanhar você hoje?';
+        } else if (h >= 12 && h < 18) {
+          saudacao = 'Boa tarde.';
+          frase = 'Uma pausa com um clássico cai bem agora.';
+        } else {
+          saudacao = 'Boa noite.';
+          frase = 'Um capítulo antes de dormir?';
+        }
+        var strong = document.createElement('strong');
+        strong.textContent = saudacao;
+        el.appendChild(strong);
+        el.appendChild(document.createTextNode(' ' + frase));
+      })();
+    </script>
     <script>
       /* Estante instalável (PWA): registra o service worker que guarda só a
          interface. Dentro do app do Muse ou em endereços sem suporte, a

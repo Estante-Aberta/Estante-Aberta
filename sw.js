@@ -10,7 +10,7 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v17';
+var CACHE = 'sua-estante-v18';
 var AUDIO_CACHE = 'estante-audio-v1';
 var SHELL = [
   './',
