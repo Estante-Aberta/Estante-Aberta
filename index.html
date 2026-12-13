@@ -1064,7 +1064,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance gótico</h2>
-              <span class="genre-count">1 livro</span>
+              <span class="genre-count">2 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="frankenstein mary shelley">
@@ -1151,6 +1151,26 @@
                 <button class="open-btn" id="prBtn" data-open-book="o-principe" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="ética etica baruch spinoza espinoza filosofia deus substância substancia afeto">
+              <img class="cover" src="assets/etica-capa.webp" alt="Pintura de Baruch Spinoza polindo lentes à luz de vela numa oficina humilde do século XVII" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Ética</h2>
+                <p class="book-author">Baruch Spinoza · 1677</p>
+                <p class="book-credit">Tradução colaborativa do Wikisource (pt.wikisource.org), a partir da versão inglesa de R. H. M. Elwes · texto e narração sob licença CC BY-SA 3.0, creditando a Estante Aberta e a fonte do texto</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Demonstrada à maneira dos geômetras, com definições, axiomas e proposições: Deus, a mente, os afetos e a liberdade. A obra-prima de Spinoza, que via Deus e a Natureza como uma só coisa.</p>
+                <p class="book-meta" id="etMeta">118 partes · 11 h 12 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Ética">
+                  <button type="button" data-set-lang="pt" data-book="etica" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="etica">Outros idiomas</button>
+                <div class="track"><div id="etBar" style="width:0%"></div></div>
+                <p class="book-prog" id="etProg"></p>
+                <p class="book-dl" id="etDl" hidden></p>
+                <button class="open-btn" id="etBtn" data-open-book="etica" type="button">Abrir o livro</button>
+              </div>
+            </article>
             </div>
           </section>
           <section class="genre" id="shelfSoon">
@@ -1159,15 +1179,6 @@
               <span class="genre-count">10 livros a caminho</span>
             </div>
             <div class="shelf-grid">
-            <article class="soon-card">
-              <img class="cover" src="assets/etica-capa.webp" alt="Pintura de Baruch Spinoza polindo lentes à luz de vela numa oficina humilde do século XVII" loading="lazy">
-              <p class="soon-badge">18 de dezembro</p>
-              <div class="soon-info">
-                <h3>Ética</h3>
-                <p class="soon-author">Baruch Spinoza</p>
-                <p class="soon-when">Português e inglês, 18 de dezembro</p>
-              </div>
-            </article>
             <article class="soon-card">
               <img class="cover" src="assets/meditacoes-capa.webp" alt="Pintura de um imperador romano escrevendo à noite em acampamento militar, à luz de lamparina, com tendas ao fundo" loading="lazy">
               <p class="soon-badge">23 de dezembro</p>
@@ -1240,6 +1251,14 @@
               <div class="soon-info">
                 <h3>O Ateneu</h3>
                 <p class="soon-author">Raul Pompeia</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <img class="cover" src="assets/isaura-capa.webp" alt="Pintura de uma jovem brasileira do século XIX, de vestido branco, em fazenda com cafezal e casa grande ao fundo" loading="lazy">
+              <p class="soon-badge">Em breve</p>
+              <div class="soon-info">
+                <h3>A Escrava Isaura</h3>
+                <p class="soon-author">Bernardo Guimarães</p>
               </div>
             </article>
             </div>
@@ -1842,6 +1861,18 @@
             endText: 'Fin del libro: has leído y escuchado El Príncipe entero, hasta la última parte.',
             shelfMeta: '53 partes · 2 h 54 min de narración'
           }
+        },
+        'etica': {
+          id: 'etica', parts: null, totalParts: 118,
+          glossario: 'assets/livros/etica-glossario.js',
+          saveKey: 'etica-progress-v1', prefix: 'https://archive.org/download/etica-espinoza-audiobook-pt-br/etica-parte-',
+          over: 'Ler ouvindo · Tratado de 1677 · CC BY-SA 3.0',
+          title: 'Ética',
+          authorName: 'Baruch Spinoza', cover: 'assets/etica-capa.webp',
+          byline: 'de <strong>Baruch Spinoza</strong> — tradução colaborativa do Wikisource (pt.wikisource.org), a partir da versão inglesa de R. H. M. Elwes · texto e narração sob licença CC BY-SA 3.0 · narração em voz masculina calma, gerada por IA',
+          lede: 'Publicada em 1677, depois da morte de Spinoza, a Ética demonstra Deus, a mente, os afetos e a liberdade à maneira dos geômetras: definições, axiomas, proposições e demonstrações. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong> em português: as 118 partes, das definições de Deus à liberdade humana. O inglês chega em 18 de dezembro.',
+          endText: 'Fim do livro — você leu e ouviu a Ética inteira, até a última parte.',
+          cardPrefix: 'et', padDigits: 3, shelfMeta: '118 partes · 11 h 12 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -2563,7 +2594,7 @@
         var m = Math.floor(s / 60), r = Math.floor(s % 60);
         return m + ':' + (r < 10 ? '0' : '') + r;
       }
-      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function pad(n) { var d = (BOOK && BOOK.padDigits) || 2; var t = '' + n; while (t.length < d) t = '0' + t; return t; }
       function fileFor(n) { return BOOK.prefix + pad(n) + '.mp3'; }
 
       // cabeçalho do livro aberto (cobertura, lista de partes, títulos)
@@ -3614,6 +3645,7 @@
         shelfProgress(BOOKS['ivan-ilitch'], 'ii');
         shelfProgress(BOOKS['pequeno-principe'], 'pp');
         shelfProgress(BOOKS['o-principe'], 'pr');
+        shelfProgress(BOOKS['etica'], 'et');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -4013,6 +4045,7 @@
           ivanNote: 'O espanhol ainda não entrou: não achamos uma tradução livre confirmada de A Morte de Ivan Ilitch em espanhol. Está nos planos — quando aparecer uma tradução em domínio público ou liberada com crédito, ela entra na estante.',
           ppNote: 'O francês e o inglês ainda estão protegidos por direitos autorais, então não entram por enquanto. O espanhol europeu está nos planos, ao lado do latino que já está na estante.',
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
+          eticaNote: 'Por enquanto a Ética está em português. O inglês chega em 18 de dezembro, e francês e italiano estão a caminho.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
         },
         en: {
@@ -4079,6 +4112,7 @@
         else if (bookId === 'ivan-ilitch') note = m.ivanNote;
         else if (bookId === 'pequeno-principe') note = m.ppNote;
         else if (bookId === 'o-principe') note = m.principeNote;
+        else if (bookId === 'etica') note = m.eticaNote || '';
         else if (bookId === 'dom-casmurro' || bookId === 'iracema' || bookId === 'bras-cubas') note = m.dcNote;
         else if (avail.length >= 4) note = m.fullNote;
         var noteEl = document.getElementById('langNote');
@@ -4486,7 +4520,7 @@
         function shelfTxt() { return T.pt; }
 
         function absUrl(rel) { return new URL(rel, document.baseURI).href; }
-        function relFor(prefix, n) { return prefix + padN(n) + '.mp3'; }
+        function relFor(prefix, n) { var d = /etica-parte-$/.test(prefix) ? 3 : 2; var t = '' + n; while (t.length < d) t = '0' + t; return prefix + t + '.mp3'; }
         function fmtSize(bytes) {
           if (!bytes || bytes <= 0) return '';
           var mb = bytes / 1048576;

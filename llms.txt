@@ -28,3 +28,4 @@ A Estante Aberta reúne clássicos completos em português (e outros idiomas qua
 ## Licenças
 
 Textos em domínio público ou com licença indicada em cada livro. Narrações sob Creative Commons BY 4.0 com crédito à Estante Aberta e à fonte do texto de cada livro (Ética em português: CC BY-SA 3.0). Código do site sob GNU GPL v3.
+- [Ética — Baruch Spinoza](https://estante-aberta.github.io/Estante-Aberta/livro/etica.html): ler e ouvir grátis, completo em português.
