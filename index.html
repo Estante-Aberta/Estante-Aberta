@@ -2400,9 +2400,67 @@
           return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
         } catch (e) { return {}; }
       }
+      // Semeadura retroativa (uma vez só): se ainda não há registro mensal,
+      // o progresso já salvo no aparelho entra no mês atual — livros marcados
+      // como lidos contam inteiros e os em andamento contam as partes já
+      // concluídas. Nunca sobrescreve registro que já tenha dados reais.
+      function seedMonthlyFromProgress() {
+        var all = readMonthly();
+        if (all._seeded) return;
+        var hasReal = Object.keys(all).some(function (k) {
+          return k !== '_seeded' && all[k] && (all[k].parts || 0) > 0;
+        });
+        all._seeded = 1;
+        if (hasReal) {
+          try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+          return;
+        }
+        var states = {};
+        try { states = JSON.parse(localStorage.getItem('estante-estado-v1') || '{}') || {}; } catch (e) {}
+        var key = monthKeyOf(new Date());
+        var month = { parts: 0, seconds: 0, books: {}, seen: {} };
+        Object.keys(BOOKS).forEach(function (id) {
+          var book = BOOKS[id];
+          var done = !!(states[id] && states[id].s === 'lido');
+          // melhor progresso entre os idiomas do livro
+          var best = null;
+          bookLangs(book).forEach(function (lang) {
+            var v = (lang === 'pt') ? (book.pt || book) : book[lang];
+            if (!v || !v.saveKey || !v.totalParts) return;
+            var d = null;
+            try { d = JSON.parse(localStorage.getItem(v.saveKey) || 'null'); } catch (e) {}
+            if (!d || typeof d.part !== 'number') return;
+            var completed = Math.max(0, Math.min(v.totalParts,
+              d.part + ((d.dur && d.time >= d.dur - 3) ? 1 : 0)));
+            if (!best || completed / v.totalParts > best.completed / best.v.totalParts) {
+              best = { lang: lang, v: v, completed: completed };
+            }
+          });
+          var lang, variant, count;
+          if (done) {
+            lang = best ? best.lang : 'pt';
+            variant = best ? best.v : (book.pt || book);
+            count = variant.totalParts || 0;
+          } else if (best && best.completed > 0) {
+            lang = best.lang; variant = best.v; count = best.completed;
+          } else return;
+          if (!count) return;
+          // duração média por parte a partir do shelfMeta ("29 partes · 2 h 27 min…")
+          var avg = 300;
+          var m = /(\d+)\s*h\s*(\d+)\s*min/.exec(variant.shelfMeta || '');
+          if (m && variant.totalParts) avg = ((+m[1]) * 3600 + (+m[2]) * 60) / variant.totalParts;
+          for (var n = 1; n <= count; n++) month.seen[id + '|' + lang + '|' + n] = 1;
+          month.parts += count;
+          month.seconds += Math.round(avg * count);
+          month.books[id] = 1;
+        });
+        if (month.parts > 0) all[key] = month;
+        try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+      }
       function recordPartDone(index) {
         var part = PARTS[index];
         if (!part || !BOOK) return;
+        seedMonthlyFromProgress();
         var key = monthKeyOf(new Date());
         var all = readMonthly();
         var month = all[key];
@@ -2423,6 +2481,7 @@
         var chart = document.getElementById('monthlyChart');
         var summary = document.getElementById('monthlySummary');
         if (!chart || !summary) return;
+        seedMonthlyFromProgress();
         var all = readMonthly();
         var now = new Date();
         var months = [];
