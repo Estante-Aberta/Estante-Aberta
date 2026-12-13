@@ -3024,6 +3024,20 @@
         });
       }
       audio.addEventListener('canplay', function () { disarmLoadWatchdog(); hideAudioErr(); });
+      // Vigia de travamento no meio da parte: se o tempo não avança por
+      // 8s com o play ligado (rede oscilou, servidor pausou o envio),
+      // recarrega a parte no mesmo ponto e retoma sozinho.
+      var stallLastT = -1, stallSince = 0;
+      setInterval(function () {
+        if (currentView !== 'reader' || audio.paused || userPaused || !audio.getAttribute('src')) { stallLastT = -1; return; }
+        var t = audio.currentTime || 0;
+        if (t !== stallLastT) { stallLastT = t; stallSince = Date.now(); return; }
+        if (stallSince && Date.now() - stallSince > 8000) {
+          stallSince = Date.now();
+          pendingSeek = t; pendingPlay = true; playWanted = true;
+          reloadCurrentPart();
+        }
+      }, 2000);
       audio.addEventListener('playing', function () { disarmLoadWatchdog(); hideAudioErr(); });
       audio.addEventListener('error', function () {
         if (currentView !== 'reader' || !audio.getAttribute('src')) return;
