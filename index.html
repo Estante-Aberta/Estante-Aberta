@@ -3618,13 +3618,14 @@
         renderShelves();
       }
 
-      // Cada cartão mora numa seção de gênero ("casa"); conforme o estado,
-      // ele se muda para a prateleira correspondente e volta para casa
-      // quando a marcação sai. Cada livro aparece uma vez só na estante.
+      // Cada cartão mora numa seção de gênero ("casa") e nunca sai dela.
+      // Conforme o estado, um atalho (clone) aparece também na prateleira
+      // correspondente — "Lendo/ouvindo", "Quero ler" ou "Lidos" — com o
+      // mesmo progresso e selo do cartão da casa.
       var cardHomes = [];
       function countLabel(n) { return n + (n === 1 ? ' livro' : ' livros'); }
-      function paintCardState(it) {
-        var card = it.h.card;
+      function paintCardState(it, cardOverride) {
+        var card = cardOverride || it.h.card;
         var pill = card.querySelector('.book-status');
         if (pill) {
           pill.textContent = it.where === 'done' ? 'Lido/ouvido'
@@ -3657,26 +3658,49 @@
           var at = (where === 'doing' && prog.d.at) ? prog.d.at : (st && st.at ? st.at : 0);
           buckets[where].push({ h: h, at: at, st: st, where: where });
         });
+        // todos os cartões originais ficam na casa (gênero), na ordem do
+        // catálogo, tenham estado ou não
+        var all = buckets.doing.concat(buckets.want, buckets.done, buckets.home);
+        all.sort(function (a, b) { return a.h.order - b.h.order; });
+        all.forEach(function (it) { it.h.grid.appendChild(it.h.card); paintCardState(it); });
         ['doing', 'want', 'done'].forEach(function (k) {
           // mais recente primeiro: último livro mexido no topo da prateleira
           buckets[k].sort(function (a, b) { return b.at - a.at; });
-          buckets[k].forEach(function (it) { grids[k].appendChild(it.h.card); paintCardState(it); });
+          grids[k].innerHTML = '';
+          buckets[k].forEach(function (it) {
+            var clone = it.h.card.cloneNode(true);
+            clone.classList.add('state-clone');
+            // sem ids duplicados: o clone é só atalho visual/clicável
+            clone.removeAttribute('id');
+            clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+            clone.addEventListener('click', function () { openBook(it.h.id, false); });
+            clone.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                openBook(it.h.id, false);
+              }
+            });
+            clone.querySelectorAll('[data-state-btn]').forEach(function (b) {
+              b.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleBookState(it.h.id, b.getAttribute('data-state-btn'));
+              });
+            });
+            grids[k].appendChild(clone);
+            paintCardState(it, clone);
+          });
           var sec = grids[k].closest('section');
           sec.hidden = buckets[k].length === 0;
           var count = sec.querySelector('.genre-count');
           if (count) count.textContent = countLabel(buckets[k].length);
         });
-        buckets.home.sort(function (a, b) { return a.h.order - b.h.order; });
-        buckets.home.forEach(function (it) { it.h.grid.appendChild(it.h.card); paintCardState(it); });
         var seen = [];
         cardHomes.forEach(function (h) {
           if (!h.section || seen.indexOf(h.section) >= 0) return;
           seen.push(h.section);
-          // a seção some se todos os livros do gênero estão em prateleiras
-          // de estado, mas a contagem é sempre o total do gênero no
-          // catálogo — não só os cartões que sobraram nesta seção
-          var remaining = h.grid.querySelectorAll('.book-card').length;
-          h.section.hidden = remaining === 0;
+          // a seção do gênero sempre aparece (os cartões não saem dela) e
+          // a contagem é o total do gênero no catálogo
+          h.section.hidden = false;
           var total = cardHomes.filter(function (x) { return x.section === h.section; }).length;
           var c = h.section.querySelector('.genre-count');
           if (c) c.textContent = countLabel(total);
@@ -3839,7 +3863,7 @@
       function moveDetailsToReader(id) {
         restoreDetails();
         var panel = document.getElementById('bookDetails');
-        var card = document.querySelector('.book-card[data-book-id="' + id + '"]');
+        var card = document.querySelector('.book-card:not(.state-clone)[data-book-id="' + id + '"]');
         if (!panel || !card) return;
         var info = card.querySelector('.book-info');
         if (!info) return;
