@@ -766,6 +766,8 @@
       }
 
       /* ---- Aviso: a função de pedidos ainda está em desenvolvimento ---- */
+      .req-modal-card label { display: block; margin: 0 0 12px; font-size: .95rem; }
+      .req-modal-card input { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line, #ccc); border-radius: 8px; font: inherit; background: var(--paper, #fff); color: var(--ink); box-sizing: border-box; }
       .req-modal[hidden] { display: none !important; }
       .req-modal {
         position: fixed; inset: 0; z-index: 60;
@@ -837,11 +839,19 @@
             <div class="req-modal-backdrop" data-req-close></div>
             <div class="req-modal-card">
               <h2 id="reqModalTitle">Pedir um livro</h2>
-              <p>Quer um clássico na estante? Manda o título e o autor na DM do nosso Instagram, <strong>@estanteaberta.classicos</strong>. Só entram obras em domínio público: se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria.</p>
-              <p>Estamos preparando um formulário de pedidos que não colete dado nenhum de quem pede. Enquanto ele não fica pronto, o pedido é pela DM mesmo.</p>
-              <div class="req-modal-actions">
-                <button class="req-closebtn" id="reqModalClose" type="button">Entendi</button>
-              </div>
+              <p>Quer um clássico na estante? Só entram obras em domínio público: se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria. O pedido é anônimo, não coletamos dado nenhum de quem pede.</p>
+              <form id="reqForm">
+                <label>Título do livro <input name="titulo" required maxlength="120" autocomplete="off" /></label>
+                <label>Autor <input name="autor" required maxlength="80" autocomplete="off" /></label>
+                <label>Seu e-mail (opcional, só para avisarmos quando entrar) <input name="email" type="email" maxlength="120" autocomplete="off" /></label>
+                <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+                <p id="reqStatus" role="status"></p>
+                <div class="req-modal-actions">
+                  <button class="req-closebtn" type="submit" id="reqSend">Enviar pedido</button>
+                  <button class="req-closebtn" id="reqModalClose" type="button">Fechar</button>
+                </div>
+              </form>
+              <p>Prefere falar com a gente? Pede na DM do <strong>@estanteaberta.classicos</strong>.</p>
             </div>
           </div>
         </div>
@@ -4142,6 +4152,22 @@
           cta.focus();
         }
         cta.addEventListener('click', openModal);
+        var form = document.getElementById('reqForm');
+        if (form) form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var status = document.getElementById('reqStatus');
+          var send = document.getElementById('reqSend');
+          var data = { titulo: form.titulo.value, autor: form.autor.value, email: form.email.value, site: form.site.value };
+          send.disabled = true; status.textContent = 'Enviando…';
+          fetch('https://estanteaberta.estanteaberta.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (j && j.success) { status.textContent = 'Pedido recebido. Obrigado!'; form.reset(); }
+              else status.textContent = 'Não deu para enviar agora. Tenta de novo ou pede na DM do Instagram.';
+            })
+            .catch(function () { status.textContent = 'Não deu para enviar agora. Tenta de novo ou pede na DM do Instagram.'; })
+            .finally(function () { send.disabled = false; });
+        });
         document.getElementById('reqModalClose').addEventListener('click', closeModal);
         modal.querySelector('[data-req-close]').addEventListener('click', closeModal);
         document.addEventListener('keydown', function (e) {
