@@ -3715,6 +3715,8 @@
         loadReaderText();
         document.body.classList.remove('on-shelf');
         if (!skipHash) setHash('/livro/' + id);
+        // contagem agregada e anônima por livro (GoatCounter, sem cookies)
+        try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/livro/' + id, title: book.title || id }); } catch (e) {}
         window.scrollTo({ top: 0 });
       }
       function showShelf(skipHash) {
