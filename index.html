@@ -837,44 +837,11 @@
             <div class="req-modal-backdrop" data-req-close></div>
             <div class="req-modal-card">
               <h2 id="reqModalTitle">Pedir um livro</h2>
-              <p>Peça um clássico para a estante. Só entram obras em domínio público: se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria. Livros ainda protegidos por direitos autorais não podem ser incluídos.</p>
-              <form id="reqForm">
-                <label style="display:block;margin:0 0 10px">Título do livro
-                  <input name="titulo" required maxlength="120" style="display:block;width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit" />
-                </label>
-                <label style="display:block;margin:0 0 10px">Autor
-                  <input name="autor" required maxlength="80" style="display:block;width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit" />
-                </label>
-                <label style="display:block;margin:0 0 10px">Seu e-mail (opcional, para avisarmos quando entrar)
-                  <input name="email" type="email" maxlength="120" style="display:block;width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit" />
-                </label>
-                <p id="reqStatus" role="status" style="margin:0 0 12px"></p>
-                <div class="req-modal-actions">
-                  <button class="req-closebtn" id="reqSubmit" type="submit">Enviar pedido</button>
-                  <button class="req-closebtn" id="reqModalClose" type="button">Fechar</button>
-                </div>
-              </form>
-              <p style="margin-top:14px">Prefere pelo Instagram? Manda na DM do @estanteaberta.classicos.</p>
-              <script>
-              document.getElementById('reqForm').addEventListener('submit', function (ev) {
-                ev.preventDefault();
-                var f = ev.target, st = document.getElementById('reqStatus'), btn = document.getElementById('reqSubmit');
-                btn.disabled = true; st.textContent = 'Enviando…';
-                fetch('https://api.web3forms.com/submit', {
-                  method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                  body: JSON.stringify({
-                    access_key: '54fb0d34-02ae-4c2d-8570-35a46cdfcd03',
-                    subject: 'Pedido de livro — Estante Aberta',
-                    from_name: 'Estante Aberta',
-                    titulo: f.titulo.value, autor: f.autor.value, email: f.email.value || 'não informado'
-                  })
-                }).then(function (r) { return r.json(); }).then(function (d) {
-                  if (d.success) { st.textContent = 'Pedido enviado. Obrigado! Se o livro estiver em domínio público, ele entra na fila da curadoria.'; f.reset(); }
-                  else { st.textContent = 'Não deu para enviar agora. Tente de novo ou peça pela DM do Instagram.'; }
-                }).catch(function () { st.textContent = 'Não deu para enviar agora. Tente de novo ou peça pela DM do Instagram.'; })
-                .finally(function () { btn.disabled = false; });
-              });
-              </script>
+              <p>Quer um clássico na estante? Manda o título e o autor na DM do nosso Instagram, <strong>@estanteaberta.classicos</strong>. Só entram obras em domínio público: se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria.</p>
+              <p>Estamos preparando um formulário de pedidos que não colete dado nenhum de quem pede. Enquanto ele não fica pronto, o pedido é pela DM mesmo.</p>
+              <div class="req-modal-actions">
+                <button class="req-closebtn" id="reqModalClose" type="button">Entendi</button>
+              </div>
             </div>
           </div>
         </div>
