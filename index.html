@@ -521,6 +521,65 @@
       .book-details .lang-other-btn { margin: 0 0 11px; }
       .book-details .state-row { flex-direction: row; flex-wrap: wrap; margin-top: 4px; }
       .book-details .state-btn { flex: 1 1 140px; }
+
+      /* ---- Compartilhar + mais do mesmo autor / mesmo gênero (painel do livro) ---- */
+      .book-extras { margin-top: 14px; }
+      .share-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .share-btn {
+        font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+        background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+        border-radius: 12px; padding: 9px 16px; min-height: 44px;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .share-btn svg { width: 17px; height: 17px; flex: none; }
+      .share-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .share-status { font-size: .88rem; color: var(--ink-soft); }
+      .share-status:empty { display: none; }
+      .related { margin-top: 18px; }
+      .related h3 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: 1.12rem; line-height: 1.15; margin: 0 0 10px;
+      }
+      .related-row {
+        display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+        padding: 2px 2px 10px; scrollbar-width: thin;
+      }
+      .related-card {
+        flex: 0 0 104px; scroll-snap-align: start; cursor: pointer;
+        font: inherit; text-align: left; background: transparent; border: 0;
+        padding: 0; color: var(--ink); border-radius: 10px;
+      }
+      @media (min-width: 700px) { .related-card { flex-basis: 124px; } }
+      .related-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+      .related-card img {
+        width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+        border-radius: 10px; border: 1px solid var(--line);
+      }
+      .related-title {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: .92rem; line-height: 1.18; margin-top: 7px;
+      }
+      .related-author, .related-meta {
+        display: block; font-size: .76rem; line-height: 1.35; color: var(--ink-soft);
+      }
+      .related-author {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+
+      /* ---- Ordenação discreta da estante (ao lado da busca) ---- */
+      .shelf-sort {
+        margin-top: 10px; display: flex; align-items: center; gap: 8px;
+        font-size: .88rem; color: var(--ink-soft);
+      }
+      .shelf-sort select {
+        font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+        background: var(--bg-raise); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 7px 10px; min-height: 40px; max-width: 100%;
+      }
+      .shelf-sort select:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .book-status {
         align-self: flex-start; margin: 0 0 9px; font-size: .66rem; font-weight: 700;
         letter-spacing: .07em; text-transform: uppercase; color: var(--accent);
@@ -865,6 +924,14 @@
           <div class="shelf-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
             <input id="shelfSearch" type="search" placeholder="Buscar por título ou autor…" aria-label="Buscar livros por título ou autor" autocomplete="off" />
+          </div>
+          <div class="shelf-sort">
+            <label for="shelfSort">Ordenar:</label>
+            <select id="shelfSort" aria-label="Ordenar os livros da estante">
+              <option value="padrao">Ordem da estante</option>
+              <option value="curtos">Mais curtos primeiro</option>
+              <option value="alfa">Título (A–Z)</option>
+            </select>
           </div>
           <div class="req-modal" id="reqModal" hidden role="dialog" aria-modal="true" aria-labelledby="reqModalTitle">
             <div class="req-modal-backdrop" data-req-close></div>
@@ -1584,7 +1651,7 @@
          capas, interface e metadados. */
       var BOOKS = {
         'o-cortico': {
-          id: 'o-cortico', parts: null, totalParts: 113,
+          id: 'o-cortico', parts: null, totalParts: 113, durMin: 586,
           glossario: 'assets/livros/o-cortico-glossario.js',
           saveKey: 'o-cortico-progress-v1', prefix: 'https://archive.org/download/o-cortico-aluisio-azevedo-audiobook-pt-br/o-cortico-parte-',
           over: 'Ler ouvindo · Romance de 1890 · Domínio público',
@@ -1606,7 +1673,7 @@
           }
         },
         'noites-brancas': {
-          id: 'noites-brancas', parts: null, totalParts: 29,
+          id: 'noites-brancas', parts: null, totalParts: 29, durMin: 147,
           glossario: 'assets/livros/noites-brancas-glossario.js',
           saveKey: 'noites-brancas-progress-v1', prefix: 'https://archive.org/download/noites-brancas-dostoievski-audiobook-pt-br/noites-brancas-parte-',
           over: 'Ler ouvindo · Novela de 1848 · Domínio público',
@@ -1648,7 +1715,7 @@
           }
         },
         'gente-pobre': {
-          id: 'gente-pobre', parts: null, totalParts: 71,
+          id: 'gente-pobre', parts: null, totalParts: 71, durMin: 365,
           glossario: 'assets/livros/gente-pobre-glossario.js',
           saveKey: 'gente-pobre-progress-v1', prefix: 'https://archive.org/download/gente-pobre-dostoievski-audiobook-pt-br/gente-pobre-parte-',
           over: 'Ler ouvindo · Romance epistolar de 1846 · Domínio público',
@@ -1690,7 +1757,7 @@
           }
         },
         'dom-casmurro': {
-          id: 'dom-casmurro', parts: null, totalParts: 91,
+          id: 'dom-casmurro', parts: null, totalParts: 91, durMin: 509,
           saveKey: 'dom-casmurro-progress-v1', prefix: 'https://archive.org/download/dom-casmurro-machado-assis-audiobook-pt-br/dom-casmurro-parte-',
           over: 'Ler ouvindo · Romance de 1899 · Domínio público',
           title: 'Dom Casmurro',
@@ -1701,7 +1768,7 @@
           glossario: 'assets/livros/dom-casmurro-glossario.js'
         },
         'iracema': {
-          id: 'iracema', parts: null, totalParts: 38,
+          id: 'iracema', parts: null, totalParts: 38, durMin: 219,
           glossario: 'assets/livros/iracema-glossario.js',
           saveKey: 'iracema-progress-v1', prefix: 'https://archive.org/download/iracema-jose-de-alencar-audiobook-pt-br/iracema-parte-',
           over: 'Ler ouvindo · Romance de 1865 · Domínio público',
@@ -1713,7 +1780,7 @@
           cardPrefix: 'ir', shelfMeta: '38 partes · 3 h 39 min de narração', lang: 'pt', langs: ['pt']
         },
         'bras-cubas': {
-          id: 'bras-cubas', parts: null, totalParts: 88,
+          id: 'bras-cubas', parts: null, totalParts: 88, durMin: 473,
           glossario: 'assets/livros/bras-cubas-glossario.js',
           saveKey: 'bras-cubas-progress-v1', prefix: 'https://archive.org/download/memorias-postumas-de-bras-cubas-machado-de-assis-audiobook-pt-br/bras-cubas-parte-',
           over: 'Ler ouvindo · Romance de 1881 · Domínio público',
@@ -1725,7 +1792,7 @@
           cardPrefix: 'bc', shelfMeta: '88 partes · 7 h 53 min de narração', lang: 'pt', langs: ['pt']
         },
         'frankenstein': {
-          id: 'frankenstein', parts: null, totalParts: 96,
+          id: 'frankenstein', parts: null, totalParts: 96, durMin: 445,
           glossario: 'assets/livros/frankenstein-glossario.js',
           saveKey: 'frankenstein-progress-v1', prefix: 'https://archive.org/download/frankenstein-mary-shelley-audiobook-pt-br/frankenstein-parte-',
           over: 'Ler ouvindo · Romance de 1818 · Domínio público',
@@ -1767,7 +1834,7 @@
           }
         },
         'ivan-ilitch': {
-          id: 'ivan-ilitch', parts: null, totalParts: 30,
+          id: 'ivan-ilitch', parts: null, totalParts: 30, durMin: 187,
           glossario: 'assets/livros/ivan-ilitch-glossario.js',
           saveKey: 'ivan-ilitch-progress-v1', prefix: 'https://archive.org/download/a-morte-de-ivan-ilitch-tolstoi-audiobook-pt-br/ivan-ilitch-parte-',
           over: 'Ler ouvindo · Novela de 1886 · Domínio público',
@@ -1789,7 +1856,7 @@
           }
         },
         'pequeno-principe': {
-          id: 'pequeno-principe', parts: null, totalParts: 20,
+          id: 'pequeno-principe', parts: null, totalParts: 20, durMin: 104,
           glossario: 'assets/livros/pequeno-principe-glossario.js',
           saveKey: 'pequeno-principe-progress-v1', prefix: 'https://archive.org/download/o-pequeno-principe-saint-exupery-audiobook-pt-br/pequeno-principe-parte-',
           over: 'Ler ouvindo · Fábula de 1943 · Domínio público no Brasil',
@@ -1811,7 +1878,7 @@
           }
         },
         'o-principe': {
-          id: 'o-principe', parts: null, totalParts: 51,
+          id: 'o-principe', parts: null, totalParts: 51, durMin: 186,
           glossario: 'assets/livros/o-principe-glossario.js',
           saveKey: 'o-principe-progress-v1', prefix: 'https://archive.org/download/o-principe-maquiavel-audiobook-pt-br/o-principe-parte-',
           over: 'Ler ouvindo · Tratado de 1532 · Domínio público',
@@ -1863,7 +1930,7 @@
           }
         },
         'etica': {
-          id: 'etica', parts: null, totalParts: 118,
+          id: 'etica', parts: null, totalParts: 118, durMin: 672,
           glossario: 'assets/livros/etica-glossario.js',
           saveKey: 'etica-progress-v1', prefix: 'https://archive.org/download/etica-espinoza-audiobook-pt-br/etica-parte-',
           over: 'Ler ouvindo · Tratado de 1677 · CC BY-SA 3.0',
@@ -3654,6 +3721,45 @@
       // Conforme o estado, um atalho (clone) aparece também na prateleira
       // correspondente — "Lendo/ouvindo", "Quero ler" ou "Lidos" — com o
       // mesmo progresso e selo do cartão da casa.
+
+      /* ---- Ordenação da estante: ordem do catálogo (padrão), mais
+         curtos primeiro ou titulo de A a Z. Reordena os cartões dentro
+         de cada prateleira de gênero; as prateleiras de estado seguem
+         por recência. A escolha fica guardada neste aparelho. ---- */
+      var shelfSortMode = 'padrao';
+      try {
+        var storedSort = localStorage.getItem('estante-ordenacao-v1');
+        if (storedSort === 'curtos' || storedSort === 'alfa') shelfSortMode = storedSort;
+      } catch (e) {}
+      function bookDurMin(id) {
+        var b = BOOKS[id];
+        return (b && b.durMin) ? b.durMin : 99999;
+      }
+      function fmtDurMin(mins) {
+        if (!mins) return '';
+        var h = Math.floor(mins / 60), m = mins % 60;
+        return h ? (h + ' h ' + (m < 10 ? '0' : '') + m + ' min') : (m + ' min');
+      }
+      function sortCompare(a, b) {
+        if (shelfSortMode === 'curtos') {
+          var d = bookDurMin(a.h.id) - bookDurMin(b.h.id);
+          if (d) return d;
+        } else if (shelfSortMode === 'alfa') {
+          var t = (BOOKS[a.h.id].title || '').localeCompare(BOOKS[b.h.id].title || '', 'pt-BR');
+          if (t) return t;
+        }
+        return a.h.order - b.h.order;
+      }
+      (function () {
+        var sel = document.getElementById('shelfSort');
+        if (!sel) return;
+        sel.value = shelfSortMode;
+        sel.addEventListener('change', function () {
+          shelfSortMode = (sel.value === 'curtos' || sel.value === 'alfa') ? sel.value : 'padrao';
+          try { localStorage.setItem('estante-ordenacao-v1', shelfSortMode); } catch (e) {}
+          renderShelves();
+        });
+      })();
       var cardHomes = [];
       function countLabel(n) { return n + (n === 1 ? ' livro' : ' livros'); }
       function paintCardState(it, cardOverride) {
@@ -3693,7 +3799,7 @@
         // todos os cartões originais ficam na casa (gênero), na ordem do
         // catálogo, tenham estado ou não
         var all = buckets.doing.concat(buckets.want, buckets.done, buckets.home);
-        all.sort(function (a, b) { return a.h.order - b.h.order; });
+        all.sort(sortCompare);
         all.forEach(function (it) { it.h.grid.appendChild(it.h.card); paintCardState(it); });
         ['doing', 'want', 'done'].forEach(function (k) {
           // mais recente primeiro: último livro mexido no topo da prateleira
@@ -3891,6 +3997,128 @@
       // texto e botões de estado) moram no painel do cabeçalho do leitor
       // enquanto o livro está aberto; os nós são os mesmos do cartão, então
       // IDs e cliques continuam valendo, e voltam ao cartão ao sair.
+
+      /* ---- Compartilhar o livro + "Mais do mesmo autor" e "Voce tambem
+         pode gostar" (mesmo gênero), no painel de detalhes do leitor.
+         O bloco é montado ao abrir o livro e removido ao sair, junto
+         com os nós movidos do cartão. ---- */
+      var SITE_BASE = 'https://estante-aberta.github.io/Estante-Aberta/';
+      function copyTextFallback(text, done) {
+        function legacy() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            done(!!ok);
+          } catch (e) { done(false); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, legacy);
+        } else legacy();
+      }
+      function shareBook(book, btn, status) {
+        var url = SITE_BASE + 'livro/' + book.id + '.html';
+        var data = {
+          title: book.title + ' — Estante Aberta',
+          text: 'Leia e ouça "' + book.title + '", de ' + book.authorName +
+            ', de graça na Estante Aberta, com o texto acompanhando a narração.',
+          url: url
+        };
+        function copied() {
+          copyTextFallback(url, function (ok) {
+            status.textContent = ok ? 'Link copiado!' : url;
+            if (ok) setTimeout(function () { status.textContent = ''; }, 3000);
+          });
+        }
+        if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+          navigator.share(data).catch(function (err) {
+            // fechar o menu de compartilhar não é erro: não copia nada
+            if (!err || err.name !== 'AbortError') copied();
+          });
+        } else copied();
+      }
+      function relatedCard(book) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'related-card';
+        b.setAttribute('aria-label', 'Abrir o livro: ' + book.title);
+        var img = document.createElement('img');
+        img.src = book.cover;
+        img.alt = '';
+        img.loading = 'lazy';
+        b.appendChild(img);
+        var t = document.createElement('span');
+        t.className = 'related-title';
+        t.textContent = book.title;
+        b.appendChild(t);
+        var a = document.createElement('span');
+        a.className = 'related-author';
+        a.textContent = book.authorName;
+        b.appendChild(a);
+        if (book.durMin) {
+          var m = document.createElement('span');
+          m.className = 'related-meta';
+          m.textContent = fmtDurMin(book.durMin) + ' de narração';
+          b.appendChild(m);
+        }
+        b.addEventListener('click', function () { openBook(book.id, false); });
+        return b;
+      }
+      function relatedRow(heading, books) {
+        var sec = document.createElement('div');
+        sec.className = 'related';
+        var h = document.createElement('h3');
+        h.textContent = heading;
+        sec.appendChild(h);
+        var row = document.createElement('div');
+        row.className = 'related-row';
+        books.forEach(function (bk) { row.appendChild(relatedCard(bk)); });
+        sec.appendChild(row);
+        return sec;
+      }
+      function renderBookExtras(panel, id) {
+        var book = BOOKS[id];
+        if (!panel || !book) return;
+        var old = panel.querySelector('.book-extras');
+        if (old) old.parentNode.removeChild(old);
+        var box = document.createElement('div');
+        box.className = 'book-extras';
+        var shareRow = document.createElement('div');
+        shareRow.className = 'share-row';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'share-btn';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Compartilhar este livro</span>';
+        var status = document.createElement('span');
+        status.className = 'share-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        btn.addEventListener('click', function () { shareBook(book, btn, status); });
+        shareRow.appendChild(btn);
+        shareRow.appendChild(status);
+        box.appendChild(shareRow);
+        var sameAuthor = Object.keys(BOOKS).filter(function (k) {
+          return k !== id && BOOKS[k].authorName === book.authorName;
+        }).map(function (k) { return BOOKS[k]; });
+        if (sameAuthor.length) box.appendChild(relatedRow('Mais do mesmo autor', sameAuthor));
+        var home = null;
+        cardHomes.forEach(function (h) { if (h.id === id) home = h; });
+        if (home && home.section) {
+          var shown = {};
+          sameAuthor.forEach(function (bk) { shown[bk.id] = 1; });
+          var sameGenre = cardHomes.filter(function (h) {
+            return h.section === home.section && h.id !== id && !shown[h.id];
+          }).map(function (h) { return BOOKS[h.id]; });
+          if (sameGenre.length) box.appendChild(relatedRow('Você também pode gostar', sameGenre.slice(0, 8)));
+        }
+        panel.appendChild(box);
+      }
       var movedDetails = [];
       function moveDetailsToReader(id) {
         restoreDetails();
@@ -3908,10 +4136,15 @@
           if (sel === '.book-desc') node.hidden = false;
           panel.appendChild(node);
         });
-        panel.hidden = movedDetails.length === 0;
+        renderBookExtras(panel, id);
+        panel.hidden = false;
       }
       function restoreDetails() {
         var panel = document.getElementById('bookDetails');
+        if (panel) {
+          var extras = panel.querySelector('.book-extras');
+          if (extras) extras.parentNode.removeChild(extras);
+        }
         for (var i = movedDetails.length - 1; i >= 0; i--) {
           var m = movedDetails[i];
           m.node.hidden = m.wasHidden;
