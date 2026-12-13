@@ -593,6 +593,33 @@
       .progress-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .progress-status { margin: 10px 0 0; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
       .progress-status:empty { display: none; }
+
+      /* ---- Leituras feitas no mês (gráfico) ---- */
+      .monthly-box {
+        margin: 30px 0 0; max-width: 62ch;
+        background: var(--bg-raise); border: 1px solid var(--line);
+        border-radius: 16px; padding: 16px;
+      }
+      .monthly-box h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: 1.25rem; line-height: 1.15; margin: 0 0 4px;
+      }
+      .monthly-sub { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
+      .monthly-chart {
+        display: flex; align-items: flex-end; gap: 10px;
+        height: 104px; margin: 16px 0 8px;
+      }
+      .monthly-col { flex: 1; min-width: 0; text-align: center; }
+      .monthly-bar {
+        background: var(--accent); opacity: .35;
+        border-radius: 6px 6px 0 0; min-height: 2px;
+      }
+      .monthly-col.is-current .monthly-bar { opacity: 1; }
+      .monthly-count { font-size: .78rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+      .monthly-col.is-current .monthly-count { color: var(--ink); }
+      .monthly-label { font-size: .78rem; color: var(--ink-soft); margin-top: 5px; }
+      .monthly-col.is-current .monthly-label { font-weight: 700; color: var(--ink); }
+      .monthly-summary { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--ink); }
       .book-meta { margin: 0 0 9px; font-size: .8rem; font-weight: 600; color: var(--ink); }
       .book-card .track { margin-bottom: 8px; }
       .book-prog { margin: 0 0 11px; font-size: .82rem; line-height: 1.45; color: var(--ink-soft); }
@@ -1227,6 +1254,12 @@
           </section>
           <p class="shelf-note">Todo livro novo que você pedir entra nesta mesma estante, como livro separado, com a própria página de leitura e o próprio progresso salvo. O texto e o áudio de cada livro carregam por fora, um por vez, então a estante continua leve mesmo quando tiver muitos livros.</p>
           <p class="shelf-dl-note" id="shelfDlNote" hidden></p>
+          <section class="monthly-box" aria-labelledby="monthlyTitle">
+            <h2 id="monthlyTitle">Suas leituras</h2>
+            <p class="monthly-sub">Partes concluídas por mês, guardadas só neste aparelho.</p>
+            <div class="monthly-chart" id="monthlyChart" role="img" aria-label="Gráfico de partes concluídas nos últimos meses"></div>
+            <p class="monthly-summary" id="monthlySummary"></p>
+          </section>
           <section class="progress-box" aria-labelledby="progressTitle">
             <h2 id="progressTitle">Seu progresso, guardado com você</h2>
             <p>Suas prateleiras, marcadores e o ponto onde você parou em cada livro ficam salvos neste aparelho. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar.</p>
@@ -2350,6 +2383,86 @@
         lastSaveAt = 0;
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
       }
+      // ---- Leituras feitas no mês: registro local, sem conta ----
+      // Chave estante-leituras-mes-v1: { "AAAA-MM": { parts, seconds,
+      // books: { id: 1 }, seen: { "livro|idioma|parte": 1 } } }.
+      // A mesma parte não conta duas vezes no mesmo mês.
+      var MONTHLY_KEY = 'estante-leituras-mes-v1';
+      var MONTH_NAMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+      var MONTH_SHORT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+      function monthKeyOf(d) {
+        var m = d.getMonth() + 1;
+        return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m;
+      }
+      function readMonthly() {
+        try {
+          var d = JSON.parse(localStorage.getItem(MONTHLY_KEY) || '{}');
+          return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+        } catch (e) { return {}; }
+      }
+      function recordPartDone(index) {
+        var part = PARTS[index];
+        if (!part || !BOOK) return;
+        var key = monthKeyOf(new Date());
+        var all = readMonthly();
+        var month = all[key];
+        if (!month || typeof month !== 'object') month = { parts: 0, seconds: 0, books: {}, seen: {} };
+        if (!month.books || typeof month.books !== 'object') month.books = {};
+        if (!month.seen || typeof month.seen !== 'object') month.seen = {};
+        var seenKey = BOOK.id + '|' + (BOOK.lang || 'pt') + '|' + part.n;
+        if (month.seen[seenKey]) return;
+        month.seen[seenKey] = 1;
+        month.parts = (month.parts || 0) + 1;
+        month.seconds = (month.seconds || 0) + (part.dur || 0);
+        month.books[BOOK.id] = 1;
+        all[key] = month;
+        try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+        renderMonthlyReadings();
+      }
+      function renderMonthlyReadings() {
+        var chart = document.getElementById('monthlyChart');
+        var summary = document.getElementById('monthlySummary');
+        if (!chart || !summary) return;
+        var all = readMonthly();
+        var now = new Date();
+        var months = [];
+        for (var back = 5; back >= 0; back--) {
+          var d = new Date(now.getFullYear(), now.getMonth() - back, 1);
+          var data = all[monthKeyOf(d)] || {};
+          months.push({ date: d, parts: data.parts || 0, current: back === 0 });
+        }
+        var max = 0;
+        months.forEach(function (m) { if (m.parts > max) max = m.parts; });
+        chart.innerHTML = '';
+        months.forEach(function (m) {
+          var col = document.createElement('div');
+          col.className = 'monthly-col' + (m.current ? ' is-current' : '');
+          var count = document.createElement('div');
+          count.className = 'monthly-count';
+          count.textContent = m.parts ? String(m.parts) : '';
+          var bar = document.createElement('div');
+          bar.className = 'monthly-bar';
+          bar.style.height = (max && m.parts ? Math.max(6, Math.round(m.parts / max * 72)) : 2) + 'px';
+          var label = document.createElement('div');
+          label.className = 'monthly-label';
+          label.textContent = MONTH_SHORT[m.date.getMonth()];
+          col.appendChild(count);
+          col.appendChild(bar);
+          col.appendChild(label);
+          chart.appendChild(col);
+        });
+        var curData = all[monthKeyOf(now)] || {};
+        var books = curData.books ? Object.keys(curData.books).length : 0;
+        var parts = curData.parts || 0;
+        var secs = curData.seconds || 0;
+        var hours = Math.floor(secs / 3600);
+        var mins = Math.floor((secs % 3600) / 60);
+        var monthName = MONTH_NAMES[now.getMonth()];
+        monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+        summary.textContent = monthName + ': ' + books + (books === 1 ? ' livro' : ' livros') +
+          ' · ' + parts + (parts === 1 ? ' parte' : ' partes') +
+          ' · ' + hours + 'h' + (mins < 10 ? '0' : '') + mins;
+      }
       function showResume(d) {
         var p = PARTS[d.part];
         if (!p) return;
@@ -2796,7 +2909,7 @@
           var remaining = audio.duration - audio.currentTime;
           // 0,18s: só o silêncio final da parte. Com 0,6s a última palavra
           // era cortada (relato de leitura em Dom Casmurro, 12/12/2026).
-          if (remaining > 0 && remaining <= 0.18) loadPart(cur + 1, true);
+          if (remaining > 0 && remaining <= 0.18) { recordPartDone(cur); loadPart(cur + 1, true); }
           // faltando pouco para acabar, garante a próxima parte no aparelho
           else if (remaining <= 75) maybePrefetchNext(cur);
         }
@@ -2826,6 +2939,7 @@
       });
       audio.addEventListener('ended', function () {
         releaseWakeLock();
+        recordPartDone(cur);
         if (cur < PARTS.length - 1) { loadPart(cur + 1, true); }
         else {
           // terminou o livro: limpa a posição e marca como lido/ouvido
@@ -2861,6 +2975,7 @@
           // 0,18s do avanço antecipado; aqui, a cada quadro, não perde
           var remaining = audio.duration - audio.currentTime;
           if (remaining > 0 && remaining <= 0.18 && cur < PARTS.length - 1) {
+            recordPartDone(cur);
             loadPart(cur + 1, true);
             return;
           }
@@ -3165,7 +3280,7 @@
           navigator.mediaSession.setActionHandler('play', function () { userPaused = false; tryPlay(); });
           navigator.mediaSession.setActionHandler('pause', function () { userPaused = true; playWanted = false; audio.pause(); });
           navigator.mediaSession.setActionHandler('previoustrack', function () { if (cur > 0) loadPart(cur - 1, true); });
-          navigator.mediaSession.setActionHandler('nexttrack', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, true); });
+          navigator.mediaSession.setActionHandler('nexttrack', function () { if (cur < PARTS.length - 1) { recordPartDone(cur); loadPart(cur + 1, true); } });
           navigator.mediaSession.setActionHandler('seekbackward', function (d) { audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 15)); });
           navigator.mediaSession.setActionHandler('seekforward', function (d) { if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + ((d && d.seekOffset) || 15)); });
           navigator.mediaSession.setActionHandler('seekto', function (d) { if (d && typeof d.seekTime === 'number' && audio.duration) audio.currentTime = d.seekTime; });
@@ -3211,8 +3326,8 @@
         paintReadOnly();
       });
       document.getElementById('prevBtn').addEventListener('click', function () { if (cur > 0) loadPart(cur - 1, !audio.paused); });
-      document.getElementById('nextBtn').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, !audio.paused); });
-      document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) loadPart(cur + 1, !readOnly); });
+      document.getElementById('nextBtn').addEventListener('click', function () { if (cur < PARTS.length - 1) { recordPartDone(cur); loadPart(cur + 1, !audio.paused); } });
+      document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) { recordPartDone(cur); loadPart(cur + 1, !readOnly); } });
       document.getElementById('rewBtn').addEventListener('click', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
       partSel.addEventListener('change', function () {
         var target = parseInt(partSel.value, 10);
@@ -3440,6 +3555,7 @@
         shelfProgress(BOOKS['ivan-ilitch'], 'ii');
         shelfProgress(BOOKS['pequeno-principe'], 'pp');
         shelfProgress(BOOKS['o-principe'], 'pr');
+        renderMonthlyReadings();
         renderShelves();
       }
 
@@ -4665,7 +4781,8 @@
             k === 'estante-lang-pedidos-v1' || k === 'estante-so-ler-v1' ||
             k === 'estante-modo-leitura-v1' ||
             k === 'estante-glossario-v1' ||
-            k === 'estante-sincronia-v1' || k === 'estante-sincronia-padrao-v2';
+            k === 'estante-sincronia-v1' || k === 'estante-sincronia-padrao-v2' ||
+            k === 'estante-leituras-mes-v1';
         }
         var status = document.getElementById('progressStatus');
         function say(msg) { if (status) status.textContent = msg; }
