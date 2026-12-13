@@ -1,0 +1,30 @@
+# Estante Aberta
+
+> Biblioteca gratuita de clássicos da literatura em domínio público, para ler e ouvir com leitura acompanhada (o texto acompanha a narração), sem conta e sem cadastro. Um livro novo toda semana.
+
+## O que é
+
+A Estante Aberta reúne clássicos completos em português (e outros idiomas quando há tradução livre), com narração em áudio sincronizada com o texto, glossário de palavras difíceis, modo só leitura, só áudio e ler e ouvir. Indicada para quem tem dificuldade de leitura, quer ouvir audiobooks de clássicos de graça ou estudar literatura e filosofia.
+
+## Livros
+
+- [O Cortiço — Aluísio Azevedo](https://estante-aberta.github.io/Estante-Aberta/livro/o-cortico.html): ler e ouvir grátis, completo.
+- [Dom Casmurro — Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/dom-casmurro.html): ler e ouvir grátis, completo.
+- [Iracema — José de Alencar](https://estante-aberta.github.io/Estante-Aberta/livro/iracema.html): ler e ouvir grátis, completo.
+- [Memórias Póstumas de Brás Cubas — Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/bras-cubas.html): ler e ouvir grátis, completo.
+- [Noites Brancas — Fiódor Dostoiévski](https://estante-aberta.github.io/Estante-Aberta/livro/noites-brancas.html): ler e ouvir grátis, completo.
+- [Gente Pobre — Fiódor Dostoiévski](https://estante-aberta.github.io/Estante-Aberta/livro/gente-pobre.html): ler e ouvir grátis, completo.
+- [A Morte de Ivan Ilitch — Liev Tolstói](https://estante-aberta.github.io/Estante-Aberta/livro/ivan-ilitch.html): ler e ouvir grátis, completo.
+- [Frankenstein — Mary Shelley](https://estante-aberta.github.io/Estante-Aberta/livro/frankenstein.html): ler e ouvir grátis, completo.
+- [O Pequeno Príncipe — Antoine de Saint-Exupéry](https://estante-aberta.github.io/Estante-Aberta/livro/pequeno-principe.html): ler e ouvir grátis, completo.
+- [O Príncipe — Nicolau Maquiavel](https://estante-aberta.github.io/Estante-Aberta/livro/o-principe.html): ler e ouvir grátis, completo.
+
+## Links
+
+- Site: https://estante-aberta.github.io/Estante-Aberta/
+- Instagram: https://www.instagram.com/estanteaberta.classicos/
+- Código-fonte (GPL v3): https://github.com/estante-aberta/Estante-Aberta
+
+## Licenças
+
+Textos em domínio público ou com licença indicada em cada livro. Narrações sob Creative Commons BY 4.0 com crédito à Estante Aberta e à fonte do texto de cada livro (Ética em português: CC BY-SA 3.0). Código do site sob GNU GPL v3.
