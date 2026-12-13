@@ -1162,7 +1162,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Infantil e juvenil</h2>
-              <span class="genre-count">1 livro</span>
+              <span class="genre-count">2 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o pequeno príncipe pequeno principe antoine de saint-exupéry saint exupery el principito">
@@ -1184,6 +1184,26 @@
                 <p class="book-prog" id="ppProg"></p>
                 <p class="book-dl" id="ppDl" hidden></p>
                 <button class="open-btn" id="ppBtn" data-open-book="pequeno-principe" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="fábulas de esopo fabulas esopo aesop animais moralidade galo raposa lobo cordeiro formiga cigarra">
+              <img class="cover" src="assets/esopo-capa.webp" alt="Pintura de Esopo idoso, de barba grisalha e coroa de louros, com um pergaminho, cercado por raposa, lobo, corvo com queijo no bico, tartaruga e galo, com oliveiras e ruínas de templo grego ao fundo" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Fábulas de Esopo</h2>
+                <p class="book-author">Esopo · Grécia antiga</p>
+                <p class="book-credit">Tradução atribuída a Manuel Mendes da Vidigueira, edição do Livros Domínio Público (livrosdominiopublico.com.br), a partir do Wikisource (edição de 1848) · ortografia atualizada · compartilhamento gratuito sem fins comerciais</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>O galo e a pérola, o lobo e o cordeiro, a raposa e as uvas, a formiga e a cigarra: 92 fábulas em que animais falam como gente, cada uma fechando com sua moralidade — e, abrindo o livro, a Vida de Esopo, o escravo contador de histórias.</p>
+                <p class="book-meta" id="esMeta">25 partes · 1 h 58 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Fábulas de Esopo">
+                  <button type="button" data-set-lang="pt" data-book="esopo" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="esopo">Outros idiomas</button>
+                <div class="track"><div id="esBar" style="width:0%"></div></div>
+                <p class="book-prog" id="esProg"></p>
+                <p class="book-dl" id="esDl" hidden></p>
+                <button class="open-btn" id="esBtn" data-open-book="esopo" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -1940,6 +1960,18 @@
           lede: 'Publicada em 1677, depois da morte de Spinoza, a Ética demonstra Deus, a mente, os afetos e a liberdade à maneira dos geômetras: definições, axiomas, proposições e demonstrações. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong> em português: as 118 partes, das definições de Deus à liberdade humana. O inglês chega em 18 de dezembro.',
           endText: 'Fim do livro — você leu e ouviu a Ética inteira, até a última parte.',
           cardPrefix: 'et', padDigits: 3, shelfMeta: '118 partes · 11 h 12 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'esopo': {
+          id: 'esopo', parts: null, totalParts: 25, durMin: 118,
+          glossario: 'assets/livros/esopo-glossario.js',
+          saveKey: 'esopo-progress-v1', prefix: 'https://archive.org/download/as-fabulas-de-esopo-audiobook-pt-br/esopo-parte-',
+          over: 'Ler ouvindo · Fábulas da Grécia antiga · Domínio público',
+          title: 'Fábulas de Esopo',
+          authorName: 'Esopo', cover: 'assets/esopo-capa.webp',
+          byline: 'de <strong>Esopo</strong> — tradução atribuída a Manuel Mendes da Vidigueira, edição do Livros Domínio Público (livrosdominiopublico.com.br), a partir do Wikisource (edição de 1848) · ortografia atualizada · compartilhamento gratuito sem fins comerciais · narração gerada por IA',
+          lede: 'Um galo ciscando no monturo acha uma pérola e a despreza por uma migalha; um lobo inventa culpas para comer o cordeiro; uma raposa chama de verdes as uvas que não alcança. São as fábulas de Esopo, contadas há mais de dois mil anos e aqui na tradução de Manuel Mendes da Vidigueira, com a Vida de Esopo abrindo o volume e a moralidade fechando cada história. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 partes, da Vida de Esopo à última fábula.',
+          endText: 'Fim do livro — você leu e ouviu as Fábulas de Esopo inteiras, até a última parte.',
+          cardPrefix: 'es', shelfMeta: '25 partes · 1 h 58 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -3713,6 +3745,7 @@
         shelfProgress(BOOKS['pequeno-principe'], 'pp');
         shelfProgress(BOOKS['o-principe'], 'pr');
         shelfProgress(BOOKS['etica'], 'et');
+        shelfProgress(BOOKS['esopo'], 'es');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -4279,6 +4312,7 @@
           ppNote: 'O francês e o inglês ainda estão protegidos por direitos autorais, então não entram por enquanto. O espanhol europeu está nos planos, ao lado do latino que já está na estante.',
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           eticaNote: 'Por enquanto a Ética está em português. O inglês chega em 18 de dezembro, e francês e italiano estão a caminho.',
+          esopoNote: 'Por enquanto as Fábulas de Esopo estão em português. Inglês e espanhol têm traduções antigas em domínio público e estão nos planos da estante.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
         },
         en: {
@@ -4346,6 +4380,7 @@
         else if (bookId === 'pequeno-principe') note = m.ppNote;
         else if (bookId === 'o-principe') note = m.principeNote;
         else if (bookId === 'etica') note = m.eticaNote || '';
+        else if (bookId === 'esopo') note = m.esopoNote || '';
         else if (bookId === 'dom-casmurro' || bookId === 'iracema' || bookId === 'bras-cubas') note = m.dcNote;
         else if (avail.length >= 4) note = m.fullNote;
         var noteEl = document.getElementById('langNote');
@@ -4985,7 +5020,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es' };
         function variantFor(book) {
           var lang = 'pt';
           try {
