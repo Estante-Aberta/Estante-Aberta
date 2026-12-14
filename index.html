@@ -3835,8 +3835,13 @@
         all.sort(sortCompare);
         all.forEach(function (it) { it.h.grid.appendChild(it.h.card); paintCardState(it); });
         ['doing', 'want', 'done'].forEach(function (k) {
-          // mais recente primeiro: último livro mexido no topo da prateleira
-          buckets[k].sort(function (a, b) { return b.at - a.at; });
+          // padrão: mais recente primeiro; com Ordenar ativo, vale a
+          // mesma ordem escolhida também nas prateleiras de estado
+          if (shelfSortMode === 'padrao') {
+            buckets[k].sort(function (a, b) { return b.at - a.at; });
+          } else {
+            buckets[k].sort(sortCompare);
+          }
           grids[k].innerHTML = '';
           buckets[k].forEach(function (it) {
             var clone = it.h.card.cloneNode(true);
