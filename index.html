@@ -857,7 +857,7 @@
 
       /* ---- Aviso: a função de pedidos ainda está em desenvolvimento ---- */
       .req-modal-card label { display: block; margin: 0 0 12px; font-size: .95rem; }
-      .req-modal-card input { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line, #ccc); border-radius: 8px; font: inherit; background: var(--bg-raise); color: var(--ink); box-sizing: border-box; }
+      .req-modal-card input, .req-modal-card textarea { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line, #ccc); border-radius: 8px; font: inherit; background: var(--bg-raise); color: var(--ink); box-sizing: border-box; }
       .req-modal[hidden] { display: none !important; }
       .req-modal {
         position: fixed; inset: 0; z-index: 60;
@@ -901,6 +901,8 @@
       .about-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .about-modal-card { max-width: 560px; max-height: calc(100dvh - 40px); overflow-y: auto; }
       .about-modal-card p:last-of-type { margin-bottom: 20px; }
+      .about-modal-card h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 1.12rem; margin: 22px 0 8px; }
+      .about-modal-card p { margin-bottom: 12px; }
     </style>
   <script data-goatcounter="https://estanteaberta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Onde ler clássicos de graça com leitura acompanhada?", "acceptedAnswer": {"@type": "Answer", "text": "Na Estante Aberta, biblioteca gratuita de clássicos em domínio público para ler e ouvir, com o texto acompanhando a narração, sem conta e sem cadastro."}}, {"@type": "Question", "name": "A Estante Aberta é boa para quem tem dificuldade de leitura?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A leitura acompanhada destaca o trecho narrado, há glossário de palavras difíceis e modos só ouvir, só ler e ler e ouvir."}}, {"@type": "Question", "name": "Precisa criar conta para usar a Estante Aberta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Não há conta obrigatória nem coleta de dados pessoais; o progresso fica no aparelho do leitor."}}]}</script><meta name="google-site-verification" content="yzgWmFwwnRfLREsB_yY2sB2hF03COUegk1F16eXm6Yg" /></head>
@@ -936,20 +938,21 @@
           <div class="req-modal" id="reqModal" hidden role="dialog" aria-modal="true" aria-labelledby="reqModalTitle">
             <div class="req-modal-backdrop" data-req-close></div>
             <div class="req-modal-card">
-              <h2 id="reqModalTitle">Pedir um livro</h2>
-              <p>Quer um clássico na estante? Só entram obras em domínio público: se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria. O pedido é anônimo, não coletamos dado nenhum de quem pede.</p>
+              <h2 id="reqModalTitle">Pedir um livro ou falar com a gente</h2>
+              <p>Quer um clássico na estante, tirar uma dúvida ou falar com a gente? Escreve aqui. Para pedir livro: só entram obras em domínio público — se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria. Não coletamos dado nenhum de quem escreve: a mensagem chega para a gente sem o seu IP e sem dados do seu aparelho.</p>
               <form id="reqForm">
-                <label>Título do livro <input name="titulo" required maxlength="120" autocomplete="off" /></label>
-                <label>Autor <input name="autor" required maxlength="80" autocomplete="off" /></label>
-                <label>Seu e-mail (opcional, só para avisarmos quando entrar) <input name="email" type="email" maxlength="120" autocomplete="off" /></label>
+                <label>Título do livro (se for pedir um livro) <input name="titulo" maxlength="120" autocomplete="off" /></label>
+                <label>Autor <input name="autor" maxlength="80" autocomplete="off" /></label>
+                <label>Sua mensagem (dúvida, sugestão ou o que quiser falar com a gente) <textarea name="mensagem" rows="4" maxlength="2000" autocomplete="off"></textarea></label>
+                <label>Seu e-mail (opcional, só para respondermos ou avisarmos quando o livro entrar) <input name="email" type="email" maxlength="120" autocomplete="off" /></label>
                 <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
                 <p id="reqStatus" role="status"></p>
                 <div class="req-modal-actions">
-                  <button class="req-closebtn" type="submit" id="reqSend">Enviar pedido</button>
+                  <button class="req-closebtn" type="submit" id="reqSend">Enviar</button>
                   <button class="req-closebtn" id="reqModalClose" type="button">Fechar</button>
                 </div>
               </form>
-              <p>Prefere falar com a gente? Pede na DM do <strong>@estanteaberta.classicos</strong>.</p>
+              <p>Prefere pelas redes? Chama na DM do <strong>@estanteaberta.classicos</strong> no Instagram.</p>
             </div>
           </div>
         </div>
@@ -1369,7 +1372,7 @@
           <section class="progress-box" aria-labelledby="progressTitle">
             <h2 id="progressTitle">Seu progresso, guardado com você</h2>
             <p>Suas prateleiras, marcadores e o ponto onde você parou em cada livro ficam salvos neste aparelho. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar.</p>
-            <p>Para recuperar tudo em outro aparelho ou navegador, abra a Estante Aberta lá, toque em “Restaurar progresso” e escolha esse arquivo. <strong>Esse arquivo não é para abrir:</strong> ele é um arquivo de dados, feito para a estante ler. Se você tentar abri-lo direto, o navegador pode mostrar um aviso assustador, mas não é nada perigoso — é só guardar o arquivo e usá-lo aqui, no “Restaurar progresso”.</p>
+            <p>Para recuperar tudo em outro aparelho ou navegador, abra a Estante Aberta lá, toque em “Restaurar progresso” e escolha esse arquivo. Ele guarda as suas informações para a estante ler de volta — é só guardar o arquivo e usá-lo aqui, no “Restaurar progresso”.</p>
             <div class="progress-actions">
               <button class="progress-btn" id="progressExportBtn" type="button">Salvar meu progresso</button>
               <button class="progress-btn" id="progressImportBtn" type="button">Restaurar progresso</button>
@@ -1387,11 +1390,23 @@
             <div class="req-modal-backdrop" data-about-close></div>
             <div class="req-modal-card about-modal-card">
               <h2 id="aboutModalTitle">Sobre a Estante Aberta</h2>
-              <p>A Estante Aberta é uma biblioteca gratuita de clássicos da literatura em domínio público, feita para ler e ouvir ao mesmo tempo: o texto acompanha a narração, frase a frase, como um audiolivro que você também lê.</p>
-              <p>Aqui você não precisa de conta e não entrega dado nenhum. Contamos as visitas só de forma agregada e anônima, sem cookies e sem identificar leitores, apenas para saber quais livros são mais procurados. Seu progresso de leitura fica salvo só no seu aparelho. Se trocar de celular, use “Salvar meu progresso” no fim da estante para baixar um arquivo com suas prateleiras e onde você parou em cada livro; depois, no aparelho novo, toque em “Restaurar progresso” e escolha esse arquivo. Ele é só seu e não é para abrir: guarde o arquivo e use-o no “Restaurar progresso” do aparelho novo.</p>
-              <p>Cada livro traz os créditos da fonte do texto e da tradução, porque é graças a quem disponibiliza essas obras que elas podem circular de graça. As narrações são geradas por inteligência artificial e publicadas com licença livre, para qualquer pessoa usar com crédito. Se você reutilizar uma narração, credite o projeto pelo nome: Estante Aberta, e cite também a fonte do texto indicada em cada livro.</p>
-              <p>As licenças são livres e claras: os textos são de domínio público ou das licenças indicadas em cada livro; as narrações são Creative Commons BY 4.0, com crédito à Estante Aberta e à fonte do texto; e o código do site é software livre sob a GNU GPL v3, para qualquer pessoa estudar, usar e melhorar, mantendo livre o que publicar a partir dele.</p>
-              <p>Livro novo entra toda semana. Se um clássico que você ama ainda não está aqui, ele provavelmente está a caminho.</p>
+              <p>A Estante Aberta é uma biblioteca pública e gratuita de clássicos em domínio público, criada para que qualquer pessoa possa ler e ouvir grandes obras sem pagar, sem criar conta e sem entregar dados pessoais.</p>
+              <p>A proposta é simples: aproximar os clássicos de quem quer conhecê-los, inclusive de quem tem dificuldade para começar ou manter o hábito da leitura. Aqui, cada pessoa entra em contato com a obra completa e forma a própria interpretação.</p>
+              <h3>Como funciona</h3>
+              <p>Você pode ler e ouvir ao mesmo tempo: enquanto a narração toca, a frase correspondente fica destacada e o texto acompanha a leitura. Também dá para só ler ou só ouvir, ajustar a velocidade, marcar trechos, baixar o áudio para ouvir sem internet e continuar exatamente de onde parou.</p>
+              <p>Nos livros em português, as palavras difíceis ou antigas podem ser tocadas para mostrar o significado em linguagem simples, sem interromper a leitura.</p>
+              <h3>Um acervo em crescimento</h3>
+              <p>Livro novo entra toda semana. O acervo reúne literatura brasileira e estrangeira, filosofia, política e obras para crianças e jovens, sempre com textos completos e traduções que podem circular livremente. Alguns livros também estão disponíveis em outros idiomas.</p>
+              <p>Se um clássico que você ama ainda não está aqui, ele provavelmente está a caminho — e você pode pedi-lo pelo botão “Pedir um livro”.</p>
+              <h3>Privacidade em primeiro lugar</h3>
+              <p>Não é preciso criar conta. Seu progresso, suas prateleiras e seus marcadores ficam salvos somente no seu aparelho. As visitas são contadas apenas de forma agregada e anônima, sem cookies e sem identificar leitores, só para saber quais livros são mais procurados.</p>
+              <p>Se trocar de celular, use “Salvar meu progresso”, no fim da estante, para baixar um arquivo com as suas informações. No aparelho novo, toque em “Restaurar progresso” e escolha esse arquivo: ele guarda tudo para a estante ler de volta.</p>
+              <h3>Fontes, créditos e licenças</h3>
+              <p>Cada livro apresenta os créditos da fonte do texto e da tradução. Reconhecer quem preserva, digitaliza e disponibiliza essas obras é parte essencial do projeto, porque é graças a essas pessoas que os clássicos continuam circulando de graça.</p>
+              <p>As narrações são geradas por inteligência artificial. Os textos são de domínio público ou seguem as licenças indicadas em cada livro. As narrações são publicadas sob Creative Commons BY 4.0, podendo ser reutilizadas com crédito à Estante Aberta e à fonte do texto indicada na obra. O código do site é software livre, sob a GNU GPL v3, para outras pessoas estudarem, usarem e melhorarem, mantendo livre o que publicarem a partir dele.</p>
+              <h3>Acompanhe e fale com a gente</h3>
+              <p>As novidades, curiosidades sobre autores e trechos dos livros saem no Instagram <strong>@estanteaberta.classicos</strong> e no Kwai da Estante Aberta.</p>
+              <p>Quer pedir um livro, tirar uma dúvida ou falar com a gente? Use o botão “Pedir um livro”, no topo da estante: a mensagem chega para a gente sem coletar dado nenhum de quem escreve.</p>
               <div class="req-modal-actions">
                 <button class="req-closebtn" id="aboutModalClose" type="button">Fechar</button>
               </div>
@@ -4663,8 +4678,8 @@
       })();
     </script>
     <script>
-      /* Pedir um livro: a função ainda está em desenvolvimento, então o botão não
-         leva a lugar nenhum por enquanto — o clique só mostra o aviso. */
+      /* Pedir um livro / falar com a gente: envia para o intermediário próprio
+         (Worker), que repassa só os campos por e-mail, sem IP nem dados do aparelho. */
       (function () {
         var cta = document.getElementById('reqCta');
         var modal = document.getElementById('reqModal');
@@ -4684,15 +4699,16 @@
           e.preventDefault();
           var status = document.getElementById('reqStatus');
           var send = document.getElementById('reqSend');
-          var data = { titulo: form.titulo.value, autor: form.autor.value, email: form.email.value, site: form.site.value };
+          var data = { titulo: form.titulo.value.trim(), autor: form.autor.value.trim(), mensagem: form.mensagem.value.trim(), email: form.email.value.trim(), site: form.site.value };
+          if (!((data.titulo && data.autor) || data.mensagem)) { status.textContent = 'Escreve o título e o autor do livro, ou uma mensagem pra gente.'; return; }
           send.disabled = true; status.textContent = 'Enviando…';
           fetch('https://estanteaberta.estanteaberta.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
             .then(function (r) { return r.json(); })
             .then(function (j) {
-              if (j && j.success) { status.textContent = 'Pedido recebido. Obrigado!'; form.reset(); }
-              else status.textContent = 'Não deu para enviar agora. Tenta de novo ou pede na DM do Instagram.';
+              if (j && j.success) { status.textContent = 'Recebido. Obrigado!'; form.reset(); }
+              else status.textContent = 'Não deu para enviar agora. Tenta de novo ou chama na DM do Instagram.';
             })
-            .catch(function () { status.textContent = 'Não deu para enviar agora. Tenta de novo ou pede na DM do Instagram.'; })
+            .catch(function () { status.textContent = 'Não deu para enviar agora. Tenta de novo ou chama na DM do Instagram.'; })
             .finally(function () { send.disabled = false; });
         });
         document.getElementById('reqModalClose').addEventListener('click', closeModal);
