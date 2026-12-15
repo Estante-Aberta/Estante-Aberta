@@ -509,6 +509,20 @@
       }
       .book-card .track { height: 4px; margin-top: 7px; }
       .book-card .book-dl { margin: 6px 0 0; font-size: .72rem; }
+      /* ---- Os mais lidos: selo com a posição no ranking ----
+         O selo "Livro completo" some nesta fileira: no cartão estreito
+         do celular ele encostaria no número, e a posição é a informação
+         que importa aqui (o estado continua no cartão do gênero). */
+      #shelfMostRead .book-status { display: none !important; }
+      .rank-badge {
+        position: absolute; top: 8px; right: 8px; z-index: 1; margin: 0;
+        width: 30px; height: 30px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: .92rem; font-weight: 800; line-height: 1;
+        background: var(--accent); color: var(--accent-ink);
+        border: 2px solid var(--bg-raise);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+      }
       /* painel de detalhes no cabeçalho do leitor (nós movidos do cartão) */
       .book-details {
         margin-top: 18px; max-width: 62ch; background: var(--bg-raise);
@@ -975,6 +989,14 @@
             </div>
             <p class="state-note">Livros que você marcou para ler depois.</p>
             <div class="shelf-grid" id="gridWant"></div>
+          </section>
+          <section class="genre" id="shelfMostRead">
+            <div class="genre-head">
+              <h2 class="genre-title">Os mais lidos</h2>
+              <span class="genre-count">6 livros</span>
+            </div>
+            <p class="state-note">Os que o pessoal mais abriu por aqui.</p>
+            <div class="shelf-grid" id="gridMostRead"></div>
           </section>
           <section class="genre">
             <div class="genre-head">
@@ -3828,6 +3850,54 @@
           b.textContent = (on ? '✓ ' : '') + (s === 'lido' ? 'Lido/ouvido' : 'Quero ler');
         });
       }
+      /* ---- Os mais lidos ----
+         Ranking manual a partir dos acessos relatados pelo Giam em
+         15/12/2026 (livros mais abertos no contador privado da estante):
+         Pequeno Príncipe e Ética no topo, depois Esopo, Brás Cubas,
+         Ivan Ilitch e Gente Pobre. Atualizar esta lista quando ele
+         compartilhar números novos. Os cartões são clones-atalho dos
+         cartões da casa, como nas prateleiras de estado, com selo da
+         posição; a ordem aqui é fixa e não segue o seletor Ordenar. */
+      var MOST_READ = ['pequeno-principe', 'etica', 'esopo', 'bras-cubas', 'ivan-ilitch', 'gente-pobre'];
+      function renderMostRead(all) {
+        var grid = document.getElementById('gridMostRead');
+        if (!grid) return;
+        var byId = {};
+        all.forEach(function (it) { byId[it.h.id] = it; });
+        grid.innerHTML = '';
+        MOST_READ.forEach(function (id, i) {
+          var it = byId[id];
+          if (!it) return;
+          var clone = it.h.card.cloneNode(true);
+          clone.classList.add('state-clone');
+          clone.removeAttribute('id');
+          clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+          var badge = document.createElement('p');
+          badge.className = 'rank-badge';
+          badge.textContent = String(i + 1);
+          badge.setAttribute('aria-hidden', 'true');
+          clone.appendChild(badge);
+          var h2 = clone.querySelector('h2');
+          if (h2) clone.setAttribute('aria-label', 'Número ' + (i + 1) + ' entre os mais lidos: ' + h2.textContent + '. Abrir o livro');
+          clone.addEventListener('click', function () { openBook(id, false); });
+          clone.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+              e.preventDefault();
+              openBook(id, false);
+            }
+          });
+          clone.querySelectorAll('[data-state-btn]').forEach(function (b) {
+            b.addEventListener('click', function (e) {
+              e.stopPropagation();
+              toggleBookState(id, b.getAttribute('data-state-btn'));
+            });
+          });
+          grid.appendChild(clone);
+          paintCardState(it, clone);
+        });
+        var sec = grid.closest('section');
+        if (sec) sec.hidden = grid.children.length === 0;
+      }
       function renderShelves() {
         var grids = {
           doing: document.getElementById('gridDoing'),
@@ -3887,6 +3957,7 @@
           var count = sec.querySelector('.genre-count');
           if (count) count.textContent = countLabel(buckets[k].length);
         });
+        renderMostRead(all);
         var seen = [];
         cardHomes.forEach(function (h) {
           if (!h.section || seen.indexOf(h.section) >= 0) return;
@@ -4660,8 +4731,9 @@
             if (show) anyVisible = true;
           });
           document.querySelectorAll('section.genre').forEach(function (sec) {
-            // "Em breve" fica fora da busca: some enquanto busca, volta ao limpar
-            if (sec.id === 'shelfSoon') { sec.style.display = words.length ? 'none' : ''; return; }
+            // "Em breve" e "Os mais lidos" ficam fora da busca (o segundo
+            // duplicaria os cartões da casa): somem enquanto busca, voltam ao limpar
+            if (sec.id === 'shelfSoon' || sec.id === 'shelfMostRead') { sec.style.display = words.length ? 'none' : ''; return; }
             var any = false;
             sec.querySelectorAll('.book-card').forEach(function (c) {
               if (c.style.display !== 'none') any = true;
