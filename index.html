@@ -2756,8 +2756,11 @@
       // ---- Leituras feitas no mês: registro local, sem conta ----
       // Chave estante-leituras-mes-v1: { "AAAA-MM": { parts, seconds,
       // books: { id: 1 }, seen: { "livro|idioma|parte": 1 } } }.
-      // A mesma parte não conta duas vezes no mesmo mês.
+      // A mesma parte nunca conta duas vezes: voltar a uma parte já
+      // contada (neste mês ou em mês anterior) não soma parte nem minutos
+      // de novo. O registro "seen" é a fonte da verdade dos totais.
       var MONTHLY_KEY = 'estante-leituras-mes-v1';
+      var countedPartsSession = {};
       var MONTH_NAMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
       var MONTH_SHORT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
       function monthKeyOf(d) {
@@ -2765,10 +2768,34 @@
         return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m;
       }
       function readMonthly() {
+        var all;
         try {
           var d = JSON.parse(localStorage.getItem(MONTHLY_KEY) || '{}');
-          return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+          all = (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
         } catch (e) { return {}; }
+        // Reconciliação: em dados saudáveis, parts é exatamente o número
+        // de partes em "seen". Se parts estiver maior (contagem repetida
+        // acumulada de voltar à mesma parte), volta ao número real de
+        // partes distintas e reduz os segundos na mesma proporção.
+        var changed = false;
+        Object.keys(all).forEach(function (k) {
+          if (k === '_seeded') return;
+          var month = all[k];
+          if (!month || typeof month !== 'object') return;
+          if (!month.seen || typeof month.seen !== 'object') return;
+          var seenCount = Object.keys(month.seen).length;
+          if (seenCount > 0 && (month.parts || 0) !== seenCount) {
+            if ((month.parts || 0) > 0) {
+              month.seconds = Math.round((month.seconds || 0) * seenCount / month.parts);
+            }
+            month.parts = seenCount;
+            changed = true;
+          }
+        });
+        if (changed) {
+          try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+        }
+        return all;
       }
       // Semeadura retroativa (uma vez só): se ainda não há registro mensal,
       // o progresso já salvo no aparelho entra no mês atual — livros marcados
@@ -2838,7 +2865,16 @@
         if (!month.books || typeof month.books !== 'object') month.books = {};
         if (!month.seen || typeof month.seen !== 'object') month.seen = {};
         var seenKey = BOOK.id + '|' + (BOOK.lang || 'pt') + '|' + part.n;
-        if (month.seen[seenKey]) return;
+        // já contada nesta sessão da página (vale mesmo se o
+        // localStorage falhar ao gravar) ou em qualquer mês anterior:
+        // não soma de novo
+        if (countedPartsSession[seenKey]) return;
+        var alreadyCounted = Object.keys(all).some(function (k) {
+          var m = all[k];
+          return k !== '_seeded' && m && m.seen && m.seen[seenKey];
+        });
+        if (alreadyCounted) { countedPartsSession[seenKey] = 1; return; }
+        countedPartsSession[seenKey] = 1;
         month.seen[seenKey] = 1;
         month.parts = (month.parts || 0) + 1;
         month.seconds = (month.seconds || 0) + (part.dur || 0);
@@ -4487,6 +4523,42 @@
         movedDetails = [];
         if (panel) panel.hidden = true;
       }
+      // Contagem agregada e anônima por livro (GoatCounter, sem cookies).
+      // O script do contador carrega de forma assíncrona: no link direto
+      // de livro ele pode ainda não ter chegado quando o livro abre, e o
+      // hit se perdia em silêncio. Por isso o hit entra numa fila e é
+      // tentado de novo por alguns segundos, até o contador carregar.
+      // Cada livro conta no máximo uma vez por abertura da página.
+      var bookCountQueue = [];
+      var bookCountSent = {};
+      var bookCountTimer = null;
+      var bookCountTries = 0;
+      function flushBookCounts() {
+        if (!(window.goatcounter && goatcounter.count)) return false;
+        while (bookCountQueue.length) {
+          var item = bookCountQueue.shift();
+          try { goatcounter.count({ path: '/livro/' + item.id, title: item.title }); } catch (e) {}
+        }
+        return true;
+      }
+      function countBookOpen(id, title) {
+        if (bookCountSent[id]) return;
+        bookCountSent[id] = 1;
+        bookCountQueue.push({ id: id, title: title || id });
+        if (flushBookCounts()) return;
+        if (bookCountTimer) return;
+        bookCountTries = 0;
+        bookCountTimer = setInterval(function () {
+          bookCountTries++;
+          // desiste depois de ~10s (contador bloqueado ou sem rede):
+          // a fila é descartada sem contar nada a mais
+          if (flushBookCounts() || bookCountTries >= 40) {
+            clearInterval(bookCountTimer);
+            bookCountTimer = null;
+            if (bookCountTries >= 40) bookCountQueue = [];
+          }
+        }, 250);
+      }
       function openBook(id, skipHash) {
         var book = BOOKS[id];
         if (!book) { showShelf(true); return; }
@@ -4509,8 +4581,7 @@
         loadReaderText();
         document.body.classList.remove('on-shelf');
         if (!skipHash) setHash('/livro/' + id);
-        // contagem agregada e anônima por livro (GoatCounter, sem cookies)
-        try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: '/livro/' + id, title: book.title || id }); } catch (e) {}
+        countBookOpen(id, book.title || id);
         window.scrollTo({ top: 0 });
       }
       function showShelf(skipHash) {
