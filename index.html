@@ -2756,9 +2756,10 @@
       // ---- Leituras feitas no mês: registro local, sem conta ----
       // Chave estante-leituras-mes-v1: { "AAAA-MM": { parts, seconds,
       // books: { id: 1 }, seen: { "livro|idioma|parte": 1 } } }.
-      // A mesma parte nunca conta duas vezes: voltar a uma parte já
-      // contada (neste mês ou em mês anterior) não soma parte nem minutos
-      // de novo. O registro "seen" é a fonte da verdade dos totais.
+      // A mesma parte não conta duas vezes no mesmo mês: voltar a uma
+      // parte já contada neste mês não soma parte nem minutos de novo,
+      // mas releitura em outro mês conta de novo naquele mês. O registro
+      // "seen" de cada mês é a fonte da verdade dos totais dele.
       var MONTHLY_KEY = 'estante-leituras-mes-v1';
       var countedPartsSession = {};
       var MONTH_NAMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -2865,16 +2866,14 @@
         if (!month.books || typeof month.books !== 'object') month.books = {};
         if (!month.seen || typeof month.seen !== 'object') month.seen = {};
         var seenKey = BOOK.id + '|' + (BOOK.lang || 'pt') + '|' + part.n;
-        // já contada nesta sessão da página (vale mesmo se o
-        // localStorage falhar ao gravar) ou em qualquer mês anterior:
-        // não soma de novo
-        if (countedPartsSession[seenKey]) return;
-        var alreadyCounted = Object.keys(all).some(function (k) {
-          var m = all[k];
-          return k !== '_seeded' && m && m.seen && m.seen[seenKey];
-        });
-        if (alreadyCounted) { countedPartsSession[seenKey] = 1; return; }
-        countedPartsSession[seenKey] = 1;
+        var sessionKey = key + '|' + seenKey;
+        // já contada neste mês, nesta sessão da página (vale mesmo se o
+        // localStorage falhar ao gravar) ou no registro do mês: não soma
+        // de novo. Contagem de mês anterior não bloqueia: releitura em
+        // outro mês é leitura nova e conta naquele mês.
+        if (countedPartsSession[sessionKey]) return;
+        if (month.seen[seenKey]) { countedPartsSession[sessionKey] = 1; return; }
+        countedPartsSession[sessionKey] = 1;
         month.seen[seenKey] = 1;
         month.parts = (month.parts || 0) + 1;
         month.seconds = (month.seconds || 0) + (part.dur || 0);
