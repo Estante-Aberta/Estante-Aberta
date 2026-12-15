@@ -24,6 +24,7 @@ A Estante Aberta reúne clássicos completos em português (e outros idiomas qua
 - Site: https://estante-aberta.github.io/Estante-Aberta/
 - Instagram: https://www.instagram.com/estanteaberta.classicos/
 - Kwai: https://www.kwai.com/@ltsfv774 (Estante Aberta, vídeos de clássicos)
+- YouTube: https://youtube.com/@estante_abertaa (Estante Aberta, vídeos de clássicos)
 - Código-fonte (GPL v3): https://github.com/estante-aberta/Estante-Aberta
 
 ## Licenças
