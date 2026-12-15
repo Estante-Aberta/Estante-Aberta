@@ -1007,7 +1007,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance brasileiro</h2>
-              <span class="genre-count">5 livros</span>
+              <span class="genre-count">6 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o cortico aluísio azevedo a brazilian tenement">
@@ -1100,6 +1100,26 @@
                 <p class="book-prog" id="alProg"></p>
                 <p class="book-dl" id="alDl" hidden></p>
                 <button class="open-btn" id="alBtn" data-open-book="alienista" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="o ateneu raul pompeia sérgio internato crônica de saudades cronica">
+              <img class="cover" src="assets/ateneu-capa.webp" alt="Pintura de um menino de uniforme escolar do século XIX, de costas, diante da fachada imponente de um internato brasileiro antigo, em luz melancólica de fim de tarde" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>O Ateneu</h2>
+                <p class="book-author">Raul Pompeia · 1888</p>
+                <p class="book-credit">Texto de Raul Pompeia (1888), em domínio público, a partir da transcrição do Wikisource (pt.wikisource.org), conferida com a 2ª edição definitiva do Project Gutenberg (#68541) · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Sérgio entra no internato Ateneu e descobre, entre colegas, mestres e humilhações, o mundo dos adultos: a crônica de saudades de Raul Pompeia sobre a escola que forma e fere.</p>
+                <p class="book-meta" id="atMeta">87 partes · 8 h 26 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de O Ateneu">
+                  <button type="button" data-set-lang="pt" data-book="ateneu" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="ateneu">Outros idiomas</button>
+                <div class="track"><div id="atBar" style="width:0%"></div></div>
+                <p class="book-prog" id="atProg"></p>
+                <p class="book-dl" id="atDl" hidden></p>
+                <button class="open-btn" id="atBtn" data-open-book="ateneu" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -1388,14 +1408,6 @@
               </div>
             </article>
             <article class="soon-card">
-              <img class="cover" src="assets/ateneu-capa.webp" alt="Pintura de um menino de uniforme escolar do século XIX, de costas, diante da fachada imponente de um internato brasileiro antigo, em luz melancólica de fim de tarde" loading="lazy">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>O Ateneu</h3>
-                <p class="soon-author">Raul Pompeia</p>
-              </div>
-            </article>
-            <article class="soon-card">
               <img class="cover" src="assets/Capa%20Isaura.webp" alt="Pintura de uma jovem brasileira do século XIX, de vestido branco, em fazenda com cafezal e casa grande ao fundo" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
@@ -1417,6 +1429,14 @@
               <div class="soon-info">
                 <h3>Primeiras Trovas Burlescas de Getulino</h3>
                 <p class="soon-author">Luiz Gama</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <div class="soon-cover-placeholder" aria-hidden="true">A Alma Encantadora das Ruas</div>
+              <p class="soon-badge">Em breve</p>
+              <div class="soon-info">
+                <h3>A Alma Encantadora das Ruas</h3>
+                <p class="soon-author">João do Rio</p>
               </div>
             </article>
             </div>
@@ -2081,6 +2101,18 @@
           lede: 'Em 1909, Freud atravessou o Atlântico para apresentar a psicanálise na Clark University, nos Estados Unidos. Nestas cinco lições, ele conta como nasceu o método: a escuta das pacientes, o inconsciente, os sonhos e os atos falhos. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 22 partes, da primeira à quinta lição.',
           endText: 'Fim do livro — você leu e ouviu as Cinco Lições de Psicanálise inteiras, até a última parte.',
           cardPrefix: 'cl', shelfMeta: '22 partes · 2 h 13 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'ateneu': {
+          id: 'ateneu', parts: null, totalParts: 87, durMin: 506,
+          glossario: 'assets/livros/ateneu-glossario.js',
+          saveKey: 'ateneu-progress-v1', prefix: 'https://archive.org/download/o-ateneu-raul-pompeia-audiobook-pt-br/ateneu-parte-',
+          over: 'Ler ouvindo · Romance de 1888 · Domínio público',
+          title: 'O Ateneu',
+          authorName: 'Raul Pompeia', cover: 'assets/ateneu-capa.webp',
+          byline: 'de <strong>Raul Pompeia</strong> — texto de 1888, em domínio público, a partir da transcrição do Wikisource, conferida com a 2ª edição definitiva do Project Gutenberg (#68541) · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: '“Vais encontrar o mundo”, diz o pai de Sérgio à porta do Ateneu. Dentro do internato mais famoso do Rio, o menino aprende as regras não escritas da força, da vaidade e da sobrevivência. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 87 partes, da chegada de Sérgio ao incêndio final.',
+          endText: 'Fim do livro — você leu e ouviu O Ateneu inteiro, até a última parte.',
+          cardPrefix: 'at', shelfMeta: '87 partes · 8 h 26 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -3857,6 +3889,7 @@
         shelfProgress(BOOKS['esopo'], 'es');
         shelfProgress(BOOKS['alienista'], 'al');
         shelfProgress(BOOKS['cinco-licoes'], 'cl');
+        shelfProgress(BOOKS['ateneu'], 'at');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -4480,6 +4513,7 @@
           esopoNote: 'Por enquanto as Fábulas de Esopo estão em português. Inglês e espanhol têm traduções antigas em domínio público e estão nos planos da estante.',
           alienistaNote: 'Por enquanto O Alienista está em português, o texto original de Machado de Assis. Outros idiomas estão nos planos da estante.',
           cincoNote: 'Por enquanto as Cinco Lições estão em português. O original em alemão e traduções antigas em inglês e espanhol estão nos planos da estante.',
+          ateneuNote: 'Por enquanto O Ateneu está em português, o texto original de Raul Pompeia. Outros idiomas estão nos planos da estante.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
         },
         en: {
@@ -4550,6 +4584,7 @@
         else if (bookId === 'esopo') note = m.esopoNote || '';
         else if (bookId === 'alienista') note = m.alienistaNote || '';
         else if (bookId === 'cinco-licoes') note = m.cincoNote || '';
+        else if (bookId === 'ateneu') note = m.ateneuNote || '';
         else if (bookId === 'dom-casmurro' || bookId === 'iracema' || bookId === 'bras-cubas') note = m.dcNote;
         else if (avail.length >= 4) note = m.fullNote;
         var noteEl = document.getElementById('langNote');
@@ -5191,7 +5226,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at' };
         function variantFor(book) {
           var lang = 'pt';
           try {

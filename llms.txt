@@ -34,3 +34,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Fábulas de Esopo — Esopo](https://estante-aberta.github.io/Estante-Aberta/livro/esopo.html): ler e ouvir grátis, completo em português.
 - [O Alienista — Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/alienista.html): ler e ouvir grátis, completo em português.
 - [Cinco Lições de Psicanálise — Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/cinco-licoes.html): ler e ouvir grátis, completo em português.
+- [O Ateneu — Raul Pompeia](https://estante-aberta.github.io/Estante-Aberta/livro/ateneu.html): ler e ouvir grátis, completo em português.
