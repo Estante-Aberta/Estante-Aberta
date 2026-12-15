@@ -632,6 +632,12 @@
         filter: saturate(.82);
       }
       .soon-info { padding: 8px 2px 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
+      .soon-cover-placeholder {
+        width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+        text-align: center; padding: 12px; box-sizing: border-box; border-radius: 12px;
+        border: 1px dashed var(--line); background: var(--card, #f4efe6); color: var(--ink-soft);
+        font-weight: 700; line-height: 1.3;
+      }
       .soon-badge {
         position: absolute; top: 8px; left: 8px; z-index: 1; margin: 0;
         font-size: .66rem; font-weight: 700;
@@ -1001,7 +1007,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance brasileiro</h2>
-              <span class="genre-count">4 livros</span>
+              <span class="genre-count">5 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o cortico aluísio azevedo a brazilian tenement">
@@ -1074,6 +1080,26 @@
                 <p class="book-prog" id="bcProg"></p>
                 <p class="book-dl" id="bcDl" hidden></p>
                 <button class="open-btn" id="bcBtn" data-open-book="bras-cubas" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="o alienista machado de assis simão bacamarte casa verde itaguaí loucura">
+              <img class="cover" src="assets/alienista-capa.webp" alt="Pintura de um médico brasileiro do século XIX, de casaca, diante da Casa Verde, casarão colonial em Itaguaí" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>O Alienista</h2>
+                <p class="book-author">Machado de Assis · 1882</p>
+                <p class="book-credit">Texto de Machado de Assis, Papéis Avulsos (Lombaerts &amp; C., 1882), transcrição do Project Gutenberg (eBook #57001) · ortografia atualizada pela Estante Aberta · obra em domínio público</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>O Dr. Simão Bacamarte funda a Casa Verde para estudar a loucura em Itaguaí — e vai internando a cidade inteira, até sobrar uma pergunta: quem é o louco de verdade?</p>
+                <p class="book-meta" id="alMeta">25 partes · 2 h 9 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de O Alienista">
+                  <button type="button" data-set-lang="pt" data-book="alienista" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="alienista">Outros idiomas</button>
+                <div class="track"><div id="alBar" style="width:0%"></div></div>
+                <p class="book-prog" id="alProg"></p>
+                <p class="book-dl" id="alDl" hidden></p>
+                <button class="open-btn" id="alBtn" data-open-book="alienista" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -1156,7 +1182,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance gótico</h2>
-              <span class="genre-count">2 livros</span>
+              <span class="genre-count">1 livro</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="frankenstein mary shelley">
@@ -1236,7 +1262,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Filosofia e política</h2>
-              <span class="genre-count">1 livro</span>
+              <span class="genre-count">3 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o príncipe principe nicolau maquiavel niccolo machiavelli il principe the prince el príncipe filosofia política poder">
@@ -1283,6 +1309,26 @@
                 <button class="open-btn" id="etBtn" data-open-book="etica" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="cinco lições de psicanálise cinco licoes freud psicanalise inconsciente sonhos">
+              <img class="cover" src="assets/freud-capa.webp" alt="Pintura de um consultório vienense do início do século XX com divã, tapetes orientais e luz quente de lamparina" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Cinco Lições de Psicanálise</h2>
+                <p class="book-author">Sigmund Freud · 1910</p>
+                <p class="book-credit">Tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do alemão (Project Gutenberg nº 20613) · compartilhamento gratuito sem fins comerciais</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Nas conferências de 1909, Freud apresenta a psicanálise a um público novo: o inconsciente, os sonhos, os atos falhos e a cura pela palavra, explicados por quem criou o método.</p>
+                <p class="book-meta" id="clMeta">22 partes · 2 h 13 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Cinco Lições de Psicanálise">
+                  <button type="button" data-set-lang="pt" data-book="cinco-licoes" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="cinco-licoes">Outros idiomas</button>
+                <div class="track"><div id="clBar" style="width:0%"></div></div>
+                <p class="book-prog" id="clProg"></p>
+                <p class="book-dl" id="clDl" hidden></p>
+                <button class="open-btn" id="clBtn" data-open-book="cinco-licoes" type="button">Abrir o livro</button>
+              </div>
+            </article>
             </div>
           </section>
           <section class="genre" id="shelfSoon">
@@ -1315,22 +1361,6 @@
               <div class="soon-info">
                 <h3>Úrsula</h3>
                 <p class="soon-author">Maria Firmina dos Reis</p>
-              </div>
-            </article>
-            <article class="soon-card">
-              <img class="cover" src="assets/alienista-capa.webp" alt="Pintura de um médico brasileiro do século XIX, de casaca, diante da Casa Verde, casarão colonial em Itaguaí" loading="lazy">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>O Alienista</h3>
-                <p class="soon-author">Machado de Assis</p>
-              </div>
-            </article>
-            <article class="soon-card">
-              <img class="cover" src="assets/freud-capa.webp" alt="Pintura de um consultório vienense do início do século XX com divã, tapetes orientais e luz quente de lamparina" loading="lazy">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>Cinco Lições de Psicanálise</h3>
-                <p class="soon-author">Sigmund Freud</p>
               </div>
             </article>
             <article class="soon-card">
@@ -1371,6 +1401,22 @@
               <div class="soon-info">
                 <h3>A Escrava Isaura</h3>
                 <p class="soon-author">Bernardo Guimarães</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <div class="soon-cover-placeholder" aria-hidden="true">Broquéis</div>
+              <p class="soon-badge">Em breve</p>
+              <div class="soon-info">
+                <h3>Broquéis</h3>
+                <p class="soon-author">Cruz e Sousa</p>
+              </div>
+            </article>
+            <article class="soon-card">
+              <div class="soon-cover-placeholder" aria-hidden="true">Primeiras Trovas Burlescas de Getulino</div>
+              <p class="soon-badge">Em breve</p>
+              <div class="soon-info">
+                <h3>Primeiras Trovas Burlescas de Getulino</h3>
+                <p class="soon-author">Luiz Gama</p>
               </div>
             </article>
             </div>
@@ -2011,6 +2057,30 @@
           lede: 'Um galo ciscando no monturo acha uma pérola e a despreza por uma migalha; um lobo inventa culpas para comer o cordeiro; uma raposa chama de verdes as uvas que não alcança. São as fábulas de Esopo, contadas há mais de dois mil anos e aqui na tradução de Manuel Mendes da Vidigueira, com a Vida de Esopo abrindo o volume e a moralidade fechando cada história. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 partes, da Vida de Esopo à última fábula.',
           endText: 'Fim do livro — você leu e ouviu as Fábulas de Esopo inteiras, até a última parte.',
           cardPrefix: 'es', shelfMeta: '25 partes · 1 h 58 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'alienista': {
+          id: 'alienista', parts: null, totalParts: 25, durMin: 129,
+          glossario: 'assets/livros/alienista-glossario.js',
+          saveKey: 'alienista-progress-v1', prefix: 'https://archive.org/download/o-alienista-machado-de-assis-audiobook-pt-br/alienista-parte-',
+          over: 'Ler ouvindo · Novela de 1882 · Domínio público',
+          title: 'O Alienista',
+          authorName: 'Machado de Assis', cover: 'assets/alienista-capa.webp',
+          byline: 'de <strong>Machado de Assis</strong> — texto de Papéis Avulsos (1882), transcrição do Project Gutenberg (eBook #57001) · ortografia atualizada pela Estante Aberta · obra em domínio público · narração gerada por IA',
+          lede: 'Em Itaguaí, o Dr. Simão Bacamarte, maior médico do Brasil, de Portugal e das Espanhas, funda a Casa Verde para estudar a loucura — e a ciência dele vai internando a cidade inteira, um vizinho de cada vez. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 partes, da fundação da Casa Verde ao desfecho.',
+          endText: 'Fim do livro — você leu e ouviu O Alienista inteiro, até a última parte.',
+          cardPrefix: 'al', shelfMeta: '25 partes · 2 h 9 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'cinco-licoes': {
+          id: 'cinco-licoes', parts: null, totalParts: 22, durMin: 133,
+          glossario: 'assets/livros/cinco-licoes-glossario.js',
+          saveKey: 'cinco-licoes-progress-v1', prefix: 'https://archive.org/download/cinco-licoes-de-psicanalise-freud-audiobook-pt-br/cinco-licoes-parte-',
+          over: 'Ler ouvindo · Conferências de 1909 · Sem fins comerciais',
+          title: 'Cinco Lições de Psicanálise',
+          authorName: 'Sigmund Freud', cover: 'assets/freud-capa.webp',
+          byline: 'de <strong>Sigmund Freud</strong> — tradução de Livros Domínio Público (livrosdominiopublico.com.br), a partir do alemão (Project Gutenberg nº 20613) · compartilhamento gratuito sem fins comerciais · narração gerada por IA',
+          lede: 'Em 1909, Freud atravessou o Atlântico para apresentar a psicanálise na Clark University, nos Estados Unidos. Nestas cinco lições, ele conta como nasceu o método: a escuta das pacientes, o inconsciente, os sonhos e os atos falhos. Aperte o play e acompanhe o texto — a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 22 partes, da primeira à quinta lição.',
+          endText: 'Fim do livro — você leu e ouviu as Cinco Lições de Psicanálise inteiras, até a última parte.',
+          cardPrefix: 'cl', shelfMeta: '22 partes · 2 h 13 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -3785,6 +3855,8 @@
         shelfProgress(BOOKS['o-principe'], 'pr');
         shelfProgress(BOOKS['etica'], 'et');
         shelfProgress(BOOKS['esopo'], 'es');
+        shelfProgress(BOOKS['alienista'], 'al');
+        shelfProgress(BOOKS['cinco-licoes'], 'cl');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -4406,6 +4478,8 @@
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           eticaNote: 'Por enquanto a Ética está em português. O inglês chega em 18 de dezembro, e francês e italiano estão a caminho.',
           esopoNote: 'Por enquanto as Fábulas de Esopo estão em português. Inglês e espanhol têm traduções antigas em domínio público e estão nos planos da estante.',
+          alienistaNote: 'Por enquanto O Alienista está em português, o texto original de Machado de Assis. Outros idiomas estão nos planos da estante.',
+          cincoNote: 'Por enquanto as Cinco Lições estão em português. O original em alemão e traduções antigas em inglês e espanhol estão nos planos da estante.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.'
         },
         en: {
@@ -4474,6 +4548,8 @@
         else if (bookId === 'o-principe') note = m.principeNote;
         else if (bookId === 'etica') note = m.eticaNote || '';
         else if (bookId === 'esopo') note = m.esopoNote || '';
+        else if (bookId === 'alienista') note = m.alienistaNote || '';
+        else if (bookId === 'cinco-licoes') note = m.cincoNote || '';
         else if (bookId === 'dom-casmurro' || bookId === 'iracema' || bookId === 'bras-cubas') note = m.dcNote;
         else if (avail.length >= 4) note = m.fullNote;
         var noteEl = document.getElementById('langNote');
@@ -5115,7 +5191,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl' };
         function variantFor(book) {
           var lang = 'pt';
           try {
