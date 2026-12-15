@@ -8,16 +8,16 @@ A Estante Aberta reúne clássicos completos em português (e outros idiomas qua
 
 ## Livros
 
-- [O Cortiço — Aluísio Azevedo](https://estante-aberta.github.io/Estante-Aberta/livro/o-cortico.html): ler e ouvir grátis, completo.
-- [Dom Casmurro — Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/dom-casmurro.html): ler e ouvir grátis, completo.
-- [Iracema — José de Alencar](https://estante-aberta.github.io/Estante-Aberta/livro/iracema.html): ler e ouvir grátis, completo.
-- [Memórias Póstumas de Brás Cubas — Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/bras-cubas.html): ler e ouvir grátis, completo.
-- [Noites Brancas — Fiódor Dostoiévski](https://estante-aberta.github.io/Estante-Aberta/livro/noites-brancas.html): ler e ouvir grátis, completo.
-- [Gente Pobre — Fiódor Dostoiévski](https://estante-aberta.github.io/Estante-Aberta/livro/gente-pobre.html): ler e ouvir grátis, completo.
-- [A Morte de Ivan Ilitch — Liev Tolstói](https://estante-aberta.github.io/Estante-Aberta/livro/ivan-ilitch.html): ler e ouvir grátis, completo.
-- [Frankenstein — Mary Shelley](https://estante-aberta.github.io/Estante-Aberta/livro/frankenstein.html): ler e ouvir grátis, completo.
-- [O Pequeno Príncipe — Antoine de Saint-Exupéry](https://estante-aberta.github.io/Estante-Aberta/livro/pequeno-principe.html): ler e ouvir grátis, completo.
-- [O Príncipe — Nicolau Maquiavel](https://estante-aberta.github.io/Estante-Aberta/livro/o-principe.html): ler e ouvir grátis, completo.
+- [O Cortiço, Aluísio Azevedo](https://estante-aberta.github.io/Estante-Aberta/livro/o-cortico.html): ler e ouvir grátis, completo.
+- [Dom Casmurro, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/dom-casmurro.html): ler e ouvir grátis, completo.
+- [Iracema, José de Alencar](https://estante-aberta.github.io/Estante-Aberta/livro/iracema.html): ler e ouvir grátis, completo.
+- [Memórias Póstumas de Brás Cubas, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/bras-cubas.html): ler e ouvir grátis, completo.
+- [Noites Brancas, Fiódor Dostoiévski](https://estante-aberta.github.io/Estante-Aberta/livro/noites-brancas.html): ler e ouvir grátis, completo.
+- [Gente Pobre, Fiódor Dostoiévski](https://estante-aberta.github.io/Estante-Aberta/livro/gente-pobre.html): ler e ouvir grátis, completo.
+- [A Morte de Ivan Ilitch, Liev Tolstói](https://estante-aberta.github.io/Estante-Aberta/livro/ivan-ilitch.html): ler e ouvir grátis, completo.
+- [Frankenstein, Mary Shelley](https://estante-aberta.github.io/Estante-Aberta/livro/frankenstein.html): ler e ouvir grátis, completo.
+- [O Pequeno Príncipe, Antoine de Saint-Exupéry](https://estante-aberta.github.io/Estante-Aberta/livro/pequeno-principe.html): ler e ouvir grátis, completo.
+- [O Príncipe, Nicolau Maquiavel](https://estante-aberta.github.io/Estante-Aberta/livro/o-principe.html): ler e ouvir grátis, completo.
 
 ## Links
 
@@ -31,11 +31,11 @@ A Estante Aberta reúne clássicos completos em português (e outros idiomas qua
 ## Licenças
 
 Textos em domínio público ou com licença indicada em cada livro. Narrações sob Creative Commons BY 4.0 com crédito à Estante Aberta e à fonte do texto de cada livro (Ética em português: CC BY-SA 3.0). Código do site sob GNU GPL v3.
-- [Ética — Baruch Spinoza](https://estante-aberta.github.io/Estante-Aberta/livro/etica.html): ler e ouvir grátis, completo em português.
-- [Fábulas de Esopo — Esopo](https://estante-aberta.github.io/Estante-Aberta/livro/esopo.html): ler e ouvir grátis, completo em português.
-- [O Alienista — Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/alienista.html): ler e ouvir grátis, completo em português.
-- [Cinco Lições de Psicanálise — Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/cinco-licoes.html): ler e ouvir grátis, completo em português.
-- [O Ateneu — Raul Pompeia](https://estante-aberta.github.io/Estante-Aberta/livro/ateneu.html): ler e ouvir grátis, completo em português.
-- [A Escrava Isaura — Bernardo Guimarães](https://estante-aberta.github.io/Estante-Aberta/livro/isaura.html): ler e ouvir grátis, completo em português.
-- [Triste Fim de Policarpo Quaresma — Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/policarpo.html): ler e ouvir grátis, completo em português.
-- [Úrsula — Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/ursula.html): ler e ouvir grátis, completo em português.
+- [Ética, Baruch Spinoza](https://estante-aberta.github.io/Estante-Aberta/livro/etica.html): ler e ouvir grátis, completo em português.
+- [Fábulas de Esopo, Esopo](https://estante-aberta.github.io/Estante-Aberta/livro/esopo.html): ler e ouvir grátis, completo em português.
+- [O Alienista, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/alienista.html): ler e ouvir grátis, completo em português.
+- [Cinco Lições de Psicanálise, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/cinco-licoes.html): ler e ouvir grátis, completo em português.
+- [O Ateneu, Raul Pompeia](https://estante-aberta.github.io/Estante-Aberta/livro/ateneu.html): ler e ouvir grátis, completo em português.
+- [A Escrava Isaura, Bernardo Guimarães](https://estante-aberta.github.io/Estante-Aberta/livro/isaura.html): ler e ouvir grátis, completo em português.
+- [Triste Fim de Policarpo Quaresma, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/policarpo.html): ler e ouvir grátis, completo em português.
+- [Úrsula, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/ursula.html): ler e ouvir grátis, completo em português.
