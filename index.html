@@ -422,7 +422,7 @@
       .listen-view { padding: 26px 0 10px; text-align: center; scroll-margin-top: 76px; }
       .listen-view[hidden] { display: none !important; }
       .listen-cover {
-        width: min(62vw, 300px); aspect-ratio: 2 / 3; object-fit: contain;
+        width: min(62vw, 300px); aspect-ratio: 7 / 10; object-fit: cover; object-position: center;
         border-radius: 18px; border: 1px solid var(--line);
         box-shadow: var(--shadow); background: var(--bg-raise);
       }
@@ -489,8 +489,12 @@
       }
       @media (min-width: 700px) { .book-card { flex-basis: 180px; } }
       .book-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+      /* Moldura 7:10 preenchida (cover): fica entre o 2:3 das capas
+         futuras e o 3:4 das atuais, então a capa ocupa o card inteiro,
+         sem faixa sobrando em cima/embaixo e sem cortar autor, título
+         nem a logo de baixo (o corte é só de poucos % nas bordas). */
       .book-card .cover {
-        width: 100%; aspect-ratio: 2 / 3; object-fit: contain; display: block;
+        width: 100%; aspect-ratio: 7 / 10; object-fit: cover; object-position: center; display: block;
         background: var(--bg-raise);
         border-radius: 12px; border: 1px solid var(--line);
       }
@@ -568,7 +572,7 @@
       @media (min-width: 700px) { .related-card { flex-basis: 124px; } }
       .related-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
       .related-card img {
-        width: 100%; aspect-ratio: 2 / 3; object-fit: contain; display: block;
+        width: 100%; aspect-ratio: 7 / 10; object-fit: cover; object-position: center; display: block;
         background: var(--bg-raise);
         border-radius: 10px; border: 1px solid var(--line);
       }
@@ -631,14 +635,14 @@
       }
       @media (min-width: 700px) { .soon-card { flex-basis: 180px; } }
       .soon-card .cover {
-        width: 100%; aspect-ratio: 2 / 3; object-fit: contain; display: block;
+        width: 100%; aspect-ratio: 7 / 10; object-fit: cover; object-position: center; display: block;
         background: var(--bg-raise);
         border-radius: 12px; border: 1px dashed var(--line);
         filter: saturate(.82);
       }
       .soon-info { padding: 8px 2px 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
       .soon-cover-placeholder {
-        width: 100%; aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center;
+        width: 100%; aspect-ratio: 7 / 10; display: flex; align-items: center; justify-content: center;
         text-align: center; padding: 12px; box-sizing: border-box; border-radius: 12px;
         border: 1px dashed var(--line); background: var(--card, #f4efe6); color: var(--ink-soft);
         font-weight: 700; line-height: 1.3;
@@ -660,7 +664,7 @@
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .soon-when { margin: 3px 0 0; font-size: .78rem; font-weight: 600; color: var(--ink); }
-      .soon-card[data-soon-sinopse] { cursor: pointer; }
+      .soon-card[data-soon-sinopse] { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
       .soon-card[data-soon-sinopse]:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
       .soon-hint {
         margin: 5px 0 0; font-size: .82rem; font-weight: 600; color: var(--ink-soft);
@@ -669,7 +673,7 @@
       .soon-desc[hidden] { display: none; }
       .soon-modal-head { display: flex; gap: 16px; align-items: flex-start; margin: 0 0 14px; }
       .soon-modal-cover {
-        width: 104px; flex: none; aspect-ratio: 2 / 3; object-fit: contain;
+        width: 104px; flex: none; aspect-ratio: 7 / 10; object-fit: cover; object-position: center;
         background: var(--bg-raise); border: 1px dashed var(--line); border-radius: 10px;
       }
       .soon-modal-head h2 { margin: 2px 0 4px; }
@@ -5830,9 +5834,12 @@
           modal.hidden = true;
           if (lastCard) lastCard.focus();
         }
+        document.querySelectorAll('[data-soon-sinopse]').forEach(function (card) {
+          card.addEventListener('click', function () { openSoon(card); });
+        });
         document.addEventListener('click', function (ev) {
           var card = ev.target && ev.target.closest ? ev.target.closest('[data-soon-sinopse]') : null;
-          if (card) openSoon(card);
+          if (card && modal.hidden) openSoon(card);
         });
         document.addEventListener('keydown', function (ev) {
           var card = ev.target && ev.target.closest ? ev.target.closest('[data-soon-sinopse]') : null;
