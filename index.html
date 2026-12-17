@@ -660,6 +660,26 @@
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .soon-when { margin: 3px 0 0; font-size: .78rem; font-weight: 600; color: var(--ink); }
+      .soon-card[data-soon-sinopse] { cursor: pointer; }
+      .soon-card[data-soon-sinopse]:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+      .soon-hint {
+        margin: 5px 0 0; font-size: .82rem; font-weight: 600; color: var(--ink-soft);
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      .soon-desc[hidden] { display: none; }
+      .soon-modal-head { display: flex; gap: 16px; align-items: flex-start; margin: 0 0 14px; }
+      .soon-modal-cover {
+        width: 104px; flex: none; aspect-ratio: 2 / 3; object-fit: contain;
+        background: var(--bg-raise); border: 1px dashed var(--line); border-radius: 10px;
+      }
+      .soon-modal-head h2 { margin: 2px 0 4px; }
+      .soon-modal-author { margin: 0 0 6px !important; font-size: .95rem !important; }
+      .soon-modal-when {
+        display: inline-block; margin: 0 !important; font-size: .66rem !important; font-weight: 700;
+        letter-spacing: .07em; text-transform: uppercase;
+        background: var(--hl); color: var(--hl-ink); border-radius: 99px; padding: 3px 8px;
+      }
+      .req-modal-card p.soon-modal-note { font-size: .9rem; }
 
       /* ---- Salvar/restaurar progresso ---- */
       .progress-box { margin: 30px 0 0; max-width: 62ch; }
@@ -1422,90 +1442,139 @@
               <span class="genre-count">10 livros a caminho</span>
             </div>
             <div class="shelf-grid">
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Meditações">
               <img class="cover" src="assets/meditacoes-capa.webp" alt="Pintura de um imperador romano escrevendo à noite em acampamento militar, à luz de lamparina, com tendas ao fundo" loading="lazy">
               <p class="soon-badge">23 de dezembro</p>
               <div class="soon-info">
                 <h3>Meditações</h3>
                 <p class="soon-author">Marco Aurélio</p>
                 <p class="soon-when">23 de dezembro</p>
+              
+                <p class="soon-desc" hidden>Diário de um imperador romano escrevendo para si mesmo no meio de guerras e doenças: como manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Um dos livros de cabeceira mais lidos do mundo.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
               <img class="cover" src="assets/crime-e-castigo-capa.webp" alt="Pintura de um jovem febril e atormentado numa escadaria sombria de São Petersburgo do século XIX" loading="lazy">
               <p class="soon-badge">Janeiro</p>
               <div class="soon-info">
                 <h3>Crime e Castigo</h3>
                 <p class="soon-author">Fiódor Dostoiévski</p>
                 <p class="soon-when">Janeiro</p>
+              
+                <p class="soon-desc" hidden>Um estudante pobre de São Petersburgo comete um crime convencido de que está acima das regras comuns. O que vem depois não é a polícia: é a própria consciência cobrando a conta, dia e noite.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Jane Eyre">
               <img class="cover" src="assets/jane-eyre-capa.webp" alt="Pintura de uma jovem governanta vitoriana diante de uma mansão inglesa sombria na charneca, sob céu cinzento" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>Jane Eyre</h3>
                 <p class="soon-author">Charlotte Brontë</p>
+              
+                <p class="soon-desc" hidden>Órfã, pobre e sem beleza de heroína, Jane vira governanta numa mansão cheia de segredos e se apaixona pelo patrão, um homem atormentado. Uma história de amor, dignidade e de não aceitar menos do que merece.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Retrato de Dorian Gray">
               <img class="cover" src="assets/dorian-gray-capa.webp" alt="Pintura de um jovem belo e elegante da era vitoriana diante de um retrato seu envelhecido e sombrio em moldura dourada" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>O Retrato de Dorian Gray</h3>
                 <p class="soon-author">Oscar Wilde</p>
+              
+                <p class="soon-desc" hidden>Um jovem belíssimo faz um desejo perigoso: que o retrato dele envelheça no seu lugar. Ele segue jovem e se entrega a todos os prazeres, enquanto o quadro guarda as marcas de cada escolha.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Broquéis">
               <img class="cover" src="assets/Broqu%C3%A9is.webp" alt="Pintura de Cruz e Sousa entre lírios e cisnes" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>Broquéis</h3>
                 <p class="soon-author">Cruz e Sousa</p>
+              
+                <p class="soon-desc" hidden>Poemas de Cruz e Sousa, maior nome do simbolismo brasileiro: versos de imagens luminosas e melancólicas sobre a alma, a dor e o desejo de pureza, escritos por um poeta negro que o Brasil demorou a reconhecer.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Primeiras Trovas Burlescas de Getulino">
               <img class="cover" src="assets/Primeiras%20Trovas%20Burlescas.webp" alt="Pintura de Luiz Gama com papéis na rua" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>Primeiras Trovas Burlescas de Getulino</h3>
                 <p class="soon-author">Luiz Gama</p>
+              
+                <p class="soon-desc" hidden>Luiz Gama, que nasceu livre, foi escravizado ilegalmente e virou advogado dos escravizados, estreia na poesia com versos satíricos e afiados contra a elite da época, assinando como Getulino.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Alma Encantadora das Ruas">
               <img class="cover" src="assets/A%20Alma%20Encantadora%20das%20Ruas.webp" alt="Pintura de João do Rio de cartola numa rua à noite" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>A Alma Encantadora das Ruas</h3>
                 <p class="soon-author">João do Rio</p>
+              
+                <p class="soon-desc" hidden>João do Rio desce às ruas do Rio de Janeiro do começo do século XX e conta o que viu: tatuadores, mendigos, religiões escondidas e a vida noturna que a cidade oficial fingia não ver.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Motta Coqueiro ou A Pena de Morte">
               <img class="cover" src="assets/Motta%20Coqueiro.webp" alt="Pintura de fazenda sob céu vermelho" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>Motta Coqueiro ou A Pena de Morte</h3>
                 <p class="soon-author">José do Patrocínio</p>
+              
+                <p class="soon-desc" hidden>Romance de José do Patrocínio baseado num caso real: um fazendeiro acusado de um crime brutal e condenado à morte. A história levanta a pergunta que atravessa o livro: e se a justiça errar?</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Orgulho e Preconceito">
               <img class="cover" src="assets/Orgulho%20e%20Preconceito.webp" alt="Pintura de uma jovem de vestido branco lendo uma carta num jardim de rosas, com um cavalheiro e uma mansão ao fundo" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>Orgulho e Preconceito</h3>
                 <p class="soon-author">Jane Austen</p>
+              
+                <p class="soon-desc" hidden>Elizabeth Bennet tem língua afiada e nenhuma vontade de casar por obrigação. O sr. Darcy tem fortuna, orgulho e péssima primeira impressão. Entre bailes e cartas, os dois precisam rever tudo o que pensavam um do outro.</p>
+                <p class="soon-note" hidden>Vai entrar em inglês: ainda não existe tradução completa em português em domínio público.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
-            <article class="soon-card">
+            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Máquina do Tempo">
               <img class="cover" src="assets/A%20M%C3%A1quina%20do%20Tempo.webp" alt="Pintura de um inventor vitoriano em sua máquina do tempo de latão diante de ruínas de uma cidade futura" loading="lazy">
               <p class="soon-badge">Em breve</p>
               <div class="soon-info">
                 <h3>A Máquina do Tempo</h3>
                 <p class="soon-author">H. G. Wells</p>
+              
+                <p class="soon-desc" hidden>Um inventor vitoriano constrói uma máquina que viaja no tempo e avança centenas de milhares de anos. O que encontra no futuro da humanidade não é o paraíso que ele esperava.</p>
+                <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
             </div>
           </section>
+          <div class="req-modal" id="soonModal" hidden role="dialog" aria-modal="true" aria-labelledby="soonModalTitle">
+            <div class="req-modal-backdrop" data-soon-close></div>
+            <div class="req-modal-card">
+              <div class="soon-modal-head">
+                <img class="soon-modal-cover" id="soonModalCover" alt="" hidden>
+                <div>
+                  <h2 id="soonModalTitle"></h2>
+                  <p class="soon-modal-author" id="soonModalAuthor"></p>
+                  <p class="soon-modal-when" id="soonModalWhen"></p>
+                </div>
+              </div>
+              <p id="soonModalDesc"></p>
+              <p class="soon-modal-note" id="soonModalNote" hidden></p>
+              <div class="req-modal-actions">
+                <button class="req-closebtn" id="soonModalClose" type="button">Fechar</button>
+              </div>
+            </div>
+          </div>
           <section class="genre state-shelf" id="shelfDone" hidden>
             <div class="genre-head">
               <h2 class="genre-title">Lidos/ouvidos</h2>
@@ -5722,6 +5791,62 @@
           }).catch(function () {});
         });
       }
+    </script>
+      <script>
+      /* "Em breve": tocar num livro da vitrine abre a sinopse num modal,
+         fecha no botão, tocando fora ou com Esc, devolvendo o foco. */
+      (function () {
+        var modal = document.getElementById('soonModal');
+        if (!modal) return;
+        var closeBtn = document.getElementById('soonModalClose');
+        var lastCard = null;
+        function openSoon(card) {
+          var title = card.querySelector('h3');
+          var author = card.querySelector('.soon-author');
+          var badge = card.querySelector('.soon-badge');
+          var desc = card.querySelector('.soon-desc');
+          var note = card.querySelector('.soon-note');
+          var cover = card.querySelector('img.cover');
+          var coverEl = document.getElementById('soonModalCover');
+          document.getElementById('soonModalTitle').textContent = title ? title.textContent : '';
+          document.getElementById('soonModalAuthor').textContent = author ? author.textContent : '';
+          document.getElementById('soonModalWhen').textContent = badge ? badge.textContent : 'Em breve';
+          document.getElementById('soonModalDesc').textContent = desc ? desc.textContent : '';
+          var noteEl = document.getElementById('soonModalNote');
+          noteEl.textContent = note ? note.textContent : '';
+          noteEl.hidden = !note;
+          if (cover && coverEl) {
+            coverEl.src = cover.getAttribute('src');
+            coverEl.alt = cover.getAttribute('alt') || '';
+            coverEl.hidden = false;
+          } else if (coverEl) {
+            coverEl.hidden = true;
+          }
+          lastCard = card;
+          modal.hidden = false;
+          if (closeBtn) closeBtn.focus();
+        }
+        function closeSoon() {
+          modal.hidden = true;
+          if (lastCard) lastCard.focus();
+        }
+        document.addEventListener('click', function (ev) {
+          var card = ev.target && ev.target.closest ? ev.target.closest('[data-soon-sinopse]') : null;
+          if (card) openSoon(card);
+        });
+        document.addEventListener('keydown', function (ev) {
+          var card = ev.target && ev.target.closest ? ev.target.closest('[data-soon-sinopse]') : null;
+          if (card && (ev.key === 'Enter' || ev.key === ' ')) {
+            ev.preventDefault();
+            openSoon(card);
+          } else if (ev.key === 'Escape' && !modal.hidden) {
+            closeSoon();
+          }
+        });
+        if (closeBtn) closeBtn.addEventListener('click', closeSoon);
+        var backdrop = modal.querySelector('[data-soon-close]');
+        if (backdrop) backdrop.addEventListener('click', closeSoon);
+      })();
     </script>
   </body>
 </html>
