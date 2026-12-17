@@ -400,7 +400,7 @@
         border-radius: 16px; min-height: 52px;
       }
       .pill-info:focus-visible, .pill-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
-      .pill-cover { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex: none; background: rgba(255,255,255,.12); }
+      .pill-cover { width: 44px; height: 44px; border-radius: 9px; object-fit: contain; flex: none; background: rgba(255,255,255,.12); }
       .pill-text { flex: 1; min-width: 0; }
       .pill-title { display: block; font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .pill-part { display: block; font-size: .8rem; color: var(--player-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -422,7 +422,7 @@
       .listen-view { padding: 26px 0 10px; text-align: center; scroll-margin-top: 76px; }
       .listen-view[hidden] { display: none !important; }
       .listen-cover {
-        width: min(62vw, 300px); aspect-ratio: 1; object-fit: cover;
+        width: min(62vw, 300px); aspect-ratio: 2 / 3; object-fit: contain;
         border-radius: 18px; border: 1px solid var(--line);
         box-shadow: var(--shadow); background: var(--bg-raise);
       }
@@ -475,7 +475,7 @@
       }
       .genre-count { font-size: .86rem; font-weight: 600; color: var(--ink-soft); }
       /* Fileiras horizontais estilo LibriVox: cada gênero desliza pro lado,
-         card compacto com capa quadrada, título e autor. Os detalhes
+         card compacto com a capa inteira (sem recorte), título e autor. Os detalhes
          (sinopse, créditos, idiomas, botões) moram no painel do leitor. */
       .shelf-grid {
         display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden;
@@ -490,7 +490,8 @@
       @media (min-width: 700px) { .book-card { flex-basis: 180px; } }
       .book-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
       .book-card .cover {
-        width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+        width: 100%; aspect-ratio: 2 / 3; object-fit: contain; display: block;
+        background: var(--bg-raise);
         border-radius: 12px; border: 1px solid var(--line);
       }
       .book-card.soon .cover { filter: saturate(.82); }
@@ -567,7 +568,8 @@
       @media (min-width: 700px) { .related-card { flex-basis: 124px; } }
       .related-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
       .related-card img {
-        width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+        width: 100%; aspect-ratio: 2 / 3; object-fit: contain; display: block;
+        background: var(--bg-raise);
         border-radius: 10px; border: 1px solid var(--line);
       }
       .related-title {
@@ -629,13 +631,14 @@
       }
       @media (min-width: 700px) { .soon-card { flex-basis: 180px; } }
       .soon-card .cover {
-        width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+        width: 100%; aspect-ratio: 2 / 3; object-fit: contain; display: block;
+        background: var(--bg-raise);
         border-radius: 12px; border: 1px dashed var(--line);
         filter: saturate(.82);
       }
       .soon-info { padding: 8px 2px 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
       .soon-cover-placeholder {
-        width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+        width: 100%; aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center;
         text-align: center; padding: 12px; box-sizing: border-box; border-radius: 12px;
         border: 1px dashed var(--line); background: var(--card, #f4efe6); color: var(--ink-soft);
         font-weight: 700; line-height: 1.3;
