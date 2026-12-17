@@ -3256,6 +3256,17 @@
         refreshGlossMarks();
       });
 
+      // Voltar ao topo sem "viajar" pela página: o scroll-behavior: smooth
+      // do CSS fazia o scrollTo({top:0}) rolar a parte inteira para cima
+      // na virada de parte, parecendo bug. Corte seco, na hora, sem animação.
+      function scrollTopNow() {
+        var de = document.documentElement;
+        var prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        de.style.scrollBehavior = prev;
+      }
+
       function loadPart(i, autoplay, startAt) {
         cancelPpDrawingPause();
         ppPauses = [];
@@ -3389,7 +3400,7 @@
         if (lpReset) delete lpReset.dataset.live;
         paintPlayerChrome();
         paintPillProgress();
-        window.scrollTo({ top: 0 });
+        scrollTopNow();
       }
 
       // Sincronia: o modelo de pesos acerta as fronteiras das frases
@@ -4826,7 +4837,7 @@
         document.body.classList.remove('on-shelf');
         if (!skipHash) setHash('/livro/' + id);
         countBookOpen(id, book.title || id);
-        window.scrollTo({ top: 0 });
+        scrollTopNow();
       }
       function showShelf(skipHash) {
         closeGlossPop();
@@ -4847,7 +4858,7 @@
         document.title = 'Estante: clássicos para ler ouvindo';
         refreshShelf();
         if (!skipHash) setHash('/estante');
-        window.scrollTo({ top: 0 });
+        scrollTopNow();
       }
       function route() {
         var h = (location.hash || '').replace(/^#/, '');
