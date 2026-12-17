@@ -3476,6 +3476,24 @@
       }
 
       function highlight(i) {
+        // desenho à frente: o destaque antecipa 1,2s e passava do desenho
+        // antes da pausa, parecendo atraso. Segura o destaque na última
+        // frase do parágrafo e rola já para a imagem; a pausa vem no
+        // instante certo, no fim da fala do parágrafo.
+        for (var q = 0; q < ppPauses.length; q++) {
+          var pr = ppPauses[q];
+          if (pr.state === 'armed' && i >= pr.nextIdx && pr.nextIdx > 0) {
+            var pb = ppBoundary(pr);
+            if (pb !== null && (audio.currentTime || 0) < pb) {
+              if (!pr.scrolled && follow && !audio.paused && readerMode !== 'listen') {
+                pr.scrolled = true;
+                pr.fig.scrollIntoView({ block: 'center', behavior: 'smooth' });
+              }
+              i = pr.nextIdx - 1;
+              break;
+            }
+          }
+        }
         if (i === curSent) return;
         if (curSent >= 0 && flat[curSent]) {
           flat[curSent].el.classList.remove('now');
@@ -3532,14 +3550,14 @@
       function ppThreshold(rec) {
         var b = ppBoundary(rec);
         if (b === null) return null;
-        return rec.nextIdx >= flat.length ? b - 0.18 : b - 0.08;
+        return rec.nextIdx >= flat.length ? b - 0.18 : b - 0.12;
       }
       function ppRearmAfterSeek() {
         var t = audio.currentTime || 0;
         ppPauses.forEach(function (rec) {
           var th = ppThreshold(rec);
           if (th === null) return;
-          if (t <= th) rec.state = 'armed';
+          if (t <= th) { rec.state = 'armed'; rec.scrolled = false; }
           else if (t > th + 0.6) rec.state = 'done';
         });
       }
@@ -3555,11 +3573,17 @@
           var rec = ppPauses[k];
           var th = ppThreshold(rec);
           if (th === null) continue;
-          if (rec.state === 'done' && t < th - 1.5) rec.state = 'armed';
+          if (rec.state === 'done' && t < th - 1.5) { rec.state = 'armed'; rec.scrolled = false; }
           if (rec.state !== 'armed') continue;
           // só pausa cruzando o ponto em reprodução contínua: salto por
           // cima do desenho (seek, retomada depois dele) não puxa de volta
           var continuous = prev !== null && t >= prev && (t - prev) < 2;
+          // rola para a imagem um pouco antes, para já estar parada nela
+          // quando a pausa chega (rolar só na pausa parecia atraso)
+          if (continuous && !rec.scrolled && th - t <= 1.4 && th - t > 0) {
+            rec.scrolled = true;
+            rec.fig.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
           if (continuous && prev < th && t >= th) {
             rec.state = 'done';
             ppPauseActive = true;
