@@ -1920,6 +1920,15 @@
       // da celula. Aqui cada desenho e recortado da grade (sem rotulo
       // nem borda) e aparado do branco em volta, no aparelho.
       var PP_DESENHOS = {"1:5": [1], "1:7": [2], "1:10": [3], "1:21": [8], "2:8": [4], "2:11": [5], "2:14": [6], "2:17": [7], "2:43": [9], "3:8": [10], "3:12": [11], "3:13": [12], "3:14": [13], "4:11": [14], "4:16": [15], "4:19": [16], "5:7": [17], "5:39": [18], "6:7": [19], "6:10": [20], "6:12": [21], "6:22": [22], "6:26": [23], "6:27": [24], "6:28": [25], "7:18": [26], "8:38": [27], "9:18": [28], "9:30": [29], "10:32": [30], "11:17": [31], "12:32": [32], "13:9": [33], "13:22": [34], "13:31": [35], "13:43": [36], "13:48": [37], "14:1": [38], "14:25": [39], "14:39": [40], "16:3": [41], "17:4": [42], "18:4": [43], "19:17": [44], "19:28": [45], "19:34": [46], "19:43": [47]};
+      // Instante exato da pausa de cada desenho (segundos na parte),
+      // medido no audio em 17/12/2026 com deteccao de silencio: e o meio
+      // do silencio entre o fim da fala do paragrafo e o comeco da frase
+      // seguinte. Nao derivar do tempo da frase seguinte: esse tempo e o
+      // COMECO da fala seguinte, e pausar nele ou depois fazia a frase
+      // seguinte comecar, pausar no meio da primeira palavra e retomar
+      // dela (33 dos 47 desenhos; num deles, o desenho 47, o tempo
+      // marcado caia 0,62s antes do fim da fala e cortava a palavra).
+      var PP_PAUSA_TEMPOS = {"1:5": 72.14, "1:7": 97.2, "1:10": 125.42, "1:21": 325.41, "2:8": 115.49, "2:11": 123.13, "2:14": 134.79, "2:17": 150.67, "2:43": 284.43, "3:8": 30.09, "3:12": 84.59, "3:13": 98.83, "3:14": 119.59, "4:11": 80.39, "4:16": 177.99, "4:19": 295.71, "5:7": 55.25, "5:39": 320.24, "6:7": 137.77, "6:10": 158.87, "6:12": 175.01, "6:22": 246.44, "6:26": 310.7, "6:27": 312.49, "6:28": 324.81, "7:18": 177.38, "8:38": 319.32, "9:18": 117.9, "9:30": 187.6, "10:32": 195.34, "11:17": 126.86, "12:32": 324.46, "13:9": 59.03, "13:22": 132.96, "13:31": 193.83, "13:43": 262.39, "13:48": 291.28, "14:1": 4.04, "14:25": 138.56, "14:39": 310.76, "16:3": 18.22, "17:4": 40.23, "18:4": 53.62, "19:17": 95.25, "19:28": 145.72, "19:34": 186.39, "19:43": 306.83};
       var PP_GRADES = ['assets/1%20a%2016.jpg', 'assets/17%20a%2032.jpg', 'assets/33%20a%2047.jpg'];
       // Pausa nos desenhos: ao fim do parágrafo de cada desenho a narração
       // para ~2s com o desenho no centro da tela e depois segue sozinha do
@@ -3378,7 +3387,7 @@
             (PP_DESENHOS[p.n + ':' + paraIdx] || []).forEach(function (n) {
               var fig = ppDrawing(n);
               textEl.appendChild(fig);
-              ppPauses.push({ fig: fig, nextIdx: flat.length, state: 'armed' });
+              ppPauses.push({ fig: fig, nextIdx: flat.length, state: 'armed', pauseAt: PP_PAUSA_TEMPOS[p.n + ':' + paraIdx] });
             });
           }
           if (BOOK.id === 'esopo' && (BOOK.lang || 'pt') === 'pt') {
@@ -3508,7 +3517,7 @@
         for (var q = 0; q < ppPauses.length; q++) {
           var pr = ppPauses[q];
           if (pr.state === 'armed' && i >= pr.nextIdx && pr.nextIdx > 0) {
-            var pb = ppBoundary(pr);
+            var pb = ppThreshold(pr);
             if (pb !== null && (audio.currentTime || 0) < pb) {
               if (!pr.scrolled && follow && !audio.paused && readerMode !== 'listen') {
                 pr.scrolled = true;
@@ -3574,6 +3583,10 @@
         return null;
       }
       function ppThreshold(rec) {
+        // Pequeno Principe: ponto medido no meio do silencio (ver
+        // PP_PAUSA_TEMPOS), sempre depois da ultima palavra do paragrafo
+        // e antes da primeira da frase seguinte.
+        if (typeof rec.pauseAt === 'number') return rec.pauseAt;
         var b = ppBoundary(rec);
         if (b === null) return null;
         // O tempo medido da frase seguinte marca o FIM da fala do
@@ -3638,6 +3651,11 @@
         }
         return false;
       }
+      // O evento timeupdate dispara so umas 4x por segundo: entre um e
+      // outro a voz ja tinha entrado na frase seguinte quando a pausa
+      // chegava. Esta checagem fina (40ms) pega o cruzamento no ponto
+      // medido; fora dos desenhos ela sai na primeira condicao.
+      setInterval(maybePpDrawingPause, 40);
 
       textEl.addEventListener('click', function (e) {
         // palavra do glossário tem prioridade: abre o significado sem
@@ -3677,7 +3695,18 @@
         // encerrar a narração; mantendo o áudio sempre tocando, a virada
         // acontece sozinha também em segundo plano.
         var ppPausedNow = maybePpDrawingPause();
-        if (!ppPausedNow && !audio.paused && cur < PARTS.length - 1) {
+        // desenho no fim da parte: o avanco antecipado (faltando 0,18s)
+        // chegava antes do ponto da pausa, que fica no silencio final
+        // depois da ultima palavra; segura a virada ate a pausa acontecer
+        // (so quando ela vale: lendo e ouvindo, tela visivel, seguindo)
+        var ppEndPending = !ppPausedNow && currentView === 'reader' &&
+          readerMode === 'both' && !readOnly && follow &&
+          document.visibilityState === 'visible' &&
+          ppPauses.some(function (r) {
+            return r.state === 'armed' && r.nextIdx >= flat.length &&
+              typeof r.pauseAt === 'number' && audio.currentTime < r.pauseAt + 0.6;
+          });
+        if (!ppPausedNow && !ppEndPending && !audio.paused && cur < PARTS.length - 1) {
           var remaining = audio.duration - audio.currentTime;
           // 0,18s: só o silêncio final da parte. Com 0,6s a última palavra
           // era cortada (relato de leitura em Dom Casmurro, 12/12/2026).
