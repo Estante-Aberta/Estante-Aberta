@@ -1924,8 +1924,9 @@
       // Pausa nos desenhos: ao fim do parágrafo de cada desenho a narração
       // para ~2s com o desenho no centro da tela e depois segue sozinha do
       // mesmo ponto (o relógio do áudio não anda na pausa, então a
-      // sincronia do destaque não se perde). ppPauses guarda, por desenho
-      // da parte aberta, a figura e o índice da frase seguinte ao desenho.
+      // sincronia do destaque não se perde). Desenho no fim da parte para
+      // ~4s, para dar tempo de ver antes da virada. ppPauses guarda, por
+      // desenho da parte aberta, a figura e o índice da frase seguinte.
       var ppPauses = [];
       var ppPauseTimer = null;
       var ppPauseActive = false;
@@ -3481,7 +3482,7 @@
           // frase logo depois de um desenho do Pequeno Príncipe: rola para
           // o desenho, não para a frase, senão o destaque (que entra 1,2s
           // antes da voz) passava pela imagem sem dar tempo de ver; a pausa
-          // de ~2s no desenho vem logo em seguida, no fim do parágrafo
+          // no desenho vem logo em seguida, no fim do parágrafo
           var targetEl = rec.el;
           for (var k = 0; k < ppPauses.length; k++) {
             if (ppPauses[k].nextIdx === i && ppPauses[k].state === 'armed') { targetEl = ppPauses[k].fig; break; }
@@ -3495,13 +3496,14 @@
         }
       }
 
-      // ---- Pausa de ~2s nos desenhos do Pequeno Príncipe ----
+      // ---- Pausa nos desenhos do Pequeno Príncipe (~2s; ~4s no fim da parte) ----
       // O ponto da pausa é o fim do parágrafo do desenho: o instante em que
       // a frase seguinte começaria a ser falada (tempos medidos da parte).
       // Pausa-se um fio antes dela, com o desenho no centro da tela, e a
-      // narração retoma sozinha 2s depois, do mesmo ponto. Como o áudio
+      // narração retoma sozinha depois, do mesmo ponto. Como o áudio
       // fica parado, destaque e voz continuam em sincronia. Desenho no fim
-      // da parte pausa no silêncio final, antes da virada para a próxima.
+      // da parte pausa ~4s no silêncio final, antes da virada para a próxima,
+      // porque 2s era pouco para ver a imagem antes de mudar de parte.
       // Só vale lendo e ouvindo com a página visível e o acompanhamento
       // ligado: só ouvindo, em segundo plano ou rolando por conta própria,
       // a narração não para por desenho nenhum.
@@ -3560,7 +3562,7 @@
               // sono, troca de modo ou saída do leitor cancelam a retomada
               if (currentView === 'reader' && !userPaused && !readOnly &&
                   audio.paused && !audio.ended && audio.src) tryPlay();
-            }, 2000);
+            }, rec.nextIdx >= flat.length ? 4000 : 2000);
             return true;
           }
           if (t > th + 0.6 && (!continuous || prev >= th)) rec.state = 'done';
