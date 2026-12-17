@@ -3528,7 +3528,8 @@
       // ---- Pausa nos desenhos do Pequeno Príncipe (~2s; ~4s no fim da parte) ----
       // O ponto da pausa é o fim do parágrafo do desenho: o instante em que
       // a frase seguinte começaria a ser falada (tempos medidos da parte).
-      // Pausa-se um fio antes dela, com o desenho no centro da tela, e a
+      // Pausa-se um fio depois dela, já no silêncio entre frases (ver
+      // ppThreshold), com o desenho no centro da tela, e a
       // narração retoma sozinha depois, do mesmo ponto. Como o áudio
       // fica parado, destaque e voz continuam em sincronia. Desenho no fim
       // da parte pausa ~4s no silêncio final, antes da virada para a próxima,
@@ -3550,7 +3551,15 @@
       function ppThreshold(rec) {
         var b = ppBoundary(rec);
         if (b === null) return null;
-        return rec.nextIdx >= flat.length ? b - 0.18 : b - 0.12;
+        // O tempo medido da frase seguinte marca o FIM da fala do
+        // parágrafo (começo do silêncio entre frases), não o começo da
+        // voz seguinte: pausar antes dele cortava o rabo da última
+        // palavra (relato 17/12/2026: "este desenho aqui" pausava sem
+        // terminar o "aqui" e o resto saía na retomada). Pausa-se um
+        // fio DEPOIS, já dentro do silêncio, bem antes da frase seguinte
+        // começar a ser falada. No fim da parte, b é a duração total e
+        // a pausa continua um fio antes da virada.
+        return rec.nextIdx >= flat.length ? b - 0.18 : b + 0.15;
       }
       function ppRearmAfterSeek() {
         var t = audio.currentTime || 0;
