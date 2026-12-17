@@ -1354,7 +1354,7 @@
                 <p class="book-status">Livro completo</p>
                 <h2>Fábulas de Esopo</h2>
                 <p class="book-author">Esopo · Grécia antiga</p>
-                <p class="book-credit">Tradução atribuída a Manuel Mendes da Vidigueira, edição do <a href="https://livrosdominiopublico.com.br/as-fabulas-de-esopo/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do <a href="https://pt.wikisource.org/wiki/Fabulas_de_Esopo" target="_blank" rel="noopener">Wikisource (edição de 1848)</a> · ortografia atualizada pela Estante Aberta · compartilhamento gratuito sem fins comerciais</p>
+                <p class="book-credit">Tradução atribuída a Manuel Mendes da Vidigueira, edição do <a href="https://livrosdominiopublico.com.br/as-fabulas-de-esopo/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do <a href="https://pt.wikisource.org/wiki/Fabulas_de_Esopo" target="_blank" rel="noopener">Wikisource (edição de 1848)</a> · ortografia atualizada pela Estante Aberta · compartilhamento gratuito sem fins comerciais · ilustrações clássicas em domínio público: Harrison Weir, John Tenniel e Ernest Griset (1884); gravuras da edição de S. Croxall (1814); Arthur Rackham (1912); Thomas Bewick (1818); xilogravuras do Ysopet espanhol (1489); gravuras de emblemas de Geffrey Whitney (1586), via Project Gutenberg e Archive.org</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>O galo e a pérola, o lobo e o cordeiro, a raposa e as uvas, a formiga e a cigarra: 92 fábulas em que animais falam como gente, cada uma fechando com sua moralidade, e, abrindo o livro, a Vida de Esopo, o escravo contador de histórias.</p>
                 <p class="book-meta" id="esMeta">25 partes · 1 h 58 min de narração</p>
@@ -1943,17 +1943,16 @@
         }
         return ppGradeImgs[src];
       }
-      function ppDrawing(n) {
+      function gridDrawing(grades, grade, idx, label, labelH) {
         var fig = document.createElement('figure');
         fig.className = 'book-drawing';
         fig.setAttribute('role', 'img');
-        fig.setAttribute('aria-label', 'Desenho original de Antoine de Saint-Exupéry para O Pequeno Príncipe');
-        var grade = Math.floor((n - 1) / 16), idx = (n - 1) % 16;
+        fig.setAttribute('aria-label', label);
         var col = idx % 4, row = Math.floor(idx / 4);
-        ppGradeImg(PP_GRADES[grade]).then(function (im) {
+        ppGradeImg(grades[grade]).then(function (im) {
           var cell = im.naturalWidth / 4;
-          var sx = col * cell + 2, sy = row * cell + cell * 40 / 420;
-          var sw = cell - 4, sh = cell - cell * 40 / 420 - 2;
+          var sx = col * cell + 2, sy = row * cell + cell * (labelH || 40) / 420;
+          var sw = cell - 4, sh = cell - cell * (labelH || 40) / 420 - 2;
           var tmp = document.createElement('canvas');
           tmp.width = Math.round(sw); tmp.height = Math.round(sh);
           var tctx = tmp.getContext('2d');
@@ -1982,6 +1981,24 @@
           fig.appendChild(cv);
         }).catch(function () {});
         return fig;
+      }
+      function ppDrawing(n) {
+        return gridDrawing(PP_GRADES, Math.floor((n - 1) / 16), (n - 1) % 16,
+          'Desenho original de Antoine de Saint-Exupéry para O Pequeno Príncipe');
+      }
+      // Ilustrações clássicas das Fábulas de Esopo: subiram em 7 grades
+      // (1.jpg a 6.jpg e Grade 7.jpg), cada grade 4x4 com rotulo no topo
+      // da celula (numero da secao e titulo). 87 das 92 fabulas tem
+      // desenho; as 5 sem desenho honesto (82, 83, 85, 86 e 92) ficam
+      // sem imagem, sem forcar desenho de fabula parecida. O mapa liga
+      // parte:paragrafo do titulo da fabula a [grade, celula, titulo];
+      // o desenho entra logo depois do titulo, antes da historia, e a
+      // narracao pausa ~2s nele, como no Pequeno Principe.
+      var ESOPO_GRADES = ['assets/1.jpg', 'assets/2.jpg', 'assets/3.jpg', 'assets/4.jpg', 'assets/5.jpg', 'assets/6.jpg', 'assets/Grade%207.jpg'];
+      var ESOPO_DESENHOS = {"4:0": [0, 0, "O galo e a pérola"], "4:4": [0, 1, "O lobo e o cordeiro"], "4:12": [0, 2, "O lobo e as ovelhas"], "4:19": [4, 0, "O rei dos bugios e dois homens"], "5:1": [0, 3, "A andorinha e outras aves"], "5:5": [0, 4, "O rato e a rã"], "5:10": [0, 5, "O ladrão e o cão de casa"], "5:14": [0, 6, "O cão e a ovelha"], "6:4": [0, 7, "O cão e a carne"], "6:8": [6, 0, "A mosca sobre a carreta"], "6:12": [6, 1, "O cão e a imagem"], "6:16": [0, 8, "O leão, vaca, cabra e ovelha"], "7:0": [6, 2, "O casamento do sol"], "7:4": [4, 1, "O homem e a doninha"], "7:8": [0, 9, "A bugia e a raposa"], "7:12": [0, 10, "Juno e o pavão"], "8:0": [0, 11, "O lobo e o grou"], "8:4": [4, 2, "As duas cadelas"], "8:8": [0, 12, "O homem e a cobra"], "8:12": [4, 3, "O asno e o leão"], "9:0": [0, 13, "O rato cidadão e o montezinho"], "9:4": [0, 14, "A águia e a raposa"], "9:8": [0, 15, "O galo e a raposa"], "9:12": [4, 4, "O bezerro e o lavrador"], "10:2": [1, 0, "O lobo e o cão"], "10:6": [1, 1, "Os membros e o corpo"], "10:10": [1, 2, "A águia e a corexa"], "11:2": [1, 3, "A raposa e o corvo"], "11:6": [1, 4, "O leão e os outros animais"], "11:10": [1, 5, "As rãs e Júpiter"], "12:0": [1, 6, "As pombas e o falcão"], "12:4": [1, 7, "O parto da terra"], "12:8": [1, 8, "O galgo velho e seu amo"], "12:12": [1, 9, "As lebres e rãs"], "13:0": [1, 10, "O lobo e o cabrito"], "13:4": [1, 11, "O cervo, o lobo e a ovelha"], "13:8": [1, 12, "A cegonha e a raposa"], "13:12": [1, 13, "A gralha e os pavões"], "13:16": [1, 14, "A formiga e a mosca"], "14:2": [1, 15, "A rã e o touro"], "14:6": [2, 0, "O cavalo e o leão"], "14:10": [2, 1, "As aves e o morcego"], "14:14": [2, 2, "O cavalo e o asno"], "15:0": [2, 3, "O falcão e o rouxinol"], "15:4": [2, 4, "As árvores e o machado"], "15:8": [4, 5, "O asno e o mercador"], "15:12": [4, 6, "O rato e a doninha"], "15:16": [2, 5, "A raposa e as uvas"], "16:2": [4, 7, "O pastor e o lobo"], "16:6": [2, 6, "O asno e a cachorrinha"], "16:10": [2, 7, "O leão e o rato"], "16:14": [2, 8, "O milhano e sua mãe"], "17:2": [2, 9, "A porca e o lobo"], "17:6": [2, 10, "O velho e a mosca"], "17:10": [2, 11, "O cordeiro e o lobo"], "17:14": [4, 8, "O homem pobre e a cobra"], "18:2": [4, 9, "O bugio, o lobo e a raposa"], "18:6": [2, 12, "A faia e a cananoura"], "18:10": [2, 13, "A formiga e a cigarra"], "18:14": [4, 10, "O caminhante e a espada"], "19:0": [4, 11, "O asno e o leão"], "19:4": [4, 12, "A gralha e a ovelha"], "19:8": [2, 14, "O boi e o veado"], "19:12": [6, 3, "O homem e o leão"], "20:0": [2, 15, "O lobo e a raposa"], "20:4": [6, 4, "O leão e outros animais"], "20:8": [3, 0, "O veado e o caçador"], "20:13": [3, 1, "A bicha e a lima"], "21:0": [6, 5, "Os carneiros e carniceiro"], "21:4": [4, 13, "O lobo e o asno doente"], "21:8": [6, 6, "A pulga e o camelo"], "21:12": [4, 14, "O caçador e as aves"], "21:16": [3, 2, "O cervo e o cavalo"], "22:2": [6, 7, "O abutre e mais pássaros"], "22:6": [3, 3, "A raposa e o leão"], "22:10": [6, 8, "O carneiro grande e pequenos"], "22:14": [3, 4, "O leão e o homem"], "23:0": [3, 5, "A panela de barro e a de cobre"], "23:4": [3, 6, "O áspide e seu hóspede"], "23:8": [4, 15, "O cão e seu dono"], "23:12": [5, 0, "A raposa e a doninha"], "24:4": [5, 1, "O corvo e o escorpião"], "24:16": [6, 9, "A raposa e o leão"], "25:0": [6, 10, "Hércules e os Pigmeus"], "25:4": [3, 7, "O caçador e a bicha"], "25:8": [6, 11, "A cigarra e a andorinha"], "25:12": [5, 2, "O soldado e o pífano"]};
+      function esopoDrawing(rec) {
+        return gridDrawing(ESOPO_GRADES, rec[0], rec[1],
+          'Ilustração clássica da fábula ' + rec[2] + ', de Esopo', 44);
       }
       var BOOKS = {
         'o-cortico': {
@@ -2282,7 +2299,7 @@
           over: 'Ler ouvindo · Fábulas da Grécia antiga · Domínio público',
           title: 'Fábulas de Esopo',
           authorName: 'Esopo', cover: 'assets/Esopo.webp',
-          byline: 'de <strong>Esopo</strong>, tradução atribuída a Manuel Mendes da Vidigueira, edição do <a href="https://livrosdominiopublico.com.br/as-fabulas-de-esopo/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do <a href="https://pt.wikisource.org/wiki/Fabulas_de_Esopo" target="_blank" rel="noopener">Wikisource (edição de 1848)</a> · ortografia atualizada pela Estante Aberta · compartilhamento gratuito sem fins comerciais · narração gerada por IA',
+          byline: 'de <strong>Esopo</strong>, tradução atribuída a Manuel Mendes da Vidigueira, edição do <a href="https://livrosdominiopublico.com.br/as-fabulas-de-esopo/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do <a href="https://pt.wikisource.org/wiki/Fabulas_de_Esopo" target="_blank" rel="noopener">Wikisource (edição de 1848)</a> · ortografia atualizada pela Estante Aberta · compartilhamento gratuito sem fins comerciais · ilustrações clássicas em domínio público: Harrison Weir, John Tenniel e Ernest Griset (1884); gravuras da edição de S. Croxall (1814); Arthur Rackham (1912); Thomas Bewick (1818); xilogravuras do Ysopet espanhol (1489); gravuras de emblemas de Geffrey Whitney (1586), via Project Gutenberg e Archive.org · narração gerada por IA',
           lede: 'Um galo ciscando no monturo acha uma pérola e a despreza por uma migalha; um lobo inventa culpas para comer o cordeiro; uma raposa chama de verdes as uvas que não alcança. São as fábulas de Esopo, contadas há mais de dois mil anos e aqui na tradução de Manuel Mendes da Vidigueira, com a Vida de Esopo abrindo o volume e a moralidade fechando cada história. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 partes, da Vida de Esopo à última fábula.',
           endText: 'Fim do livro. Você leu e ouviu as Fábulas de Esopo inteiras, até a última parte.',
           cardPrefix: 'es', shelfMeta: '25 partes · 1 h 58 min de narração', lang: 'pt', langs: ['pt']
@@ -3364,6 +3381,14 @@
               ppPauses.push({ fig: fig, nextIdx: flat.length, state: 'armed' });
             });
           }
+          if (BOOK.id === 'esopo' && (BOOK.lang || 'pt') === 'pt') {
+            var esRec = ESOPO_DESENHOS[p.n + ':' + paraIdx];
+            if (esRec) {
+              var esFig = esopoDrawing(esRec);
+              textEl.appendChild(esFig);
+              ppPauses.push({ fig: esFig, nextIdx: flat.length, state: 'armed' });
+            }
+          }
         });
         flat.total = acc;
         // Sincronia medida: quando a parte traz "tempos" (segundo real
@@ -3572,7 +3597,7 @@
       }
       function maybePpDrawingPause() {
         if (ppPauseActive || audio.paused || audio.ended || seeking) return false;
-        if (!ppPauses.length || BOOK.id !== 'pequeno-principe' || (BOOK.lang || 'pt') !== 'pt') return false;
+        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo') || (BOOK.lang || 'pt') !== 'pt') return false;
         if (currentView !== 'reader' || readerMode !== 'both' || readOnly || !follow) return false;
         if (document.visibilityState !== 'visible') return false;
         var t = audio.currentTime || 0;
