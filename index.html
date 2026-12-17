@@ -3212,14 +3212,26 @@
         sp.textContent = '';
         var mapa = glossMapa();
         if (!mapa) { sp.textContent = text; return; }
+        /* Verbete pode ser expressão ou palavra com hífen ("dom casmurro",
+           "mas vá lá", "mata-cavalos"): tenta o trecho mais longo primeiro,
+           até 4 palavras, e só depois a palavra sozinha. */
         var re = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
-        var last = 0, m;
+        var words = [], m;
         while ((m = re.exec(text)) !== null) {
-          var palavra = m[0];
-          var sig = mapa[palavra.toLowerCase()];
+          words.push({ i: m.index, e: m.index + m[0].length });
+        }
+        var last = 0;
+        for (var k = 0; k < words.length; k++) {
+          var sig = null, hitEnd = k;
+          for (var j = Math.min(words.length - 1, k + 3); j >= k; j--) {
+            var trecho = text.slice(words[k].i, words[j].e);
+            if (mapa[trecho.toLowerCase()]) { sig = mapa[trecho.toLowerCase()]; hitEnd = j; break; }
+          }
           if (!sig || seen[sig]) continue;
           seen[sig] = true;
-          if (m.index > last) sp.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var ini = words[k].i, fim = words[hitEnd].e;
+          var palavra = text.slice(ini, fim);
+          if (ini > last) sp.appendChild(document.createTextNode(text.slice(last, ini)));
           var g = document.createElement('span');
           g.className = 'gloss';
           g.textContent = palavra;
@@ -3229,7 +3241,8 @@
           g.setAttribute('data-palavra', palavra);
           g.setAttribute('data-significado', sig);
           sp.appendChild(g);
-          last = m.index + palavra.length;
+          last = fim;
+          k = hitEnd;
         }
         if (last < text.length) sp.appendChild(document.createTextNode(text.slice(last)));
         if (!sp.firstChild) sp.textContent = text;
