@@ -10,7 +10,7 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v78';
+var CACHE = 'sua-estante-v79';
 var AUDIO_CACHE = 'estante-audio-v1';
 var SHELL = [
   './',
@@ -21,9 +21,9 @@ var SHELL = [
   './assets/logo.webp',
   './assets/O%20Corti%C3%A7o.jpg',
   './assets/Noites%20Brancas.webp',
-  './assets/gente-pobre-capa.webp',
+  './assets/Gente%20Pobre.webp',
   './assets/Dom%20Casmurro.webp',
-  './assets/frankenstein-capa.webp',
+  './assets/Frankenstein.webp',
   './assets/iracema-capa.webp',
   './assets/bras-cubas-capa.webp',
   './assets/ivan-ilitch-capa.webp',
