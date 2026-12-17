@@ -272,6 +272,8 @@
         font-family: "Newsreader", Georgia, serif; font-style: italic;
         color: var(--ink-soft); font-size: 1.05em; margin: 0 0 1.2em;
       }
+      .book-drawing { margin: 1.2em auto; text-align: center; }
+      .book-drawing canvas { max-width: 100%; height: auto; background: #fff; border-radius: 14px; padding: 10px; box-sizing: border-box; }
       #text {
         font-family: "Newsreader", Georgia, serif;
         font-size: var(--reader-size, 1.22rem);
@@ -1331,7 +1333,7 @@
                 <p class="book-status">Livro completo</p>
                 <h2>O Pequeno Príncipe</h2>
                 <p class="book-author">Antoine de Saint-Exupéry · 1943</p>
-                <p class="book-credit">Tradução de <a href="https://livrosdominiopublico.com.br/o-pequeno-principe/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do francês · compartilhamento gratuito sem fins comerciais · espanhol: tradução de <a href="https://www.elejandria.com/libro/el-principito/antoine-de-saint-exupery/2256" target="_blank" rel="noopener">Elejandría (elejandria.com)</a>, desde o francês</p>
+                <p class="book-credit">Tradução de <a href="https://livrosdominiopublico.com.br/o-pequeno-principe/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do francês · compartilhamento gratuito sem fins comerciais · espanhol: tradução de <a href="https://www.elejandria.com/libro/el-principito/antoine-de-saint-exupery/2256" target="_blank" rel="noopener">Elejandría (elejandria.com)</a>, desde o francês · desenhos originais do autor</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Um piloto cai no deserto e conhece um principezinho vindo de um asteroide: a raposa, a rosa, o essencial que é invisível aos olhos.</p>
                 <p class="book-meta" id="ppMeta">20 partes · 1 h 44 min de narração</p>
@@ -1913,6 +1915,64 @@
          carregado sob demanda quando a pessoa abre aquele livro naquele
          idioma (ver ensureParts mais abaixo). A casca fica leve: catálogo,
          capas, interface e metadados. */
+      // Desenhos originais de O Pequeno Principe: subiram em 3 grades
+      // (1 a 16, 17 a 32, 33 a 47), cada grade 4x4 com rotulo no topo
+      // da celula. Aqui cada desenho e recortado da grade (sem rotulo
+      // nem borda) e aparado do branco em volta, no aparelho.
+      var PP_DESENHOS = {"1:5": [1], "1:7": [2], "1:10": [3], "2:8": [4], "2:11": [5], "2:14": [6], "2:17": [7], "2:27": [8], "2:43": [9], "3:8": [10], "3:12": [11], "3:13": [12], "3:14": [13], "4:11": [14], "4:16": [15], "4:19": [16], "5:7": [17], "5:39": [18], "6:7": [19], "6:10": [20], "6:12": [21], "6:22": [22], "6:26": [23], "6:27": [24], "6:28": [25], "7:18": [26], "8:38": [27], "9:18": [28], "9:30": [29], "10:32": [30], "11:17": [31], "12:32": [32], "13:9": [33], "13:22": [34], "13:31": [35], "13:43": [36], "13:48": [37], "14:1": [38], "14:25": [39], "14:39": [40], "16:3": [41], "17:4": [42], "18:4": [43], "19:17": [44], "19:28": [45], "19:34": [46], "19:43": [47]};
+      var PP_GRADES = ['assets/1%20a%2016.jpg', 'assets/17%20a%2032.jpg', 'assets/33%20a%2047.jpg'];
+      var ppGradeImgs = {};
+      function ppGradeImg(src) {
+        if (!ppGradeImgs[src]) {
+          ppGradeImgs[src] = new Promise(function (resolve, reject) {
+            var im = new Image();
+            im.onload = function () { resolve(im); };
+            im.onerror = reject;
+            im.src = src;
+          });
+        }
+        return ppGradeImgs[src];
+      }
+      function ppDrawing(n) {
+        var fig = document.createElement('figure');
+        fig.className = 'book-drawing';
+        fig.setAttribute('role', 'img');
+        fig.setAttribute('aria-label', 'Desenho original de Antoine de Saint-Exupéry para O Pequeno Príncipe');
+        var grade = Math.floor((n - 1) / 16), idx = (n - 1) % 16;
+        var col = idx % 4, row = Math.floor(idx / 4);
+        ppGradeImg(PP_GRADES[grade]).then(function (im) {
+          var cell = im.naturalWidth / 4;
+          var sx = col * cell + 2, sy = row * cell + cell * 40 / 420;
+          var sw = cell - 4, sh = cell - cell * 40 / 420 - 2;
+          var tmp = document.createElement('canvas');
+          tmp.width = Math.round(sw); tmp.height = Math.round(sh);
+          var tctx = tmp.getContext('2d');
+          tctx.fillStyle = '#fff'; tctx.fillRect(0, 0, tmp.width, tmp.height);
+          tctx.drawImage(im, sx, sy, sw, sh, 0, 0, tmp.width, tmp.height);
+          var data = tctx.getImageData(0, 0, tmp.width, tmp.height).data;
+          var minX = tmp.width, minY = tmp.height, maxX = -1, maxY = -1;
+          for (var y = 0; y < tmp.height; y++) {
+            for (var x = 0; x < tmp.width; x++) {
+              var o = (y * tmp.width + x) * 4;
+              if (data[o] < 240 || data[o + 1] < 240 || data[o + 2] < 240) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          if (maxX < 0) { minX = 0; minY = 0; maxX = tmp.width - 1; maxY = tmp.height - 1; }
+          var pad = 12;
+          minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+          maxX = Math.min(tmp.width - 1, maxX + pad); maxY = Math.min(tmp.height - 1, maxY + pad);
+          var cv = document.createElement('canvas');
+          cv.width = maxX - minX + 1; cv.height = maxY - minY + 1;
+          cv.getContext('2d').drawImage(tmp, minX, minY, cv.width, cv.height, 0, 0, cv.width, cv.height);
+          fig.appendChild(cv);
+        }).catch(function () {});
+        return fig;
+      }
       var BOOKS = {
         'o-cortico': {
           id: 'o-cortico', parts: null, totalParts: 113, durMin: 586,
@@ -2126,7 +2186,7 @@
           over: 'Ler ouvindo · Fábula de 1943 · Domínio público no Brasil',
           title: 'O Pequeno Príncipe',
           authorName: 'Antoine de Saint-Exupéry', cover: 'assets/Pequeno%20Pr%C3%ADncipe.webp',
-          byline: 'de <strong>Antoine de Saint-Exupéry</strong>, tradução de <a href="https://livrosdominiopublico.com.br/o-pequeno-principe/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do francês, compartilhamento gratuito sem fins comerciais · narração gerada por IA',
+          byline: 'de <strong>Antoine de Saint-Exupéry</strong>, tradução de <a href="https://livrosdominiopublico.com.br/o-pequeno-principe/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do francês, compartilhamento gratuito sem fins comerciais · desenhos originais do autor · narração gerada por IA',
           lede: 'Um piloto cai no deserto do Saara e, ao amanhecer, ouve uma vozinha pedir: “Desenha-me um carneiro”. É o Pequeno Príncipe, vindo de um asteroide do tamanho de uma casa, com sua rosa, seus vulcões e suas perguntas. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 20 partes, da dedicatória ao último capítulo.',
           endText: 'Fim do livro. Você leu e ouviu O Pequeno Príncipe inteiro, até a última parte.',
           cardPrefix: 'pp', shelfMeta: '20 partes · 1 h 44 min de narração', lang: 'pt', langs: ['pt', 'es-MX'],
@@ -3248,7 +3308,7 @@
         }
         var base = flat.length ? flat[0].w : 0;
         var acc = base;
-        p.paras.forEach(function (para) {
+        p.paras.forEach(function (para, paraIdx) {
           var pel = document.createElement('p');
           para.forEach(function (s, si) {
             var sp = document.createElement('span');
@@ -3273,6 +3333,11 @@
             acc += w;
           });
           textEl.appendChild(pel);
+          if (BOOK.id === 'pequeno-principe' && (BOOK.lang || 'pt') === 'pt') {
+            (PP_DESENHOS[p.n + ':' + paraIdx] || []).forEach(function (n) {
+              textEl.appendChild(ppDrawing(n));
+            });
+          }
         });
         flat.total = acc;
         // Sincronia medida: quando a parte traz "tempos" (segundo real
