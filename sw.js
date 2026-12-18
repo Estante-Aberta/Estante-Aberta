@@ -10,8 +10,10 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v102';
+var CACHE = 'sua-estante-v103';
 var AUDIO_CACHE = 'estante-audio-v1';
+/* Capas grandes fora do precache: entram no cache ao serem vistas,
+   para a instalacao nao pesar em celular fraco nem gastar dados. */
 var SHELL = [
   './',
   './index.html',
@@ -24,22 +26,11 @@ var SHELL = [
   './assets/Gente%20Pobre.webp',
   './assets/Dom%20Casmurro.webp',
   './assets/Frankenstein.webp',
-  './assets/iracema-capa.webp',
-  './assets/bras-cubas-capa.webp',
-  './assets/ivan-ilitch-capa.webp',
   './assets/Pequeno%20Pr%C3%ADncipe.webp',
   './assets/O%20Pr%C3%ADncipe%20(2).webp',
-  './assets/etica-capa.webp',
   './assets/Esopo.webp',
-  './assets/meditacoes-capa.webp',
-  './assets/crime-e-castigo-capa.webp',
-  './assets/ursula-capa.webp',
-  './assets/alienista-capa.webp',
+  './assets/Crime.webp',
   './assets/Freud.webp',
-  './assets/policarpo-capa.webp',
-  './assets/jane-eyre-capa.webp',
-  './assets/dorian-gray-capa.webp',
-  './assets/ateneu-capa.webp'
 ];
 
 self.addEventListener('install', function (e) {
