@@ -505,7 +505,7 @@
       /* na prateleira, só capa, título, autor, progresso e selo offline;
          o resto aparece no painel de detalhes dentro do livro */
       .book-card .book-credit, .book-card .sinopse-btn, .book-card .book-desc,
-      .book-card .book-meta, .book-card .langctl, .book-card .lang-other-btn,
+      .book-card .book-meta, .book-card .langctl, .book-card .lang-other-btn, .book-card .lang-pills,
       .book-card .book-prog, .book-card .open-btn, .book-card .state-row {
         display: none !important;
       }
@@ -542,6 +542,7 @@
       .book-details .book-desc { font-size: .98rem; }
       .book-details .langctl { margin: 0 10px 11px 0; vertical-align: middle; }
       .book-details .lang-other-btn { margin: 0 0 11px; }
+      .book-details .lang-pills { margin: 0 0 11px; }
       .book-details .state-row { flex-direction: row; flex-wrap: wrap; margin-top: 4px; }
       .book-details .state-btn { flex: 1 1 140px; }
 
@@ -805,6 +806,38 @@
         text-decoration: underline; text-underline-offset: 3px;
       }
       .lang-other-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      /* Alternativa C (escolhida pelo Giam em 18/12/2026): selos
+         discretos numa linha, igual em toda ficha: pílulas
+         Português / English e o link "Outros idiomas" à direita.
+         English apagado (livro sem inglês) abre o aviso; espanhol e
+         italiano ficam no aviso, com os idiomas clicáveis. */
+      .lang-pills {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+        margin: 0 0 11px;
+      }
+      .lang-pill {
+        font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
+        border: 1px solid var(--line); border-radius: 99px;
+        background: transparent; color: var(--ink);
+        padding: 7px 16px; min-height: 38px;
+      }
+      .lang-pill[aria-pressed="true"] {
+        background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+      }
+      .lang-pill.is-missing { color: var(--ink-soft); opacity: .55; background: var(--bg-raise); }
+      .lang-pill:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .lang-pills .lang-other-btn {
+        margin: 0 0 0 auto; min-height: 38px; padding: 2px 0;
+        font-weight: 700; text-decoration: none;
+      }
+      .lang-avail-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+      .lang-avail-btn {
+        font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+        background: transparent; color: var(--ink); border: 1px solid var(--line);
+        border-radius: 99px; padding: 7px 14px; min-height: 40px;
+      }
+      .lang-avail-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .lang-avail-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .lang-modal-book {
         margin: 0 0 14px; font-family: "Newsreader", Georgia, serif;
         font-size: 1.08rem; font-weight: 600; color: var(--ink);
@@ -1874,7 +1907,7 @@
         <h2 id="langModalTitle">Outros idiomas</h2>
         <p class="lang-modal-book" id="langModalBook"></p>
         <p class="lang-modal-sec" id="langAvailTitle">Disponível neste livro</p>
-        <p class="lang-avail" id="langAvailList"></p>
+        <div class="lang-avail-row" id="langAvailList"></div>
         <p class="lang-note" id="langNote"></p>
         <p class="lang-modal-sec" id="langReqTitle">Pedir um idioma que falta</p>
         <div class="lang-req-row" id="langReqRow"></div>
@@ -2740,6 +2773,58 @@
         LANG_FIELDS.forEach(function (k) { if (src[k] !== undefined) book[k] = src[k]; });
         book.lang = (src === book.pt) ? 'pt' : lang;
       }
+      // Alternativa C: gera a linha de selos de idioma de cada cartão a
+      // partir de bookLangs(), igual em todos os livros, no lugar dos
+      // botões repetidos no HTML. Na prateleira a linha fica escondida
+      // (como o resto da ficha) e aparece no painel dentro do livro.
+      (function buildLangPills() {
+        document.querySelectorAll('.book-card').forEach(function (card) {
+          var other = card.querySelector('[data-other-lang]');
+          if (!other) return;
+          var id = other.getAttribute('data-other-lang');
+          var book = BOOKS[id];
+          if (!book) return;
+          var avail = bookLangs(book);
+          var row = document.createElement('div');
+          row.className = 'lang-pills';
+          row.setAttribute('role', 'group');
+          row.setAttribute('aria-label', 'Idioma de ' + ((book.pt && book.pt.title) || book.title || id));
+          function pill(lang, label) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'lang-pill';
+            b.setAttribute('data-set-lang', lang);
+            b.setAttribute('data-book', id);
+            b.setAttribute('data-lang-label', label);
+            b.setAttribute('aria-pressed', chosenLang(book) === lang ? 'true' : 'false');
+            b.textContent = label + (chosenLang(book) === lang ? ' \u2713' : '');
+            return b;
+          }
+          row.appendChild(pill('pt', 'Português'));
+          if (avail.indexOf('en') >= 0) {
+            row.appendChild(pill('en', 'English'));
+          } else {
+            var miss = document.createElement('button');
+            miss.type = 'button';
+            miss.className = 'lang-pill is-missing';
+            miss.setAttribute('data-other-lang', id);
+            miss.setAttribute('aria-label', 'English: ainda não temos narração em inglês neste livro');
+            miss.textContent = 'English \u2014';
+            row.appendChild(miss);
+          }
+          var link = document.createElement('button');
+          link.type = 'button';
+          link.className = 'lang-other-btn';
+          link.setAttribute('data-other-lang', id);
+          link.textContent = 'Outros idiomas \u2192';
+          row.appendChild(link);
+          var oldCtl = card.querySelector('.langctl');
+          var anchor = oldCtl || other;
+          anchor.parentNode.insertBefore(row, anchor);
+          if (oldCtl) oldCtl.parentNode.removeChild(oldCtl);
+          other.parentNode.removeChild(other);
+        });
+      })();
       var UI = {
         pt: {
           covParts: function (n) { return n + ' partes · o livro completo, para ler e ouvir'; },
@@ -5094,7 +5179,7 @@
         var info = card.querySelector('.book-info');
         if (!info) return;
         var sels = ['.book-credit', '.sinopse-btn', '.book-desc', '.book-meta',
-          '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
+          '.lang-pills', '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
         sels.forEach(function (sel) {
           var node = info.querySelector(sel);
           if (!node) return;
@@ -5223,6 +5308,8 @@
           var lang = btn.getAttribute('data-set-lang');
           var active = id ? (chosenLang(BOOKS[id]) === lang) : ((BOOK.lang || 'pt') === lang);
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          var lbl = btn.getAttribute('data-lang-label');
+          if (lbl) btn.textContent = lbl + (active ? ' \u2713' : '');
         });
         var rl = document.getElementById('readerLang');
         if (rl) {
@@ -5381,7 +5468,28 @@
         document.getElementById('langModalTitle').textContent = m.title;
         document.getElementById('langModalBook').textContent = inReader ? BOOK.title : ((book.pt && book.pt.title) ? book.pt.title : book.title);
         document.getElementById('langAvailTitle').textContent = m.avail;
-        document.getElementById('langAvailList').textContent = avail.map(function (l) { return LANG_NAMES[l] || l; }).join(' · ');
+        var availRow = document.getElementById('langAvailList');
+        availRow.innerHTML = '';
+        avail.forEach(function (l) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'lang-avail-btn';
+          var cur = inReader ? ((BOOK.lang || 'pt') === l) : (chosenLang(book) === l);
+          b.setAttribute('aria-pressed', cur ? 'true' : 'false');
+          b.textContent = (LANG_NAMES[l] || l) + (cur ? ' \u2713' : '');
+          b.addEventListener('click', function () {
+            if (cur) { closeLangModal(); return; }
+            if (inReader) { switchReaderLang(l); }
+            else {
+              storeLang(book, l);
+              applyLang(book, l);
+              if (book.cardPrefix) shelfProgress(book, book.cardPrefix);
+              paintLangToggles();
+            }
+            closeLangModal();
+          });
+          availRow.appendChild(b);
+        });
         var note = langNoteFor(bookId, inReader ? (BOOK.lang || 'pt') : 'pt');
         var noteEl = document.getElementById('langNote');
         noteEl.textContent = note;
