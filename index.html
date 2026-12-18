@@ -956,6 +956,36 @@
       .about-modal-card p:last-of-type { margin-bottom: 20px; }
       .about-modal-card h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 1.12rem; margin: 22px 0 8px; }
       .about-modal-card p { margin-bottom: 12px; }
+
+      /* ---- Rodapé do livro: só texto, sem imagem. Fica discreto no
+         rodapé da tela, some enquanto ouve ou rola e volta ao pausar
+         ou parar de rolar, para não atrapalhar a imersão. ---- */
+      .book-footer {
+        position: fixed; left: 50%; z-index: 35;
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 0);
+        max-width: calc(100vw - 32px);
+        padding: 7px 13px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--bg-raise);
+        background: color-mix(in srgb, var(--bg-raise) 88%, transparent);
+        color: var(--ink-soft);
+        font-size: .78rem; font-weight: 600; line-height: 1.25;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        pointer-events: none;
+        opacity: .94;
+        transition: opacity .35s ease, transform .35s ease;
+      }
+      body.player-pill .book-footer {
+        bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      body.player-expanded .book-footer {
+        bottom: calc(232px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .book-footer.is-hidden {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+      }
     </style>
   <script data-goatcounter="https://estanteaberta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Onde ler clássicos de graça com leitura acompanhada?", "acceptedAnswer": {"@type": "Answer", "text": "Na Estante Aberta, biblioteca gratuita de clássicos em domínio público para ler e ouvir, com o texto acompanhando a narração, sem conta e sem cadastro."}}, {"@type": "Question", "name": "A Estante Aberta é boa para quem tem dificuldade de leitura?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A leitura acompanhada destaca o trecho narrado, há glossário de palavras difíceis e modos só ouvir, só ler e ler e ouvir."}}, {"@type": "Question", "name": "Precisa criar conta para usar a Estante Aberta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Não há conta obrigatória nem coleta de dados pessoais; o progresso fica no aparelho do leitor."}}]}</script><meta name="google-site-verification" content="yzgWmFwwnRfLREsB_yY2sB2hF03COUegk1F16eXm6Yg" /></head>
@@ -1835,6 +1865,7 @@
         </div>
       </div>
     </main>
+    <footer class="book-footer" id="bookFooter" aria-hidden="true"><span id="bookFooterText">Estante Aberta</span></footer>
     </div>
 
     <div class="req-modal" id="langModal" hidden role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
@@ -2520,6 +2551,8 @@
         if (pt) pt.textContent = BOOK.title || '';
         var pp = document.getElementById('pillPart');
         if (pp) pp.textContent = partTxt;
+        var bf = document.getElementById('bookFooterText');
+        if (bf) bf.textContent = 'Estante Aberta' + (BOOK.title ? ' · ' + BOOK.title : '') + (partTxt ? ' · ' + partTxt : '');
         ['pillCover', 'listenCover'].forEach(function (id) {
           var img = document.getElementById(id);
           if (img && BOOK.cover && img.getAttribute('src') !== BOOK.cover) img.src = BOOK.cover;
@@ -2576,6 +2609,28 @@
           if (b) b.style.display = playing ? '' : 'none';
         });
       }
+      var bookFooterScrolling = false;
+      var bookFooterScrollTimer = null;
+      function updateBookFooter() {
+        var footer = document.getElementById('bookFooter');
+        if (!footer) return;
+        var inReader = (typeof currentView !== 'undefined' && currentView === 'reader');
+        var listening = (typeof audio !== 'undefined' && audio && !audio.paused && !audio.ended) ||
+          (typeof ppPauseActive !== 'undefined' && ppPauseActive);
+        footer.classList.toggle('is-hidden', !inReader || listening || bookFooterScrolling);
+      }
+      function noteBookFooterScroll() {
+        if (typeof currentView === 'undefined' || currentView !== 'reader') return;
+        bookFooterScrolling = true;
+        updateBookFooter();
+        if (bookFooterScrollTimer) clearTimeout(bookFooterScrollTimer);
+        bookFooterScrollTimer = setTimeout(function () {
+          bookFooterScrollTimer = null;
+          bookFooterScrolling = false;
+          updateBookFooter();
+        }, 900);
+      }
+      window.addEventListener('scroll', noteBookFooterScroll, { passive: true });
       // Nome antigo mantido: é a pintura dos três modos + pílula
       function paintReadOnly() {
         readOnly = readerMode === 'read';
@@ -2615,6 +2670,7 @@
         if (nb2) nb2.textContent = readOnly ? u.nextPartRead : u.nextPart;
         paintPlayerChrome();
         paintPillProgress();
+        updateBookFooter();
       }
       function setReaderMode(mode) {
         if (mode !== 'both' && mode !== 'read' && mode !== 'listen') return;
@@ -3773,10 +3829,10 @@
         ppRearmAfterSeek();
         writeSaved(true); syncMediaState();
       });
-      audio.addEventListener('play', function () { cancelPpDrawingPause(); paintPlayIcons(); userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); schedulePreload(cur); });
+      audio.addEventListener('play', function () { cancelPpDrawingPause(); paintPlayIcons(); userPaused = false; syncMediaState(); syncWakeLock(); startSyncLoop(); schedulePreload(cur); updateBookFooter(); });
       audio.addEventListener('pause', function () {
         releaseWakeLock();
-        paintPlayIcons(); writeSaved(true); syncMediaState();
+        paintPlayIcons(); writeSaved(true); syncMediaState(); updateBookFooter();
         // Se o sistema pausou a narração com a página oculta (tela apagada ou outro
         // app por cima) sem o usuário ter pedido pausa, tenta retomar sozinho.
         if (!userPaused && !audio.ended && document.visibilityState === 'hidden') {
@@ -3786,7 +3842,7 @@
         }
       });
       audio.addEventListener('ended', function () {
-        releaseWakeLock();
+        releaseWakeLock(); updateBookFooter();
         recordPartDone(cur);
         if (cur < PARTS.length - 1) { loadPart(cur + 1, true); }
         else {
@@ -5018,6 +5074,7 @@
         document.body.classList.remove('on-shelf');
         if (!skipHash) setHash('/livro/' + id);
         countBookOpen(id, book.title || id);
+        updateBookFooter();
         scrollTopNow();
       }
       function showShelf(skipHash) {
@@ -5038,6 +5095,7 @@
         document.body.classList.add('on-shelf');
         document.title = 'Estante: clássicos para ler ouvindo';
         refreshShelf();
+        updateBookFooter();
         if (!skipHash) setHash('/estante');
         scrollTopNow();
       }
