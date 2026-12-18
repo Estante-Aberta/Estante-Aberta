@@ -1641,7 +1641,7 @@
           <p class="shelf-dl-note" id="shelfDlNote" hidden></p>
           <section class="monthly-box" aria-labelledby="monthlyTitle">
             <h2 id="monthlyTitle">Suas leituras</h2>
-            <p class="monthly-sub">Partes concluídas por mês, guardadas só neste aparelho.</p>
+            <p class="monthly-sub">Partes concluídas por mês, guardadas só neste aparelho. No resumo, livro só conta quando termina, e o mesmo livro não conta duas vezes.</p>
             <div class="monthly-chart" id="monthlyChart" role="img" aria-label="Gráfico de partes concluídas nos últimos meses"></div>
             <p class="monthly-summary" id="monthlySummary"></p>
           </section>
@@ -3012,11 +3012,18 @@
       }
       // ---- Leituras feitas no mês: registro local, sem conta ----
       // Chave estante-leituras-mes-v1: { "AAAA-MM": { parts, seconds,
-      // books: { id: 1 }, seen: { "livro|idioma|parte": 1 } } }.
+      // books: { id: 1 }, seen: { "livro|idioma|parte": 1 } },
+      // _finished: { id: "AAAA-MM" } }.
       // A mesma parte não conta duas vezes no mesmo mês: voltar a uma
       // parte já contada neste mês não soma parte nem minutos de novo,
       // mas releitura em outro mês conta de novo naquele mês. O registro
       // "seen" de cada mês é a fonte da verdade dos totais dele.
+      // Já o contador de LIVROS é outra coisa: só entra livro terminado
+      // (fim da última parte ou marcação "lido/ouvido"), uma única vez
+      // na vida do aparelho, no mês em que terminou pela primeira vez.
+      // Começar um livro novo, concluir partes dele ou terminar o mesmo
+      // livro de novo em outro mês não soma livro nenhum. "_finished" é
+      // a fonte da verdade; o "books" de cada mês é só o reflexo dele.
       var MONTHLY_KEY = 'estante-leituras-mes-v1';
       var countedPartsSession = {};
       var MONTH_NAMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -3024,6 +3031,94 @@
       function monthKeyOf(d) {
         var m = d.getMonth() + 1;
         return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m;
+      }
+      function writeMonthly(all) {
+        try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+      }
+      // Reconcilia o contador de livros terminados e devolve true se algo
+      // mudou. Na primeira vez (sem "_finished"), monta o registro a
+      // partir dos livros marcados como lido/ouvido, no mês da marcação:
+      // é isso que limpa a contagem antiga, que somava qualquer livro
+      // com parte concluída, mesmo sem ter terminado. Depois, "_finished"
+      // manda: livro já registrado nunca muda de mês nem conta de novo,
+      // e o "books" de cada mês é refeito a partir dele.
+      function reconcileFinishedBooks(all) {
+        var changed = false;
+        if (!all._finished || typeof all._finished !== 'object' || Array.isArray(all._finished)) {
+          all._finished = {};
+          changed = true;
+        }
+        var states = {};
+        try { states = JSON.parse(localStorage.getItem('estante-estado-v1') || '{}') || {}; } catch (e) {}
+        Object.keys(states).forEach(function (id) {
+          var st = states[id];
+          if (!st || st.s !== 'lido') return;
+          if (/^\d{4}-\d{2}$/.test(all._finished[id] || '')) return;
+          var when = st.at ? new Date(st.at) : null;
+          if (when && isFinite(when.getTime())) {
+            all._finished[id] = monthKeyOf(when);
+          } else {
+            // sem data da marcação: vale o mês mais antigo em que o livro
+            // aparecia na contagem antiga; se nem isso, o mês atual
+            var found = Object.keys(all).filter(function (k) {
+              return /^\d{4}-\d{2}$/.test(k) && all[k] && all[k].books && all[k].books[id];
+            }).sort()[0];
+            all._finished[id] = found || monthKeyOf(new Date());
+          }
+          changed = true;
+        });
+        Object.keys(all).forEach(function (k) {
+          if (!/^\d{4}-\d{2}$/.test(k)) return;
+          var month = all[k];
+          if (!month || typeof month !== 'object') return;
+          var books = {};
+          Object.keys(all._finished).forEach(function (id) {
+            if (all._finished[id] === k) books[id] = 1;
+          });
+          if (JSON.stringify(month.books || {}) !== JSON.stringify(books)) {
+            month.books = books;
+            changed = true;
+          }
+        });
+        // mês em que um livro terminou pode ainda não ter registro de
+        // partes (ex.: marcado como lido sem ouvir aqui): cria a casca
+        // para o livro aparecer no contador daquele mês
+        Object.keys(all._finished).forEach(function (id) {
+          var k = all._finished[id];
+          if (!/^\d{4}-\d{2}$/.test(k || '')) return;
+          if (!all[k] || typeof all[k] !== 'object') {
+            all[k] = { parts: 0, seconds: 0, books: {}, seen: {} };
+            all[k].books[id] = 1;
+            changed = true;
+          }
+        });
+        return changed;
+      }
+      // Livro terminado: entra no contador uma única vez, no mês em que
+      // terminou pela primeira vez. Terminar o mesmo livro de novo (em
+      // qualquer idioma, em qualquer mês) não conta outra vez.
+      function recordFinishedBook(id) {
+        if (!id) return;
+        var all = readMonthly();
+        if (/^\d{4}-\d{2}$/.test(all._finished[id] || '')) {
+          renderMonthlyReadings();
+          return;
+        }
+        all._finished[id] = monthKeyOf(new Date());
+        reconcileFinishedBooks(all);
+        writeMonthly(all);
+        renderMonthlyReadings();
+      }
+      // Desmarcar "lido/ouvido" é corrigir a marcação: o livro sai do
+      // contador. Marcar "quero ler" para reler não apaga o término.
+      function removeFinishedBook(id) {
+        if (!id) return;
+        var all = readMonthly();
+        if (!all._finished[id]) return;
+        delete all._finished[id];
+        reconcileFinishedBooks(all);
+        writeMonthly(all);
+        renderMonthlyReadings();
       }
       function readMonthly() {
         var all;
@@ -3037,7 +3132,7 @@
         // partes distintas e reduz os segundos na mesma proporção.
         var changed = false;
         Object.keys(all).forEach(function (k) {
-          if (k === '_seeded') return;
+          if (k === '_seeded' || k === '_finished') return;
           var month = all[k];
           if (!month || typeof month !== 'object') return;
           if (!month.seen || typeof month.seen !== 'object') return;
@@ -3050,9 +3145,8 @@
             changed = true;
           }
         });
-        if (changed) {
-          try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
-        }
+        if (reconcileFinishedBooks(all)) changed = true;
+        if (changed) writeMonthly(all);
         return all;
       }
       // Semeadura retroativa (uma vez só): se ainda não há registro mensal,
@@ -3067,7 +3161,7 @@
         });
         all._seeded = 1;
         if (hasReal) {
-          try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+          writeMonthly(all);
           return;
         }
         var states = {};
@@ -3107,10 +3201,13 @@
           for (var n = 1; n <= count; n++) month.seen[id + '|' + lang + '|' + n] = 1;
           month.parts += count;
           month.seconds += Math.round(avg * count);
-          month.books[id] = 1;
+          // livro em andamento soma partes e minutos, mas NÃO entra no
+          // contador de livros: só livro terminado entra
+          if (done) month.books[id] = 1;
         });
         if (month.parts > 0) all[key] = month;
-        try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+        reconcileFinishedBooks(all);
+        writeMonthly(all);
       }
       function recordPartDone(index) {
         var part = PARTS[index];
@@ -3134,9 +3231,10 @@
         month.seen[seenKey] = 1;
         month.parts = (month.parts || 0) + 1;
         month.seconds = (month.seconds || 0) + (part.dur || 0);
-        month.books[BOOK.id] = 1;
+        // concluir uma parte não conta livro: o contador de livros só
+        // recebe o livro quando ele termina (recordFinishedBook)
         all[key] = month;
-        try { localStorage.setItem(MONTHLY_KEY, JSON.stringify(all)); } catch (e) {}
+        writeMonthly(all);
         renderMonthlyReadings();
       }
       function renderMonthlyReadings() {
@@ -3180,7 +3278,7 @@
         var mins = Math.floor((secs % 3600) / 60);
         var monthName = MONTH_NAMES[now.getMonth()];
         monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-        summary.textContent = monthName + ': ' + books + (books === 1 ? ' livro' : ' livros') +
+        summary.textContent = monthName + ': ' + books + (books === 1 ? ' livro terminado' : ' livros terminados') +
           ' · ' + parts + (parts === 1 ? ' parte' : ' partes') +
           ' · ' + hours + 'h' + (mins < 10 ? '0' : '') + mins;
       }
@@ -4387,9 +4485,16 @@
       }
       function setBookState(id, s) {
         var o = readStates();
+        var prev = o[id] && o[id].s;
         if (s) o[id] = { s: s, at: Date.now() };
         else delete o[id];
         try { localStorage.setItem(STATE_KEY, JSON.stringify(o)); } catch (e) {}
+        // contador de livros: só livro terminado, uma vez só. O fim da
+        // última parte passa por aqui marcando "lido", igual à marcação
+        // manual. Desmarcar "lido" corrige e tira do contador; trocar
+        // para "quero ler" (reler) mantém o término já contado.
+        if (s === 'lido') recordFinishedBook(id);
+        else if (!s && prev === 'lido') removeFinishedBook(id);
       }
       // Progresso salvo num idioma específico do livro (null se não houver).
       // A variante guarda o próprio saveKey/parts/totalParts, então dá para
