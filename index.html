@@ -509,17 +509,19 @@
       .book-card .book-prog, .book-card .open-btn, .book-card .state-row {
         display: none !important;
       }
+      /* Alternativa A (aprovada pelo Giam em 18/12/2026): o selo de
+         estado fica embaixo da capa, antes do título, para não tampar
+         o nome do autor impresso no topo das capas novas. */
       .book-card .book-status {
-        position: absolute; top: 8px; left: 8px; z-index: 1; margin: 0;
-        background: color-mix(in srgb, var(--bg-raise) 88%, transparent);
-        backdrop-filter: blur(4px);
+        position: static; margin: 0 0 7px;
+        background: var(--bg-raise);
       }
       .book-card .track { height: 4px; margin-top: 7px; }
       .book-card .book-dl { margin: 6px 0 0; font-size: .72rem; }
       /* ---- Os mais lidos: selo com a posição no ranking ----
-         O selo "Livro completo" some nesta fileira: no cartão estreito
-         do celular ele encostaria no número, e a posição é a informação
-         que importa aqui (o estado continua no cartão do gênero). */
+         O selo de estado some nesta fileira: aqui a posição é a
+         informação que importa (o estado continua, embaixo da capa,
+         no cartão do gênero e nas prateleiras de estado). */
       #shelfMostRead .book-status { display: none !important; }
       .rank-badge {
         position: absolute; top: 8px; right: 8px; z-index: 1; margin: 0;
