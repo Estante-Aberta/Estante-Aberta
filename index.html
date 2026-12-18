@@ -1564,7 +1564,7 @@
                 <p class="soon-author">Jane Austen</p>
               
                 <p class="soon-desc" hidden>Elizabeth Bennet tem língua afiada e nenhuma vontade de casar por obrigação. O sr. Darcy tem fortuna, orgulho e péssima primeira impressão. Entre bailes e cartas, os dois precisam rever tudo o que pensavam um do outro.</p>
-                <p class="soon-note" hidden>Vai entrar em inglês: ainda não existe tradução completa em português em domínio público.</p>
+                <p class="soon-note" hidden>Vai entrar em inglês. Ainda não temos narração em português.</p>
                 <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
@@ -5104,7 +5104,7 @@
       paintLangToggles();
 
       // ---- "Outros idiomas": um aviso só, discreto, que diz quais idiomas o
-      // livro tem, por que os outros não existem (quando é o caso) e deixa
+      // livro tem, quais narrações ainda não temos (sem explicar o motivo) e deixa
       // anotar o pedido de um idioma que falta, guardado neste aparelho. ----
       var LANG_NAMES = { pt: 'Português', en: 'English', 'es-MX': 'Español latino', 'es-ES': 'Español europeo', it: 'Italiano', fr: 'Français', de: 'Deutsch' };
       var LANGMOD = {
@@ -5113,49 +5113,49 @@
           req: 'Pedir um idioma que falta',
           hint: 'O pedido fica anotado neste aparelho e entra na lista de idiomas pedidos desta estante.',
           noted: 'Pedido anotado', close: 'Fechar',
-          corticoNote: 'Sem espanhol por enquanto: a tradução conhecida, “El conventillo” (1943), já pode circular livremente, mas não achamos um texto digital completo dela para preparar a versão.',
-          dcNote: 'Sem inglês e espanhol: as traduções completas encontradas ainda estão protegidas ou sem licença livre confirmada, então a estante não pode hospedá-las.',
-          iracemaNote: 'O inglês tem tradução antiga livre, mas ainda falta preparar o texto digital. Em espanhol, não achamos uma tradução completa que possa circular livremente.',
-          brasNote: 'Sem inglês: as traduções completas encontradas ainda estão protegidas. O espanhol tem tradução antiga livre, mas ainda falta preparar o texto digital dela.',
-          ivanNote: 'Sem espanhol: as traduções completas encontradas ainda estão protegidas ou sem licença livre para a estante hospedar.',
-          ppNote: 'Sem inglês e francês: essas versões ainda estão protegidas por direitos autorais. O espanhol europeu ainda não foi produzido; o latino já está na estante.',
+          corticoNote: 'Ainda não temos narração em espanhol.',
+          dcNote: 'Ainda não temos narração em inglês e espanhol.',
+          iracemaNote: 'Ainda não temos narração em inglês e espanhol.',
+          brasNote: 'Ainda não temos narração em inglês e espanhol.',
+          ivanNote: 'Ainda não temos narração em espanhol.',
+          ppNote: 'Ainda não temos narração em inglês, francês e espanhol europeu.',
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
-          eticaNote: 'O inglês chega em 18 de dezembro, e francês e italiano estão agendados. Em espanhol há tradução antiga livre, mas sem texto digital completo localizado.',
-          esopoNote: 'Inglês e espanhol têm traduções antigas livres e estão na fila; ainda não entraram porque cada versão precisa ser preparada e narrada.',
-          alienistaNote: 'Sem inglês e espanhol: só achamos traduções ainda protegidas. A estante só usa tradução completa que possa circular livremente.',
-          cincoNote: 'Inglês e espanhol têm traduções antigas livres e estão na fila. O original em alemão não entra narrado porque a voz ainda não narra alemão.',
-          ateneuNote: 'Sem inglês e espanhol: só achamos traduções ainda protegidas. A estante só usa tradução completa que possa circular livremente.',
-          isauraNote: 'Sem inglês e espanhol: só achamos traduções ainda protegidas. A estante só usa tradução completa que possa circular livremente.',
-          policarpoNote: 'Sem inglês e espanhol: só achamos traduções ainda protegidas. A estante só usa tradução completa que possa circular livremente.',
-          ursulaNote: 'Sem inglês e espanhol: só achamos traduções ainda protegidas. A estante só usa tradução completa que possa circular livremente.',
+          eticaNote: 'Ainda não temos narração em outros idiomas.',
+          esopoNote: 'Ainda não temos narração em inglês e espanhol.',
+          alienistaNote: 'Ainda não temos narração em inglês e espanhol.',
+          cincoNote: 'Ainda não temos narração pro original em alemão, nem em inglês e espanhol.',
+          ateneuNote: 'Ainda não temos narração em inglês e espanhol.',
+          isauraNote: 'Ainda não temos narração em inglês e espanhol.',
+          policarpoNote: 'Ainda não temos narração em inglês e espanhol.',
+          ursulaNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
-          genericNote: 'Falta idioma neste livro porque não achamos uma tradução completa que possa circular livremente; as encontradas ainda estão protegidas ou sem licença confirmada.'
+          genericNote: 'Ainda não temos narração em outros idiomas.'
         },
         en: {
           title: 'Other languages', avail: 'Available for this book',
           req: 'Request a missing language',
           hint: 'Your request is saved on this device and joins this shelf’s list of requested languages.',
           noted: 'Request saved', close: 'Close',
-          corticoNote: 'No Spanish yet: the known translation, “El conventillo” (1943), may now circulate freely, but we have not found a complete digital text of it to prepare the version.',
-          dcNote: 'For now this book only has the Portuguese version: there is no public-domain translation of it in other languages for this shelf to use.',
-          ivanNote: 'No Spanish: the complete translations we found are still under copyright or have no free licence for this shelf to host them.',
-          ppNote: 'No English or French: those versions are still under copyright. European Spanish has not been produced yet; Latin American Spanish is already on the shelf.',
+          corticoNote: 'We do not have a Spanish narration yet.',
+          dcNote: 'We do not have narration in other languages yet.',
+          ivanNote: 'We do not have a Spanish narration yet.',
+          ppNote: 'We do not have narration in English, French or European Spanish yet.',
           fullNote: 'This book already has every version this shelf offers: Portuguese, English and Spanish (Latin American and European), each with its own text, narration and progress.',
           principeNote: 'This book has five versions on the shelf: Portuguese, Italian (Machiavelli’s original text), English and Spanish (Latin American and European), each with its own text, narration and progress.',
-          genericNote: 'A language is missing because we have not found a complete translation that may circulate freely; the ones we found are still under copyright or have no confirmed licence.'
+          genericNote: 'We do not have narration in other languages yet.'
         },
         es: {
           title: 'Otros idiomas', avail: 'Disponible en este libro',
           req: 'Pedir un idioma que falta',
           hint: 'El pedido queda anotado en este aparato y entra en la lista de idiomas pedidos de esta estantería.',
           noted: 'Pedido anotado', close: 'Cerrar',
-          corticoNote: 'Sin español por ahora: la traducción conocida, «El conventillo» (1943), ya puede circular libremente, pero no encontramos un texto digital completo para preparar la versión.',
-          dcNote: 'Por ahora este libro solo tiene la versión en portugués: no hay una traducción suya en dominio público en otros idiomas para esta estantería.',
-          ivanNote: 'Sin español: las traducciones completas encontradas todavía están protegidas o sin licencia libre para que esta estantería las aloje.',
-          ppNote: 'Sin inglés ni francés: esas versiones todavía están protegidas por derechos de autor. El español europeo aún no fue producido; el latino ya está en la estantería.',
+          corticoNote: 'Todavía no tenemos narración en español.',
+          dcNote: 'Todavía no tenemos narración en otros idiomas.',
+          ivanNote: 'Todavía no tenemos narración en español.',
+          ppNote: 'Todavía no tenemos narración en inglés, francés ni español europeo.',
           fullNote: 'Este libro ya tiene todas las versiones que ofrece esta estantería: portugués, inglés y español (latino y europeo), cada una con su texto, su narración y su progreso.',
           principeNote: 'Este libro tiene cinco versiones en la estantería: portugués, italiano (el texto original de Maquiavelo), inglés y español (latino y europeo), cada una con su texto, su narración y su progreso.',
-          genericNote: 'Falta un idioma porque no encontramos una traducción completa que pueda circular libremente; las encontradas todavía están protegidas o sin licencia confirmada.'
+          genericNote: 'Todavía no tenemos narración en otros idiomas.'
         },
         it: {
           title: 'Altre lingue', avail: 'Disponibile per questo libro',
@@ -5163,10 +5163,10 @@
           hint: 'La richiesta resta salvata su questo dispositivo ed entra nella lista delle lingue richieste di questa libreria.',
           noted: 'Richiesta salvata', close: 'Chiudere',
           principeNote: 'Questo libro ha cinque versioni nella libreria: portoghese, italiano (il testo originale di Machiavelli), inglese e spagnolo (latinoamericano ed europeo), ciascuna con testo, narrazione e progressi propri.',
-          genericNote: 'Manca una lingua perché non abbiamo trovato una traduzione completa che possa circolare liberamente; quelle trovate sono ancora protette o senza licenza confermata.'
+          genericNote: 'Non abbiamo ancora la narrazione in altre lingue.'
         }
       };
-      // Explicação curta do idioma que falta, só dentro do aviso
+      // Nota curta do idioma que falta, só dentro do aviso
       // "Outros idiomas" (opção B escolhida pelo Giam em 15/12/2026):
       // nada de nota visível nos detalhes do livro.
       function langNoteFor(bookId, langCode) {
