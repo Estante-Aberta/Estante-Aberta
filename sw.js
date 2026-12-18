@@ -10,7 +10,7 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v105';
+var CACHE = 'sua-estante-v106';
 var AUDIO_CACHE = 'estante-audio-v1';
 /* Capas grandes fora do precache: entram no cache ao serem vistas,
    para a instalacao nao pesar em celular fraco nem gastar dados. */
@@ -26,7 +26,7 @@ var SHELL = [
   './assets/Gente%20Pobre.webp',
   './assets/Dom%20Casmurro.webp',
   './assets/Frankenstein.webp',
-  './assets/Pequeno%20Pr%C3%ADncipe.webp',
+  './assets/Pequeno.webp',
   './assets/O%20Pr%C3%ADncipe%20(2).webp',
   './assets/Esopo.webp',
   './assets/Crime.webp',
