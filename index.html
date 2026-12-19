@@ -1465,18 +1465,19 @@
                 <button class="open-btn" id="prBtn" data-open-book="o-principe" type="button">Abrir o livro</button>
               </div>
             </article>
-            <article class="book-card" data-search="ética etica baruch spinoza espinoza filosofia deus substância substancia afeto">
+            <article class="book-card" data-search="ética etica ethics baruch spinoza espinoza filosofia deus substância substancia afeto english inglês">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/%C3%89tica.webp" alt="Pintura de Baruch Spinoza polindo lentes à luz de vela numa oficina humilde do século XVII" />
               <div class="book-info">
                 <p class="book-status">Livro completo</p>
                 <h2>Ética</h2>
                 <p class="book-author">Baruch Spinoza · 1677</p>
-                <p class="book-credit">Tradução colaborativa do <a href="https://pt.wikisource.org/wiki/Em_Tradu%C3%A7%C3%A3o:%C3%89tica_(Espinoza)" target="_blank" rel="noopener">Wikisource (pt.wikisource.org)</a>, a partir da versão inglesa de R. H. M. Elwes · texto e narração sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt" target="_blank" rel="noopener">CC BY-SA 3.0</a>, creditando a Estante Aberta e a fonte do texto</p>
+                <p class="book-credit">Tradução colaborativa do <a href="https://pt.wikisource.org/wiki/Em_Tradu%C3%A7%C3%A3o:%C3%89tica_(Espinoza)" target="_blank" rel="noopener">Wikisource (pt.wikisource.org)</a>, a partir da versão inglesa de R. H. M. Elwes · texto e narração em português sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt" target="_blank" rel="noopener">CC BY-SA 3.0</a>, creditando a Estante Aberta e a fonte do texto · inglês: tradução de R. H. M. Elwes (1884), <a href="https://www.gutenberg.org/ebooks/3800" target="_blank" rel="noopener">Project Gutenberg #3800</a></p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Demonstrada à maneira dos geômetras, com definições, axiomas e proposições: Deus, a mente, os afetos e a liberdade. A obra-prima de Spinoza, que via Deus e a Natureza como uma só coisa.</p>
                 <p class="book-meta" id="etMeta">118 partes · 11 h 32 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Ética">
                   <button type="button" data-set-lang="pt" data-book="etica" aria-pressed="true">Português</button>
+                  <button type="button" data-set-lang="en" data-book="etica" aria-pressed="false">English</button>
                 </div>
                 <button class="lang-other-btn" type="button" data-other-lang="etica">Outros idiomas</button>
                 <div class="track"><div id="etBar" style="width:0%"></div></div>
@@ -3339,9 +3340,19 @@
           title: 'Ética',
           authorName: 'Baruch Spinoza', cover: 'assets/%C3%89tica.webp',
           byline: 'de <strong>Baruch Spinoza</strong>, tradução colaborativa do <a href="https://pt.wikisource.org/wiki/Em_Tradu%C3%A7%C3%A3o:%C3%89tica_(Espinoza)" target="_blank" rel="noopener">Wikisource (pt.wikisource.org)</a>, a partir da versão inglesa de R. H. M. Elwes · texto e narração sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt" target="_blank" rel="noopener">CC BY-SA 3.0</a> · narração gerada por IA',
-          lede: 'Publicada em 1677, depois da morte de Spinoza, a Ética demonstra Deus, a mente, os afetos e a liberdade à maneira dos geômetras: definições, axiomas, proposições e demonstrações. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong> em português: as 118 partes, das definições de Deus à liberdade humana. O inglês chega em 18 de dezembro.',
+          lede: 'Publicada em 1677, depois da morte de Spinoza, a Ética demonstra Deus, a mente, os afetos e a liberdade à maneira dos geômetras: definições, axiomas, proposições e demonstrações. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong> em português e em inglês: as 118 partes em português, das definições de Deus à liberdade humana.',
           endText: 'Fim do livro. Você leu e ouviu a Ética inteira, até a última parte.',
-          cardPrefix: 'et', padDigits: 3, shelfMeta: '118 partes · 11 h 32 min de narração', lang: 'pt', langs: ['pt']
+          cardPrefix: 'et', padDigits: 3, shelfMeta: '118 partes · 11 h 32 min de narração', lang: 'pt', langs: ['pt', 'en'],
+          en: {
+            parts: null, totalParts: 123,
+            saveKey: 'etica-en-progress-v1', prefix: 'https://archive.org/download/the-ethics-spinoza-audiobook-en/ethics-part-',
+            over: 'Read along · A treatise from 1677 · Public domain',
+            title: 'The Ethics',
+            byline: 'by <strong>Baruch Spinoza</strong>, translated from the Latin by R. H. M. Elwes (1884), <a href="https://www.gutenberg.org/ebooks/3800" target="_blank" rel="noopener">Project Gutenberg #3800</a> · AI-generated narration',
+            lede: 'Published in 1677, after Spinoza’s death, the Ethics demonstrates God, the mind, the affects and freedom in the manner of the geometers: definitions, axioms, propositions and demonstrations. Press play and follow the text, the sentence being narrated is highlighted and the page scrolls on its own. The book is <strong>complete</strong> in English: all 123 parts, from the definitions of God to human freedom.',
+            endText: 'The end. You have read and heard The Ethics all the way through, to the very last part.',
+            shelfMeta: '123 parts · 9 h 57 min of narration'
+          }
         },
         'esopo': {
           id: 'esopo', parts: null, totalParts: 25, durMin: 118,
@@ -6372,7 +6383,7 @@
           ivanNote: 'Ainda não temos narração em espanhol.',
           ppNote: 'Ainda não temos narração em inglês, francês e espanhol europeu.',
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
-          eticaNote: 'Ainda não temos narração em outros idiomas.',
+          eticaNote: 'Ainda não temos narração em espanhol.',
           esopoNote: 'Ainda não temos narração em inglês e espanhol.',
           alienistaNote: 'Ainda não temos narração em inglês e espanhol.',
           cincoNote: 'Ainda não temos narração pro original em alemão, nem em inglês e espanhol.',
@@ -6391,6 +6402,7 @@
           corticoNote: 'We do not have a Spanish narration yet.',
           dcNote: 'We do not have narration in other languages yet.',
           ivanNote: 'We do not have a Spanish narration yet.',
+          eticaNote: 'We do not have a Spanish narration yet.',
           ppNote: 'We do not have narration in English, French or European Spanish yet.',
           fullNote: 'This book already has every version this shelf offers: Portuguese, English and Spanish (Latin American and European), each with its own text, narration and progress.',
           principeNote: 'This book has five versions on the shelf: Portuguese, Italian (Machiavelli’s original text), English and Spanish (Latin American and European), each with its own text, narration and progress.',
@@ -6901,7 +6913,7 @@
         function shelfTxt() { return T.pt; }
 
         function absUrl(rel) { return new URL(rel, document.baseURI).href; }
-        function relFor(prefix, n) { var d = /etica-parte-$/.test(prefix) ? 3 : 2; var t = '' + n; while (t.length < d) t = '0' + t; return prefix + t + '.mp3'; }
+        function relFor(prefix, n) { var d = /(etica-parte|ethics-part)-$/.test(prefix) ? 3 : 2; var t = '' + n; while (t.length < d) t = '0' + t; return prefix + t + '.mp3'; }
         function fmtSize(bytes) {
           if (!bytes || bytes <= 0) return '';
           var mb = bytes / 1048576;
