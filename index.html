@@ -2637,8 +2637,8 @@
           <p class="shelf-dl-note" id="shelfDlNote" hidden></p>
           <section class="monthly-box" aria-labelledby="monthlyTitle">
             <h2 id="monthlyTitle">Suas leituras</h2>
-            <p class="monthly-sub">Partes concluídas por mês, guardadas só neste aparelho. No resumo, livro só conta quando termina, e o mesmo livro não conta duas vezes.</p>
-            <div class="monthly-chart" id="monthlyChart" role="img" aria-label="Gráfico de partes concluídas nos últimos meses"></div>
+            <p class="monthly-sub">Livros terminados por mês, guardados só neste aparelho. Só conta leitura completa, com passagem real pelas partes: quem pula muitas partes não entra na conta, e o mesmo livro não conta duas vezes.</p>
+            <div class="monthly-chart" id="monthlyChart" role="img" aria-label="Gráfico de livros terminados nos últimos meses"></div>
             <p class="monthly-summary" id="monthlySummary"></p>
           </section>
           <section class="progress-box" aria-labelledby="progressTitle">
@@ -4165,6 +4165,13 @@
       // a fonte da verdade; o "books" de cada mês é só o reflexo dele.
       var MONTHLY_KEY = 'estante-leituras-mes-v1';
       var countedPartsSession = {};
+      // Passagem real pela parte atual: tempo de áudio efetivamente
+      // tocado (pular com a barra ou com "próxima parte" não soma) e
+      // instante em que a parte abriu (para o modo só ler).
+      var partPlayedSec = 0;
+      var partLoadedAt = 0;
+      var lastAudioT = null;
+      var lastAudioWall = 0;
       var MONTH_NAMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
       var MONTH_SHORT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
       function monthKeyOf(d) {
@@ -4233,6 +4240,85 @@
         });
         return changed;
       }
+      // Duração total estimada do livro (shelfMeta "29 partes · 2 h 28 min")
+      function bookTotalSeconds(id) {
+        var book = BOOKS[id];
+        if (!book) return 0;
+        var v = book.pt || book;
+        var m = /(\d+)\s*h\s*(\d+)\s*min/.exec(v.shelfMeta || '');
+        if (m) return (+m[1]) * 3600 + (+m[2]) * 60;
+        m = /(\d+)\s*min/.exec(v.shelfMeta || '');
+        return m ? (+m[1]) * 60 : 0;
+      }
+      // Passagem real registrada por livro/idioma: partes ouvidas/lidas
+      // de verdade, sem pular. Fica em "_traversed" dentro do mesmo
+      // registro mensal local (entra no exportar/restaurar progresso).
+      function traversedEntry(all, id, lang, total) {
+        if (!all._traversed || typeof all._traversed !== 'object') all._traversed = {};
+        var k = id + '|' + lang;
+        if (!all._traversed[k] || typeof all._traversed[k] !== 'object') {
+          all._traversed[k] = { total: total || 0, parts: {} };
+        }
+        if (total) all._traversed[k].total = total;
+        if (!all._traversed[k].parts) all._traversed[k].parts = {};
+        return all._traversed[k];
+      }
+      function bestTraversed(all, id) {
+        var best = null;
+        Object.keys(all._traversed || {}).forEach(function (k) {
+          if (k.indexOf(id + '|') !== 0) return;
+          var e = all._traversed[k];
+          if (!e || !e.parts) return;
+          var secs = 0;
+          Object.keys(e.parts).forEach(function (n) { secs += e.parts[n] || 0; });
+          var cov = e.total ? Object.keys(e.parts).length / e.total : 0;
+          if (!best || cov > best.cov) best = { cov: cov, secs: secs };
+        });
+        return best;
+      }
+      // Migração da contagem antiga (por partes) para leitura completa:
+      // livros já terminados continuam contando, com o tempo do livro
+      // inteiro no mês em que terminaram; as partes já registradas
+      // viram passagem real preservada. Nada do progresso é apagado:
+      // parts/seconds/seen antigos ficam guardados, só não aparecem
+      // mais nem somam horas. Horas novas só entram com livro completo.
+      function migrateCompleteCounting(all) {
+        var changed = false;
+        // partes antigas (seen) viram passagem preservada
+        Object.keys(all).forEach(function (k) {
+          if (!/^\d{4}-\d{2}$/.test(k)) return;
+          var month = all[k];
+          if (!month || !month.seen) return;
+          Object.keys(month.seen).forEach(function (sk) {
+            var bits = sk.split('|');
+            if (bits.length !== 3) return;
+            var book = BOOKS[bits[0]];
+            if (!book) return;
+            var v = (bits[1] === 'pt') ? (book.pt || book) : book[bits[1]];
+            var total = (v && v.totalParts) || 0;
+            var e = traversedEntry(all, bits[0], bits[1], total);
+            if (!e.parts[bits[2]]) {
+              e.parts[bits[2]] = total ? Math.round(bookTotalSeconds(bits[0]) / total) : 300;
+              changed = true;
+            }
+          });
+        });
+        if (!all._completeV2) {
+          all._completeV2 = 1;
+          if (!all._finishedSeconds || typeof all._finishedSeconds !== 'object') all._finishedSeconds = {};
+          Object.keys(all._finished || {}).forEach(function (id) {
+            var mk = all._finished[id];
+            if (!all[mk] || typeof all[mk] !== 'object') {
+              all[mk] = { parts: 0, seconds: 0, books: {}, seen: {} };
+            }
+            var secs = bookTotalSeconds(id);
+            all._finishedSeconds[id] = secs;
+            all[mk].completeSeconds = (all[mk].completeSeconds || 0) + secs;
+          });
+          changed = true;
+        }
+        return changed;
+      }
       // Livro terminado: entra no contador uma única vez, no mês em que
       // terminou pela primeira vez. Terminar o mesmo livro de novo (em
       // qualquer idioma, em qualquer mês) não conta outra vez.
@@ -4245,6 +4331,16 @@
         }
         all._finished[id] = monthKeyOf(new Date());
         reconcileFinishedBooks(all);
+        // horas só de leitura completa: tempo das partes realmente
+        // passadas; marcação manual sem passagem registrada aqui vale
+        // o tempo do livro inteiro (declaração de quem já leu)
+        var best = bestTraversed(all, id);
+        var secs = (best && best.cov >= 0.8 && best.secs > 0) ? best.secs : bookTotalSeconds(id);
+        if (!all._finishedSeconds || typeof all._finishedSeconds !== 'object') all._finishedSeconds = {};
+        all._finishedSeconds[id] = secs;
+        var mk = all._finished[id];
+        if (!all[mk] || typeof all[mk] !== 'object') all[mk] = { parts: 0, seconds: 0, books: {}, seen: {} };
+        all[mk].completeSeconds = (all[mk].completeSeconds || 0) + secs;
         writeMonthly(all);
         renderMonthlyReadings();
       }
@@ -4254,8 +4350,14 @@
         if (!id) return;
         var all = readMonthly();
         if (!all._finished[id]) return;
+        var mk = all._finished[id];
+        var secs = (all._finishedSeconds && all._finishedSeconds[id]) || 0;
         delete all._finished[id];
+        if (all._finishedSeconds) delete all._finishedSeconds[id];
         reconcileFinishedBooks(all);
+        if (secs && all[mk]) {
+          all[mk].completeSeconds = Math.max(0, (all[mk].completeSeconds || 0) - secs);
+        }
         writeMonthly(all);
         renderMonthlyReadings();
       }
@@ -4271,7 +4373,7 @@
         // partes distintas e reduz os segundos na mesma proporção.
         var changed = false;
         Object.keys(all).forEach(function (k) {
-          if (k === '_seeded' || k === '_finished') return;
+          if (!/^\d{4}-\d{2}$/.test(k)) return;
           var month = all[k];
           if (!month || typeof month !== 'object') return;
           if (!month.seen || typeof month.seen !== 'object') return;
@@ -4285,6 +4387,7 @@
           }
         });
         if (reconcileFinishedBooks(all)) changed = true;
+        if (migrateCompleteCounting(all)) changed = true;
         if (changed) writeMonthly(all);
         return all;
       }
@@ -4344,37 +4447,46 @@
           // contador de livros: só livro terminado entra
           if (done) month.books[id] = 1;
         });
-        if (month.parts > 0) all[key] = month;
+        if (month.parts > 0) {
+          // preserva o que a migração já pôs no mês (horas completas)
+          var prevMonth = all[key];
+          if (prevMonth && prevMonth.completeSeconds) month.completeSeconds = prevMonth.completeSeconds;
+          all[key] = month;
+        }
         reconcileFinishedBooks(all);
+        migrateCompleteCounting(all);
         writeMonthly(all);
       }
-      function recordPartDone(index) {
+      // Parte passada de verdade: ouvida até o fim (tempo tocado de
+      // pelo menos 70% da parte, sem pular com a barra) ou lida no
+      // modo só ler com tempo real na parte. Pular com "próxima
+      // parte" não chama isto e não conta. A passagem fica guardada
+      // por livro/idioma; ela só vira livro e horas quando o livro
+      // termina com pelo menos 80% das partes passadas.
+      function recordPartDone(index, viaRead) {
         var part = PARTS[index];
-        if (!part || !BOOK) return;
-        seedMonthlyFromProgress();
-        var key = monthKeyOf(new Date());
+        if (!part || !BOOK) return false;
+        if (viaRead) {
+          var dwell = (Date.now() - partLoadedAt) / 1000;
+          if (dwell < Math.min(45, (part.dur || 300) * 0.15)) return false;
+        } else if (part.dur && partPlayedSec < part.dur * 0.7) {
+          return false;
+        }
         var all = readMonthly();
-        var month = all[key];
-        if (!month || typeof month !== 'object') month = { parts: 0, seconds: 0, books: {}, seen: {} };
-        if (!month.books || typeof month.books !== 'object') month.books = {};
-        if (!month.seen || typeof month.seen !== 'object') month.seen = {};
-        var seenKey = BOOK.id + '|' + (BOOK.lang || 'pt') + '|' + part.n;
-        var sessionKey = key + '|' + seenKey;
-        // já contada neste mês, nesta sessão da página (vale mesmo se o
-        // localStorage falhar ao gravar) ou no registro do mês: não soma
-        // de novo. Contagem de mês anterior não bloqueia: releitura em
-        // outro mês é leitura nova e conta naquele mês.
-        if (countedPartsSession[sessionKey]) return;
-        if (month.seen[seenKey]) { countedPartsSession[sessionKey] = 1; return; }
-        countedPartsSession[sessionKey] = 1;
-        month.seen[seenKey] = 1;
-        month.parts = (month.parts || 0) + 1;
-        month.seconds = (month.seconds || 0) + (part.dur || 0);
-        // concluir uma parte não conta livro: o contador de livros só
-        // recebe o livro quando ele termina (recordFinishedBook)
-        all[key] = month;
-        writeMonthly(all);
-        renderMonthlyReadings();
+        var e = traversedEntry(all, BOOK.id, BOOK.lang || 'pt', PARTS.length);
+        if (!e.parts[part.n]) {
+          e.parts[part.n] = Math.round(part.dur || 0);
+          writeMonthly(all);
+        }
+        return true;
+      }
+      // Cobertura real do livro aberto: fração das partes passadas
+      function bookCoverage() {
+        if (!BOOK || !PARTS.length) return 0;
+        var all = readMonthly();
+        var e = (all._traversed || {})[BOOK.id + '|' + (BOOK.lang || 'pt')];
+        if (!e || !e.parts) return 0;
+        return Object.keys(e.parts).length / PARTS.length;
       }
       function renderMonthlyReadings() {
         var chart = document.getElementById('monthlyChart');
@@ -4387,7 +4499,7 @@
         for (var back = 5; back >= 0; back--) {
           var d = new Date(now.getFullYear(), now.getMonth() - back, 1);
           var data = all[monthKeyOf(d)] || {};
-          months.push({ date: d, parts: data.parts || 0, current: back === 0 });
+          months.push({ date: d, parts: data.books ? Object.keys(data.books).length : 0, current: back === 0 });
         }
         var max = 0;
         months.forEach(function (m) { if (m.parts > max) max = m.parts; });
@@ -4411,15 +4523,13 @@
         });
         var curData = all[monthKeyOf(now)] || {};
         var books = curData.books ? Object.keys(curData.books).length : 0;
-        var parts = curData.parts || 0;
-        var secs = curData.seconds || 0;
+        var secs = curData.completeSeconds || 0;
         var hours = Math.floor(secs / 3600);
         var mins = Math.floor((secs % 3600) / 60);
         var monthName = MONTH_NAMES[now.getMonth()];
         monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1);
         summary.textContent = monthName + ': ' + books + (books === 1 ? ' livro terminado' : ' livros terminados') +
-          ' · ' + parts + (parts === 1 ? ' parte' : ' partes') +
-          ' · ' + hours + 'h' + (mins < 10 ? '0' : '') + mins;
+          ' · ' + hours + 'h' + (mins < 10 ? '0' : '') + mins + ' de leitura completa';
       }
       function showResume(d) {
         var p = PARTS[d.part];
@@ -4634,6 +4744,9 @@
         ppLastT = null;
         closeGlossPop();
         cur = i;
+        partLoadedAt = Date.now();
+        partPlayedSec = (typeof startAt === 'number' && startAt > 0) ? startAt : 0;
+        lastAudioT = null;
         userPaused = !autoplay;
         pendingSeek = (typeof startAt === 'number' && startAt > 0) ? startAt : null;
         pendingPlay = pendingSeek !== null ? !!autoplay : false;
@@ -5017,6 +5130,18 @@
       });
 
       audio.addEventListener('timeupdate', function () {
+        // tempo tocado de verdade: avanço compatível com o relógio e a
+        // velocidade; salto da barra não soma passagem
+        var wallNow = Date.now();
+        if (!audio.paused && lastAudioT !== null) {
+          var adv = audio.currentTime - lastAudioT;
+          var expected = ((wallNow - lastAudioWall) / 1000) * (audio.playbackRate || 1);
+          if (adv > 0 && adv <= expected * 1.6 + 1) {
+            partPlayedSec = Math.min((PARTS[cur] && PARTS[cur].dur) || adv, partPlayedSec + adv);
+          }
+        }
+        lastAudioT = audio.currentTime;
+        lastAudioWall = wallNow;
         if (seeking || !audio.duration) return;
         seek.value = Math.round(audio.currentTime / audio.duration * 1000);
         tCur.textContent = fmt(audio.currentTime);
@@ -5082,12 +5207,16 @@
         releaseWakeLock(); updateBookFooter();
         recordPartDone(cur);
         if (cur < PARTS.length - 1) { loadPart(cur + 1, true); }
-        else {
-          // terminou o livro: limpa a posição e marca como lido/ouvido
+        else if (bookCoverage() >= 0.8) {
+          // terminou o livro com passagem real pelas partes: limpa a
+          // posição, marca como lido/ouvido e soma as horas completas
           clearSaved(); hideResume();
           setBookState(BOOK.id, 'lido');
           paintReaderStateBtn();
         }
+        // pulou muitas partes: não conta como lido nem soma horas; a
+        // passagem registrada fica guardada para quando voltar às
+        // partes puladas e terminar de verdade
       });
       window.addEventListener('pagehide', function () { writeSaved(true); });
       document.addEventListener('visibilitychange', function () {
@@ -5444,7 +5573,7 @@
           navigator.mediaSession.setActionHandler('play', function () { userPaused = false; tryPlay(); });
           navigator.mediaSession.setActionHandler('pause', function () { userPaused = true; playWanted = false; audio.pause(); });
           navigator.mediaSession.setActionHandler('previoustrack', function () { if (cur > 0) loadPart(cur - 1, true); });
-          navigator.mediaSession.setActionHandler('nexttrack', function () { if (cur < PARTS.length - 1) { recordPartDone(cur); loadPart(cur + 1, true); } });
+          navigator.mediaSession.setActionHandler('nexttrack', function () { if (cur < PARTS.length - 1) { loadPart(cur + 1, true); } });
           navigator.mediaSession.setActionHandler('seekbackward', function (d) { audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 15)); });
           navigator.mediaSession.setActionHandler('seekforward', function (d) { if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + ((d && d.seekOffset) || 15)); });
           navigator.mediaSession.setActionHandler('seekto', function (d) { if (d && typeof d.seekTime === 'number' && audio.duration) audio.currentTime = d.seekTime; });
@@ -5490,8 +5619,8 @@
         paintReadOnly();
       });
       document.getElementById('prevBtn').addEventListener('click', function () { if (cur > 0) loadPart(cur - 1, !audio.paused); });
-      document.getElementById('nextBtn').addEventListener('click', function () { if (cur < PARTS.length - 1) { recordPartDone(cur); loadPart(cur + 1, !audio.paused); } });
-      document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) { recordPartDone(cur); loadPart(cur + 1, !readOnly); } });
+      document.getElementById('nextBtn').addEventListener('click', function () { if (cur < PARTS.length - 1) { loadPart(cur + 1, !audio.paused); } });
+      document.getElementById('nextBtn2').addEventListener('click', function () { if (cur < PARTS.length - 1) { if (readOnly) recordPartDone(cur, true); loadPart(cur + 1, !readOnly); } });
       document.getElementById('rewBtn').addEventListener('click', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
       partSel.addEventListener('change', function () {
         var target = parseInt(partSel.value, 10);
@@ -6658,6 +6787,8 @@
         if (target.part !== cur) {
           loadPart(target.part, !readOnly, target.time);
         } else {
+          // retomar de onde parou: o trecho já ouvido antes conta
+          partPlayedSec = Math.max(partPlayedSec, target.time || 0);
           jumpTo(target.time, !readOnly);
         }
         resumeTarget = null;
