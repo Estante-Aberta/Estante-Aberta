@@ -41,3 +41,5 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Úrsula, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/ursula.html): ler e ouvir grátis, completo em português.
 - [Gupeva, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/gupeva.html): ler e ouvir grátis, completo em português.
 - [Broquéis, Cruz e Sousa](https://estante-aberta.github.io/Estante-Aberta/livro/broqueis.html): ler e ouvir grátis, completo em português.
+- [A Alma Encantadora das Ruas, João do Rio](https://estante-aberta.github.io/Estante-Aberta/livro/alma-encantadora.html): ler e ouvir grátis, completo em português.
+- [Primeiras Trovas Burlescas de Getulino, Luiz Gama](https://estante-aberta.github.io/Estante-Aberta/livro/primeiras-trovas.html): ler e ouvir grátis, completo em português.
