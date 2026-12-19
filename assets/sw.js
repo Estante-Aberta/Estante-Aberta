@@ -10,25 +10,20 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v114';
+var CACHE = 'sua-estante-v115';
 var AUDIO_CACHE = 'estante-audio-v1';
 /* Capas grandes fora do precache: entram no cache ao serem vistas,
    para a instalacao nao pesar em celular fraco nem gastar dados. */
+/* Precache so da casca leve: capas e logo fora, de proposito. Na
+   primeira visita elas disputavam a rede com o texto e o audio do
+   livro aberto pelo link direto e o audio engasgava em celular
+   fraco. Capa vista entra no cache em tempo de uso, como as demais. */
 var SHELL = [
   './',
   './index.html',
   './assets/manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/logo.webp',
-  './assets/O%20Corti%C3%A7o.jpg',
-  './assets/Gente%20Pobre.webp',
-  './assets/Dom%20Casmurro.webp',
-  './assets/1797615069205.jpg',
-  './assets/Pequeno.webp',
-  './assets/O%20Pr%C3%ADncipe%20(2).webp',
-  './assets/Crime.webp',
-  './assets/Freud.webp',
 ];
 
 self.addEventListener('install', function (e) {
