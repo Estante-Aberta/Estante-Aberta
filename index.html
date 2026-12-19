@@ -466,30 +466,39 @@
       .shelf-greeting { font-size: 1.05rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 10px; }
       .shelf-greeting strong { color: var(--ink); font-weight: 600; }
       .shelf-main .wrap { padding-top: 26px; padding-bottom: 30px; }
-      .genre { margin: 0 0 26px; }
+      /* Seções em cartão arredondado, estilo MEC Livros (aprovado pelo
+         Giam em 19/12/2026): título e descrição da fileira dentro do
+         cartão, capas menores (cerca de 112 px no celular, três por
+         vez), título e autor embaixo de cada capa. */
+      .genre {
+        background: var(--bg-raise); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: 0 1px 5px rgba(0, 0, 0, .06);
+        margin: 0 -10px 14px; padding: 18px 0 6px 16px;
+      }
       .genre-head {
         display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
-        margin: 0 0 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line);
+        margin: 0 16px 6px 0;
       }
       .genre-title {
         font-family: "Newsreader", Georgia, serif; font-weight: 600;
-        font-size: 1.55rem; line-height: 1.1; margin: 0;
+        font-size: 1.4rem; line-height: 1.1; margin: 0;
       }
       .genre-count { font-size: .86rem; font-weight: 600; color: var(--ink-soft); }
-      /* Fileiras horizontais estilo LibriVox: cada gênero desliza pro lado,
-         card compacto com a capa inteira (sem recorte), título e autor. Os detalhes
-         (sinopse, créditos, idiomas, botões) moram no painel do leitor. */
+      .genre .state-note { margin: 0 16px 14px 0; }
+      /* Fileiras horizontais: cada gênero desliza pro lado, card
+         compacto com a capa, título e autor. Os detalhes (sinopse,
+         créditos, idiomas, botões) moram no painel do leitor. */
       .shelf-grid {
         display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden;
         scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
-        padding: 2px 2px 12px; scrollbar-width: thin;
+        padding: 2px 16px 12px 2px; scrollbar-width: thin;
       }
       .book-card {
-        position: relative; flex: 0 0 44%; max-width: 220px;
+        position: relative; flex: 0 0 112px; max-width: 112px;
         scroll-snap-align: start; cursor: pointer;
-        display: flex; flex-direction: column; border-radius: 12px;
+        display: flex; flex-direction: column; border-radius: 10px;
       }
-      @media (min-width: 700px) { .book-card { flex-basis: 200px; } }
+      @media (min-width: 700px) { .book-card { flex-basis: 150px; max-width: 150px; } }
       .book-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
       /* Moldura 7:10 preenchida (cover): fica entre o 2:3 das capas
          futuras e o 3:4 das atuais, então a capa ocupa o card inteiro,
@@ -497,11 +506,11 @@
          nem a logo de baixo (o corte é só de poucos % nas bordas). */
       .book-card .cover {
         width: 100%; aspect-ratio: 7 / 10; object-fit: cover; object-position: center; display: block;
-        background: var(--bg-raise);
-        border-radius: 12px; border: 0;
+        background: var(--bg);
+        border-radius: 10px; border: 0;
       }
       .book-card.soon .cover { filter: saturate(.82); }
-      .book-info { padding: 8px 2px 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
+      .book-info { padding: 8px 0 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
       /* na prateleira, só capa, título, autor, progresso e selo offline;
          o resto aparece no painel de detalhes dentro do livro */
       .book-card .book-credit, .book-card .sinopse-btn, .book-card .book-desc,
@@ -513,8 +522,9 @@
          estado fica embaixo da capa, antes do título, para não tampar
          o nome do autor impresso no topo das capas novas. */
       .book-card .book-status {
-        position: static; margin: 0 0 7px;
-        background: var(--bg-raise);
+        position: static; margin: 0 0 6px;
+        background: var(--bg);
+        font-size: .58rem; letter-spacing: .05em; padding: 2px 6px;
       }
       .book-card .track { height: 4px; margin-top: 7px; }
       .book-card .book-dl { margin: 6px 0 0; font-size: .72rem; }
@@ -524,8 +534,8 @@
          no cartão do gênero e nas prateleiras de estado). */
       #shelfMostRead .book-status { display: none !important; }
       .rank-badge {
-        position: absolute; top: 8px; right: 8px; z-index: 1; margin: 0;
-        width: 30px; height: 30px; border-radius: 50%;
+        position: absolute; top: 6px; right: 6px; z-index: 1; margin: 0;
+        width: 26px; height: 26px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
         font-size: .92rem; font-weight: 800; line-height: 1;
         background: var(--accent); color: var(--accent-ink);
@@ -570,11 +580,11 @@
         padding: 2px 2px 10px; scrollbar-width: thin;
       }
       .related-card {
-        flex: 0 0 120px; scroll-snap-align: start; cursor: pointer;
+        flex: 0 0 112px; scroll-snap-align: start; cursor: pointer;
         font: inherit; text-align: left; background: transparent; border: 0;
         padding: 0; color: var(--ink); border-radius: 10px;
       }
-      @media (min-width: 700px) { .related-card { flex-basis: 140px; } }
+      @media (min-width: 700px) { .related-card { flex-basis: 150px; } }
       .related-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
       .related-card img {
         width: 100%; aspect-ratio: 7 / 10; object-fit: cover; object-position: center; display: block;
@@ -613,7 +623,7 @@
       .book-status.doing { color: var(--ink-soft); }
       .book-info h2 {
         font-family: "Newsreader", Georgia, serif; font-weight: 600;
-        font-size: 1rem; line-height: 1.18; margin: 0 0 2px;
+        font-size: .92rem; line-height: 1.18; margin: 0 0 2px;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .book-author {
@@ -635,33 +645,33 @@
 
       /* ---- Em breve na estante ---- */
       .soon-card {
-        position: relative; flex: 0 0 44%; max-width: 220px; scroll-snap-align: start;
-        display: flex; flex-direction: column; border-radius: 12px;
+        position: relative; flex: 0 0 112px; max-width: 112px; scroll-snap-align: start;
+        display: flex; flex-direction: column; border-radius: 10px;
       }
-      @media (min-width: 700px) { .soon-card { flex-basis: 200px; } }
+      @media (min-width: 700px) { .soon-card { flex-basis: 150px; max-width: 150px; } }
       .soon-card .cover {
         width: 100%; aspect-ratio: 7 / 10; object-fit: cover; object-position: center; display: block;
-        background: var(--bg-raise);
-        border-radius: 12px; border: 0;
+        background: var(--bg);
+        border-radius: 10px; border: 0;
         filter: saturate(.82);
       }
-      .soon-info { padding: 8px 2px 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
+      .soon-info { padding: 8px 0 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
       .soon-cover-placeholder {
         width: 100%; aspect-ratio: 7 / 10; display: flex; align-items: center; justify-content: center;
-        text-align: center; padding: 12px; box-sizing: border-box; border-radius: 12px;
+        text-align: center; padding: 12px; box-sizing: border-box; border-radius: 10px;
         border: 1px dashed var(--line); background: var(--card, #f4efe6); color: var(--ink-soft);
         font-weight: 700; line-height: 1.3;
       }
       .soon-badge {
-        position: absolute; top: 8px; left: 8px; z-index: 1; margin: 0;
-        font-size: .66rem; font-weight: 700;
-        letter-spacing: .07em; text-transform: uppercase;
+        position: absolute; top: 6px; left: 6px; z-index: 1; margin: 0;
+        font-size: .58rem; font-weight: 700;
+        letter-spacing: .05em; text-transform: uppercase;
         background: var(--hl); color: var(--hl-ink);
-        border-radius: 99px; padding: 3px 8px;
+        border-radius: 99px; padding: 2px 6px;
       }
       .soon-info h3 {
         font-family: "Newsreader", Georgia, serif; font-weight: 600;
-        font-size: 1rem; line-height: 1.18; margin: 0 0 2px;
+        font-size: .92rem; line-height: 1.18; margin: 0 0 2px;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .soon-author {
