@@ -39,3 +39,5 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [A Escrava Isaura, Bernardo Guimarães](https://estante-aberta.github.io/Estante-Aberta/livro/isaura.html): ler e ouvir grátis, completo em português.
 - [Triste Fim de Policarpo Quaresma, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/policarpo.html): ler e ouvir grátis, completo em português.
 - [Úrsula, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/ursula.html): ler e ouvir grátis, completo em português.
+- [Gupeva, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/gupeva.html): ler e ouvir grátis, completo em português.
+- [Broquéis, Cruz e Sousa](https://estante-aberta.github.io/Estante-Aberta/livro/broqueis.html): ler e ouvir grátis, completo em português.
