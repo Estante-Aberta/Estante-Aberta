@@ -508,7 +508,7 @@
       .book-info { padding: 8px 0 0; display: flex; flex-direction: column; gap: 0; flex: 1; }
       /* na prateleira, só capa, título, autor, progresso e selo offline;
          o resto aparece no painel de detalhes dentro do livro */
-      .book-card .book-credit, .book-card .sinopse-btn, .book-card .book-desc,
+      .book-card .book-credit, .book-card .correction-note, .book-card .sinopse-btn, .book-card .book-desc,
       .book-card .book-meta, .book-card .langctl, .book-card .lang-other-btn, .book-card .lang-pills,
       .book-card .book-prog, .book-card .open-btn, .book-card .state-row {
         display: none !important;
@@ -7039,7 +7039,7 @@
         if (!panel || !card) return;
         var info = card.querySelector('.book-info');
         if (!info) return;
-        var sels = ['.book-credit', '.sinopse-btn', '.book-desc', '.book-meta',
+        var sels = ['.book-credit', '.correction-note', '.sinopse-btn', '.book-desc', '.book-meta',
           '.lang-pills', '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
         sels.forEach(function (sel) {
           var node = info.querySelector(sel);
