@@ -537,6 +537,30 @@
         border: 2px solid var(--bg-raise);
         box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
       }
+      /* Tirar do "Lendo/ouvindo no momento": botão pequeno e escrito
+         embaixo do cartão, só nessa fileira. Não tampa a capa (o nome
+         do autor fica no topo dela) nem vira um X para adivinhar. */
+      .remove-doing-btn {
+        align-self: flex-start; margin-top: 2px; padding: 7px 2px;
+        border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: .76rem; line-height: 1.2;
+        text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+      }
+      .remove-doing-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .undo-toast {
+        position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+        transform: translateX(-50%); z-index: 80; width: min(92vw, 430px);
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 12px 14px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.28);
+        background: var(--ink); color: var(--bg); font-size: .9rem; line-height: 1.35;
+      }
+      .undo-toast[hidden] { display: none; }
+      .undo-toast button {
+        flex: none; border: 0; background: transparent; color: inherit;
+        font: inherit; font-weight: 800; text-decoration: underline;
+        text-underline-offset: 3px; padding: 8px 2px; cursor: pointer;
+      }
+      .undo-toast button:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       /* painel de detalhes no cabeçalho do leitor (nós movidos do cartão) */
       .book-details {
         margin-top: 18px; max-width: 62ch; background: var(--bg-raise);
@@ -1082,12 +1106,13 @@
       <main class="shelf-main">
         <div class="wrap">
           <p class="search-empty" id="searchEmpty" hidden>Nenhum livro encontrado com essa busca. Tente o título ou o nome do autor.</p>
+          <div class="undo-toast" id="undoToast" hidden role="status" aria-live="polite"><span id="undoToastText"></span><button id="undoToastBtn" type="button">Desfazer</button></div>
           <section class="genre state-shelf" id="shelfDoing" hidden>
             <div class="genre-head">
               <h2 class="genre-title">Lendo/ouvindo no momento</h2>
               <span class="genre-count"></span>
             </div>
-            <p class="state-note">Continue de onde parou: tocar no livro abre exatamente no ponto salvo neste aparelho.</p>
+            <p class="state-note">Continue de onde parou: tocar no livro abre exatamente no ponto salvo neste aparelho. Se desistir de um livro, toque em “Tirar daqui”: ele sai desta fileira, sem apagar o ponto onde você parou.</p>
             <div class="shelf-grid" id="gridDoing"></div>
           </section>
           <section class="genre state-shelf" id="shelfWant" hidden>
@@ -2899,7 +2924,7 @@
           </section>
           <section class="progress-box" aria-labelledby="progressTitle">
             <h2 id="progressTitle">Seu progresso, guardado com você</h2>
-            <p>Suas prateleiras, marcadores e o ponto onde você parou em cada livro ficam salvos neste aparelho. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar.</p>
+            <p>Suas prateleiras, marcadores, o ponto onde você parou em cada livro e os livros que você tirou de “Lendo/ouvindo no momento” ficam salvos neste aparelho. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar.</p>
             <p>Para recuperar tudo em outro aparelho ou navegador, abra a Estante Aberta lá, toque em “Restaurar progresso” e escolha esse arquivo. Ele guarda as suas informações para a estante ler de volta, é só guardar o arquivo e usá-lo aqui, no “Restaurar progresso”.</p>
             <div class="progress-actions">
               <button class="progress-btn" id="progressExportBtn" type="button">Salvar meu progresso</button>
@@ -6288,6 +6313,56 @@
         if (s === 'lido') recordFinishedBook(id);
         else if (!s && prev === 'lido') removeFinishedBook(id);
       }
+      // ---- Tirar do "Lendo/ouvindo no momento" ----
+      // Quem desiste de um livro pode tirar o cartão desta fileira sem
+      // apagar o ponto onde parou. A escolha fica só neste aparelho, na
+      // chave abaixo, guardando a assinatura do progresso da hora em que
+      // tirou. Se a pessoa voltar a ler/ouvir e o progresso andar, a
+      // assinatura muda e o livro reaparece sozinho na fileira.
+      var HIDDEN_DOING_KEY = 'estante-continuar-ocultos-v1';
+      function readHiddenDoing() {
+        try {
+          var o = JSON.parse(localStorage.getItem(HIDDEN_DOING_KEY) || '{}');
+          return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+        } catch (e) { return {}; }
+      }
+      function progressSignature(p) {
+        if (!p || !p.d) return '';
+        return [p.lang, p.d.part, Math.round(p.d.time || 0), p.d.at || 0].join(':');
+      }
+      function isHiddenFromDoing(id, p) {
+        return !!p && readHiddenDoing()[id] === progressSignature(p);
+      }
+      var undoTimer = null;
+      function showUndoToast(id, title) {
+        var toast = document.getElementById('undoToast');
+        var text = document.getElementById('undoToastText');
+        var btn = document.getElementById('undoToastBtn');
+        if (!toast || !text || !btn) return;
+        text.textContent = '“' + title + '” saiu de Lendo/ouvindo. O ponto onde você parou continua salvo neste aparelho.';
+        toast.hidden = false;
+        btn.onclick = function () {
+          var o = readHiddenDoing();
+          delete o[id];
+          try { localStorage.setItem(HIDDEN_DOING_KEY, JSON.stringify(o)); } catch (e) {}
+          toast.hidden = true;
+          if (undoTimer) clearTimeout(undoTimer);
+          renderShelves();
+        };
+        if (undoTimer) clearTimeout(undoTimer);
+        undoTimer = setTimeout(function () { toast.hidden = true; }, 9000);
+      }
+      function removeFromDoing(id) {
+        var book = BOOKS[id];
+        if (!book) return;
+        var p = bookProgress(book);
+        if (!p) return;
+        var o = readHiddenDoing();
+        o[id] = progressSignature(p);
+        try { localStorage.setItem(HIDDEN_DOING_KEY, JSON.stringify(o)); } catch (e) {}
+        renderShelves();
+        showUndoToast(id, book.title || id);
+      }
       // Progresso salvo num idioma específico do livro (null se não houver).
       // A variante guarda o próprio saveKey/parts/totalParts, então dá para
       // ler sem trocar o idioma aplicado ao livro.
@@ -6559,7 +6634,7 @@
           var st = bookState(h.id);
           var prog = bookProgress(book);
           var where = (st && st.s === 'lido') ? 'done'
-            : prog ? 'doing'
+            : (prog && !isHiddenFromDoing(h.id, prog)) ? 'doing'
             : (st && st.s === 'quero') ? 'want' : 'home';
           var at = (where === 'doing' && prog.d.at) ? prog.d.at : (st && st.at ? st.at : 0);
           buckets[where].push({ h: h, at: at, st: st, where: where });
@@ -6597,6 +6672,22 @@
                 toggleBookState(it.h.id, b.getAttribute('data-state-btn'));
               });
             });
+            if (k === 'doing') {
+              var info = clone.querySelector('.book-info');
+              if (info) {
+                var removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'remove-doing-btn';
+                removeBtn.textContent = '× Tirar daqui';
+                var titleEl = clone.querySelector('h2');
+                removeBtn.setAttribute('aria-label', 'Tirar ' + (titleEl ? titleEl.textContent : 'este livro') + ' de Lendo/ouvindo no momento');
+                removeBtn.addEventListener('click', function (e) {
+                  e.stopPropagation();
+                  removeFromDoing(it.h.id);
+                });
+                info.appendChild(removeBtn);
+              }
+            }
             grids[k].appendChild(clone);
             paintCardState(it, clone);
           });
@@ -8046,7 +8137,7 @@
         function isShelfKey(k) {
           return /-progress-v1$/.test(k) || /-lang-v1$/.test(k) ||
             k.indexOf('estante-marks-v1-') === 0 ||
-            k === 'estante-estado-v1' || k === 'estante-tema-v1' ||
+            k === 'estante-estado-v1' || k === 'estante-continuar-ocultos-v1' || k === 'estante-tema-v1' ||
             k === 'estante-lang-pedidos-v1' || k === 'estante-so-ler-v1' ||
             k === 'estante-modo-leitura-v1' ||
             k === 'estante-glossario-v1' ||
