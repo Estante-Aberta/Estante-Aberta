@@ -10,7 +10,7 @@
    no cache de áudios 'estante-audio-v1', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
-var CACHE = 'sua-estante-v135';
+var CACHE = 'sua-estante-v136';
 var AUDIO_CACHE = 'estante-audio-v1';
 /* Capas grandes fora do precache: entram no cache ao serem vistas,
    para a instalacao nao pesar em celular fraco nem gastar dados. */
@@ -22,9 +22,9 @@ var SHELL = [
   './',
   './index.html',
   './assets/manifest.webmanifest',
-  './assets/icon-avatar-192.svg',
-  './assets/icon-avatar-512.svg',
-  './assets/icon-avatar-maskable-512.svg',
+  './assets/icon-avatar-192.svg?v=136',
+  './assets/icon-avatar-512.svg?v=136',
+  './assets/icon-avatar-maskable-512.svg?v=136',
 ];
 
 self.addEventListener('install', function (e) {
