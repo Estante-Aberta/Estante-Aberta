@@ -1386,6 +1386,26 @@
                 <button class="open-btn" id="guBtn" data-open-book="gupeva" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="a escrava maria firmina dos reis conto abolicionista escravidão maranhão">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/a-escrava.svg" alt="Capa pintada de A escrava, de Maria Firmina dos Reis" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>A escrava</h2>
+                <p class="book-author">Maria Firmina dos Reis · 1887</p>
+                <p class="book-credit">Texto de Maria Firmina dos Reis (1887), em domínio público, a partir do texto digital do <a href="https://literaturaonline.com.br/livro/a-escrava/" target="_blank" rel="noopener">Literatura Online (literaturaonline.com.br/livro/a-escrava)</a> · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Conto abolicionista de Maria Firmina: uma mulher escravizada, uma família separada e a denúncia de um Brasil que tratava gente como coisa.</p>
+                <p class="book-meta" id="escMeta">6 partes · 33 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de A escrava">
+                  <button type="button" data-set-lang="pt" data-book="a-escrava" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="a-escrava">Outros idiomas</button>
+                <div class="track"><div id="escBar" style="width:0%"></div></div>
+                <p class="book-prog" id="escProg"></p>
+                <p class="book-dl" id="escDl" hidden></p>
+                <button class="open-btn" id="escBtn" data-open-book="a-escrava" type="button">Abrir o livro</button>
+              </div>
+            </article>
             <article class="book-card" data-search="vidas secas graciliano ramos sertão sertao nordeste seca fabiano baleia romance brasileiro">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/vidas-secas.svg" alt="Capa pintada de Vidas Secas, de Graciliano Ramos" />
               <div class="book-info">
@@ -2028,7 +2048,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">90 livros a caminho</span>
+              <span class="genre-count">89 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
@@ -2095,14 +2115,6 @@
                 <h3>Cantos à beira-mar</h3>
                 <p class="soon-author">Maria Firmina dos Reis</p>
                 <p class="soon-desc" hidden>Os poemas de Maria Firmina diante do mar do Maranhão: saudade, fé, natureza e o desejo de liberdade em versos do século XIX.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A escrava">
-              <img class="cover" data-src="assets/a-escrava.webp" alt="Capa pintada de A escrava, de Maria Firmina dos Reis" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>A escrava</h3>
-                <p class="soon-author">Maria Firmina dos Reis</p>
-                <p class="soon-desc" hidden>Conto abolicionista de Maria Firmina: uma mulher escravizada, uma família separada e a denúncia de um Brasil que tratava gente como coisa.</p>
               </div>
             </article>
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Três Mosqueteiros">
@@ -4012,6 +4024,18 @@
           lede: 'A poesia madura de Machado de Assis: Ocidentais é o livro novo que ele juntou aos três anteriores nas Poesias Completas de 1901, com A Mosca Azul, Círculo Vicioso, Uma Criatura e a tradução dele de O Corvo, de Edgar Poe. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: a Advertência de 1900 e os 27 poemas, em 11 partes.',
           endText: 'Fim do livro. Você leu e ouviu Ocidentais inteiro, até o último poema.',
           cardPrefix: 'oc', shelfMeta: '11 partes · 1 h 11 min de narração', lang: 'pt', langs: ['pt']
+        }        ,
+        'a-escrava': {
+          id: 'a-escrava', parts: null, totalParts: 6, durMin: 33,
+          glossario: 'assets/livros/a-escrava-glossario.js',
+          saveKey: 'a-escrava-progress-v1', prefix: 'https://archive.org/download/a-escrava-maria-firmina-dos-reis-audiobook-pt-br/a-escrava-parte-',
+          over: 'Ler ouvindo · Conto brasileiro de 1887 · Domínio público',
+          title: 'A escrava',
+          authorName: 'Maria Firmina dos Reis', cover: 'assets/a-escrava.svg',
+          byline: 'de <strong>Maria Firmina dos Reis</strong>, conto de 1887, em domínio público, a partir do texto digital do <a href="https://literaturaonline.com.br/livro/a-escrava/" target="_blank" rel="noopener">Literatura Online (literaturaonline.com.br/livro/a-escrava)</a> · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'Em 1887, um ano antes da Abolição, Maria Firmina dos Reis publicou este conto abolicionista na Revista Maranhense. Uma mulher escravizada, uma família separada e a denúncia de um Brasil que tratava gente como coisa, contada por uma mulher negra que a literatura da época não deixava falar. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O conto está completo, em 6 partes.',
+          endText: 'Fim do conto. Você leu e ouviu A escrava inteiro, até a última parte.',
+          cardPrefix: 'esc', shelfMeta: '6 partes · 33 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6486,6 +6510,7 @@
         shelfProgress(BOOKS['vidas-secas'], 'vs');
         shelfProgress(BOOKS['crisalidas'], 'cr');
         shelfProgress(BOOKS['ocidentais'], 'oc');
+        shelfProgress(BOOKS['a-escrava'], 'esc');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -7326,6 +7351,7 @@
           vidasNote: 'Ainda não temos narração em inglês e espanhol.',
           crisalidasNote: 'Ainda não temos narração em inglês e espanhol.',
           ocidentaisNote: 'Ainda não temos narração em inglês e espanhol.',
+          escravaNote: 'Ainda não temos narração em inglês e espanhol.',
           almasNote: 'Ainda não temos narração no russo, o idioma original, nem em inglês e espanhol.',
           noitesNote: 'Ainda não temos narração no russo, o idioma original.',
           genteNote: 'Ainda não temos narração no russo, o idioma original.',
@@ -7386,7 +7412,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote',
           'o-principe': 'principeNote', 'noites-brancas': 'noitesNote', 'gente-pobre': 'genteNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
