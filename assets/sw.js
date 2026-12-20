@@ -7,7 +7,7 @@
    internet. Texto nunca aberto não é baixado por antecipação.
    O áudio NÃO faz parte da estante: a narração de cada livro/idioma baixa
    em separado, só quando a pessoa pede (estilo conteúdo extra/DLC), e fica
-   no cache de áudios 'estante-audio-v1', que as atualizações da estante
+   no cache de áudios 'estante-audio-v2', que as atualizações da estante
    nunca apagam. Sem baixar nada, cada parte toca pela rede, uma de cada
    vez, como sempre foi. */
 var CACHE = 'sua-estante-v155';
