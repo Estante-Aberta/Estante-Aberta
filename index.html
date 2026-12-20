@@ -1016,6 +1016,11 @@
         padding: 8px 2px; min-height: 40px;
       }
       .about-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .social-panel {
+        flex-basis: 100%; display: flex; gap: 2px 18px; flex-wrap: wrap;
+      }
+      .social-panel[hidden] { display: none; }
+      .social-panel a { text-decoration: underline; }
       .about-modal-card { max-width: 560px; max-height: calc(100dvh - 40px); overflow-y: auto; }
       .about-modal-card p:last-of-type { margin-bottom: 20px; }
       .about-modal-card h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 1.12rem; margin: 22px 0 8px; }
@@ -2974,10 +2979,13 @@
             <button class="about-btn" id="aboutBtn" type="button" aria-haspopup="dialog">Sobre</button>
             <button class="about-btn" id="privacyBtn" type="button" aria-haspopup="dialog">Privacidade</button>
             <button class="about-btn" id="installBtn" type="button" aria-haspopup="dialog">Usar como app</button>
-            <a class="about-btn" href="https://www.instagram.com/estanteaberta.classicos/" target="_blank" rel="me noopener" style="text-decoration:none">Siga no Instagram</a>
-            <a class="about-btn" href="https://www.kwai.com/@ltsfv774" target="_blank" rel="me noopener" style="text-decoration:none">Siga no Kwai</a>
-            <a class="about-btn" href="https://youtube.com/@estante_abertaa" target="_blank" rel="me noopener" style="text-decoration:none">Siga no YouTube</a>
-            <a class="about-btn" href="https://www.tiktok.com/@estanteaberta" target="_blank" rel="me noopener" style="text-decoration:none">Siga no TikTok</a>
+            <button class="about-btn" id="socialBtn" type="button" aria-expanded="false" aria-controls="socialPanel">Redes sociais</button>
+            <div class="social-panel" id="socialPanel" hidden>
+              <a class="about-btn" href="https://www.instagram.com/estanteaberta.classicos/" target="_blank" rel="me noopener">Instagram @estanteaberta.classicos</a>
+              <a class="about-btn" href="https://www.kwai.com/@ltsfv774" target="_blank" rel="me noopener">Kwai @ltsfv774</a>
+              <a class="about-btn" href="https://www.tiktok.com/@estanteaberta" target="_blank" rel="me noopener">TikTok @estanteaberta</a>
+              <a class="about-btn" href="https://youtube.com/@estante_abertaa" target="_blank" rel="me noopener">YouTube @estante_abertaa</a>
+            </div>
           </footer>
           <div class="req-modal" id="aboutModal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
             <div class="req-modal-backdrop" data-about-close></div>
@@ -8309,6 +8317,12 @@
             if (e.key === 'Escape' && !modal.hidden) close();
           });
         }
+        var socialBtn = document.getElementById('socialBtn');
+        var socialPanel = document.getElementById('socialPanel');
+        if (socialBtn && socialPanel) socialBtn.addEventListener('click', function () {
+          socialPanel.hidden = !socialPanel.hidden;
+          socialBtn.setAttribute('aria-expanded', String(!socialPanel.hidden));
+        });
         wire('privacyBtn', 'privacyModal', 'privacyModalClose', 'data-privacy-close');
         wire('installBtn', 'installModal', 'installModalClose', 'data-install-close');
         var deferredPrompt = null;
