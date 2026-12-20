@@ -1544,7 +1544,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Filosofia e política</h2>
-              <span class="genre-count">4 livros</span>
+              <span class="genre-count">5 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o príncipe principe nicolau maquiavel niccolo machiavelli il principe the prince el príncipe filosofia política poder">
@@ -1632,6 +1632,26 @@
                 <button class="open-btn" id="meBtn" data-open-book="manual-epicteto" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="meditações meditacoes marco aurélio aurelio estoicismo filosofia diário imperador romano">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/Medita%C3%A7%C3%B5es.webp" alt="Pintura de um imperador romano escrevendo à noite em acampamento militar, à luz de lamparina, com tendas ao fundo" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Meditações</h2>
+                <p class="book-author">Marco Aurélio · século II</p>
+                <p class="book-credit">Texto em domínio público, tradução de <a href="https://livrosdominiopublico.com.br/meditacoes/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/meditacoes)</a>, a partir da versão inglesa de Meric Casaubon (1634) · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Diário de um imperador romano escrevendo para si mesmo no meio de guerras e doenças: como manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Um dos livros de cabeceira mais lidos do mundo.</p>
+                <p class="book-meta" id="maMeta">67 partes · 7 h 02 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Meditações">
+                  <button type="button" data-set-lang="pt" data-book="meditacoes" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="meditacoes">Outros idiomas</button>
+                <div class="track"><div id="maBar" style="width:0%"></div></div>
+                <p class="book-prog" id="maProg"></p>
+                <p class="book-dl" id="maDl" hidden></p>
+                <button class="open-btn" id="maBtn" data-open-book="meditacoes" type="button">Abrir o livro</button>
+              </div>
+            </article>
             </div>
           </section>
           <section class="genre thematic-shelf" id="shelfCriticaSocial">
@@ -1645,7 +1665,7 @@
           <section class="genre thematic-shelf" id="shelfPensarVida">
             <div class="genre-head">
               <h2 class="genre-title">Para pensar a vida</h2>
-              <span class="genre-count">5 livros</span>
+              <span class="genre-count">6 livros</span>
             </div>
             <p class="state-note">Livros que também fazem pensar sobre como a gente vive.</p>
             <div class="shelf-grid" id="gridPensarVida"></div>
@@ -1653,21 +1673,9 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">99 livros a caminho</span>
+              <span class="genre-count">98 livros a caminho</span>
             </div>
             <div class="shelf-grid">
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Meditações">
-              <img class="cover" data-src="assets/Medita%C3%A7%C3%B5es.webp" alt="Pintura de um imperador romano escrevendo à noite em acampamento militar, à luz de lamparina, com tendas ao fundo" loading="lazy" decoding="async" fetchpriority="low">
-              <p class="soon-badge">23 de dezembro</p>
-              <div class="soon-info">
-                <h3>Meditações</h3>
-                <p class="soon-author">Marco Aurélio</p>
-                <p class="soon-when">23 de dezembro</p>
-              
-                <p class="soon-desc" hidden>Diário de um imperador romano escrevendo para si mesmo no meio de guerras e doenças: como manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Um dos livros de cabeceira mais lidos do mundo.</p>
-                <p class="soon-hint">Ver sinopse</p>
-              </div>
-            </article>
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
               <img class="cover" data-src="assets/Crime.webp" alt="Pintura de um jovem febril e atormentado numa escadaria sombria de São Petersburgo do século XIX" loading="lazy" decoding="async" fetchpriority="low">
               <p class="soon-badge">Janeiro</p>
@@ -3617,6 +3625,18 @@
           lede: 'O Manual de Epicteto é o guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle. São 79 capítulos breves, na tradução portuguesa de Antônio de Sousa, de 1785, com a linguagem da época preservada e glossário para as palavras difíceis. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 9 partes, do capítulo I ao LXXIX.',
           endText: 'Fim do livro. Você leu e ouviu o Manual de Epicteto inteiro, até o último capítulo.',
           cardPrefix: 'me', shelfMeta: '9 partes · 58 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'meditacoes': {
+          id: 'meditacoes', parts: null, totalParts: 67, durMin: 422,
+          glossario: 'assets/livros/meditacoes-glossario.js',
+          saveKey: 'meditacoes-progress-v1', prefix: 'https://archive.org/download/meditacoes-marco-aurelio-audiobook-pt-br/meditacoes-parte-',
+          over: 'Ler ouvindo · Filosofia estoica · Domínio público',
+          title: 'Meditações',
+          authorName: 'Marco Aurélio', cover: 'assets/Meditações.webp',
+          byline: 'de <strong>Marco Aurélio</strong>, texto em domínio público, tradução de <a href="https://livrosdominiopublico.com.br/meditacoes/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/meditacoes)</a>, a partir da versão inglesa de Meric Casaubon (1634) · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'Marco Aurélio, imperador de Roma, escreveu estas anotações para si mesmo, no meio de guerras e doenças, sem pensar em publicar. São doze livros de trechos curtos sobre manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 67 partes, dos doze livros inteiros.',
+          endText: 'Fim do livro. Você leu e ouviu Meditações inteiro, até o último livro.',
+          cardPrefix: 'ma', shelfMeta: '67 partes · 7 h 02 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -5960,6 +5980,7 @@
         shelfProgress(BOOKS['alma-encantadora'], 'ae');
         shelfProgress(BOOKS['primeiras-trovas'], 'pt');
         shelfProgress(BOOKS['manual-epicteto'], 'me');
+        shelfProgress(BOOKS['meditacoes'], 'ma');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -6082,7 +6103,7 @@
          com o seletor Ordenar ativo, vale o mesmo critério escolhido. */
       var THEMATIC_SHELVES = [
         { grid: 'gridCriticaSocial', ids: ['esopo', 'alienista', 'policarpo', 'o-cortico', 'ursula', 'isaura'] },
-        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto'] }
+        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto', 'meditacoes'] }
       ];
       function renderThematic(all) {
         var byId = {};
@@ -6710,6 +6731,7 @@
           almaNote: 'Ainda não temos narração em inglês e espanhol.',
           trovasNote: 'Ainda não temos narração em inglês e espanhol.',
           epictetoNote: 'Ainda não temos narração em inglês e espanhol.',
+          meditacoesNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           genericNote: 'Ainda não temos narração em outros idiomas.'
         },
@@ -6766,7 +6788,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote',
           'o-principe': 'principeNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
@@ -7468,7 +7490,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me', 'meditacoes': 'ma' };
         function variantFor(book) {
           var lang = 'pt';
           try {
