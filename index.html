@@ -537,7 +537,7 @@
         border: 2px solid var(--bg-raise);
         box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
       }
-      /* Tirar do "Lendo/ouvindo no momento": botão pequeno e escrito
+      /* Remover de "Lendo/ouvindo no momento": botão pequeno e escrito
          embaixo do cartão, só nessa fileira. Não tampa a capa (o nome
          do autor fica no topo dela) nem vira um X para adivinhar. */
       .remove-doing-btn {
@@ -1112,7 +1112,7 @@
               <h2 class="genre-title">Lendo/ouvindo no momento</h2>
               <span class="genre-count"></span>
             </div>
-            <p class="state-note">Continue de onde parou: tocar no livro abre exatamente no ponto salvo neste aparelho. Se desistir de um livro, toque em “Tirar daqui”: ele sai desta fileira, sem apagar o ponto onde você parou.</p>
+            <p class="state-note">Continue de onde parou: tocar no livro abre exatamente no ponto salvo neste aparelho. Se desistir de um livro, toque em “Remover”: ele sai desta fileira, sem apagar o ponto onde você parou, que continua salvo para você retomar de onde parou quando quiser.</p>
             <div class="shelf-grid" id="gridDoing"></div>
           </section>
           <section class="genre state-shelf" id="shelfWant" hidden>
@@ -2924,7 +2924,7 @@
           </section>
           <section class="progress-box" aria-labelledby="progressTitle">
             <h2 id="progressTitle">Seu progresso, guardado com você</h2>
-            <p>Suas prateleiras, marcadores, o ponto onde você parou em cada livro e os livros que você tirou de “Lendo/ouvindo no momento” ficam salvos neste aparelho. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar.</p>
+            <p>Suas prateleiras, marcadores, o ponto onde você parou em cada livro e os livros que você removeu de “Lendo/ouvindo no momento” ficam salvos neste aparelho. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar.</p>
             <p>Para recuperar tudo em outro aparelho ou navegador, abra a Estante Aberta lá, toque em “Restaurar progresso” e escolha esse arquivo. Ele guarda as suas informações para a estante ler de volta, é só guardar o arquivo e usá-lo aqui, no “Restaurar progresso”.</p>
             <div class="progress-actions">
               <button class="progress-btn" id="progressExportBtn" type="button">Salvar meu progresso</button>
@@ -6313,8 +6313,8 @@
         if (s === 'lido') recordFinishedBook(id);
         else if (!s && prev === 'lido') removeFinishedBook(id);
       }
-      // ---- Tirar do "Lendo/ouvindo no momento" ----
-      // Quem desiste de um livro pode tirar o cartão desta fileira sem
+      // ---- Remover de "Lendo/ouvindo no momento" ----
+      // Quem desiste de um livro pode remover o cartão desta fileira sem
       // apagar o ponto onde parou. A escolha fica só neste aparelho, na
       // chave abaixo, guardando a assinatura do progresso da hora em que
       // tirou. Se a pessoa voltar a ler/ouvir e o progresso andar, a
@@ -6339,7 +6339,7 @@
         var text = document.getElementById('undoToastText');
         var btn = document.getElementById('undoToastBtn');
         if (!toast || !text || !btn) return;
-        text.textContent = '“' + title + '” saiu de Lendo/ouvindo. O ponto onde você parou continua salvo neste aparelho.';
+        text.textContent = '“' + title + '” saiu de Lendo/ouvindo. O ponto onde você parou continua salvo neste aparelho para você retomar de onde parou quando quiser.';
         toast.hidden = false;
         btn.onclick = function () {
           var o = readHiddenDoing();
@@ -6678,9 +6678,9 @@
                 var removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
                 removeBtn.className = 'remove-doing-btn';
-                removeBtn.textContent = '× Tirar daqui';
+                removeBtn.textContent = '× Remover';
                 var titleEl = clone.querySelector('h2');
-                removeBtn.setAttribute('aria-label', 'Tirar ' + (titleEl ? titleEl.textContent : 'este livro') + ' de Lendo/ouvindo no momento');
+                removeBtn.setAttribute('aria-label', 'Remover ' + (titleEl ? titleEl.textContent : 'este livro') + ' de Lendo/ouvindo no momento');
                 removeBtn.addEventListener('click', function (e) {
                   e.stopPropagation();
                   removeFromDoing(it.h.id);
