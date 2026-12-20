@@ -1383,7 +1383,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance russo</h2>
-              <span class="genre-count">3 livros</span>
+              <span class="genre-count">4 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="noites brancas fiódor dostoievski dostoiévski white nights noches blancas">
@@ -1451,6 +1451,26 @@
                 <p class="book-prog" id="iiProg"></p>
                 <p class="book-dl" id="iiDl" hidden></p>
                 <button class="open-btn" id="iiBtn" data-open-book="ivan-ilitch" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="passe livre marina tsvetaieva tsvetáieva russia revolução tambov diario">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/Capa%20corrigida%20de%20Passe%20livre.webp" alt="Capa pintada de Passe livre, de Marina Tsvetáieva" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Passe livre</h2>
+                <p class="book-author">Marina Tsvetáieva · 1918</p>
+                <p class="book-credit">Tradução do russo de André Bacciotti Nogueira, <a href="https://seer.ufrgs.br/index.php/cadernosdetraducao/article/view/107173" target="_blank" rel="noopener">Cadernos de Tradução (UFRGS), n.45, 2020</a> · licença Creative Commons Atribuição (CC BY), crédito ao tradutor e à revista</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Em setembro de 1918, Marina Tsvetáieva viaja à província de Tambóv atrás de comida, com um passe livre para transportar painço. Entre trens lotados, fiscais, camponeses e soldados, ela registra fome, humilhação, coragem e um encontro que fica.</p>
+                <p class="book-meta" id="plMeta">11 partes · 1 h 12 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Passe livre">
+                  <button type="button" data-set-lang="pt" data-book="passe-livre" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="passe-livre">Outros idiomas</button>
+                <div class="track"><div id="plBar" style="width:0%"></div></div>
+                <p class="book-prog" id="plProg"></p>
+                <p class="book-dl" id="plDl" hidden></p>
+                <button class="open-btn" id="plBtn" data-open-book="passe-livre" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -1727,7 +1747,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">95 livros a caminho</span>
+              <span class="genre-count">94 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
@@ -2680,16 +2700,6 @@
                 <h3>Almas Mortas</h3>
                 <p class="soon-author">Nikolai Gógol</p>
                 <p class="soon-desc" hidden>Um viajante misterioso percorre a Rússia comprando servos que já morreram, mas ainda constam nos registros. Sátira afiada sobre ambição, burocracia e uma sociedade que trata gente como papel. Vai entrar em português, na tradução de Isolino Caramalho (1937). A segunda parte ficou fragmentária, porque Gógol queimou o resto.</p>
-                <p class="soon-hint">Ver sinopse</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Passe livre">
-              <img class="cover" data-src="assets/Capa%20corrigida%20de%20Passe%20livre.webp" alt="Capa pintada de Passe livre, de Marina Tsvetáieva" loading="lazy" decoding="async" fetchpriority="low">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>Passe livre</h3>
-                <p class="soon-author">Marina Tsvetáieva</p>
-                <p class="soon-desc" hidden>Texto curto em prosa de Marina Tsvetáieva, primeira autora russa da estante já em português. Um olhar livre e intenso sobre criação, liberdade e o lugar de quem escreve. Vai entrar em português, em tradução publicada pela UFRGS sob licença CC BY, com crédito.</p>
                 <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
@@ -3713,6 +3723,18 @@
           lede: 'Depois de um jantar pesado, muito vinho e um jornal que ele jura ser mentira, o narrador recebe a visita do Anjo do Estranho, uma criatura esquisita que fala com sotaque alemão. A partir daí, cada azar puxa outro maior, numa sequência absurda e engraçada. É Poe em modo cômico, rindo de quem não acredita no acaso. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O conto está <strong>completo</strong>: as 5 partes, do jantar de novembro ao desfecho.',
           endText: 'Fim do conto. Você leu e ouviu O Anjo do Estranho inteiro.',
           cardPrefix: 'poe', shelfMeta: '5 partes · 27 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'passe-livre': {
+          id: 'passe-livre', parts: null, totalParts: 11, durMin: 72,
+          glossario: 'assets/livros/passe-livre-glossario.js',
+          saveKey: 'passe-livre-progress-v1', prefix: 'https://archive.org/download/passe-livre-audiobook-pt-br/passe-livre-parte-',
+          over: 'Ler ouvindo · Diário de viagem de 1918 · CC BY',
+          title: 'Passe livre',
+          authorName: 'Marina Tsvetáieva', cover: 'assets/Capa%20corrigida%20de%20Passe%20livre.webp',
+          byline: 'de <strong>Marina Tsvetáieva</strong>, tradução do russo de André Bacciotti Nogueira, <a href="https://seer.ufrgs.br/index.php/cadernosdetraducao/article/view/107173" target="_blank" rel="noopener">Cadernos de Tradução (UFRGS), n.45, 2020</a> · licença Creative Commons Atribuição (CC BY), crédito ao tradutor e à revista · narração gerada por IA',
+          lede: 'Em setembro de 1918, no meio da Guerra Civil russa, Marina Tsvetáieva pega um trem para a província de Tambóv atrás de comida, com um passe livre para transportar painço. Ela dorme no chão, lava louça, negocia tecido por banha e painço, discute com soldados e fiscais e não baixa a cabeça para ninguém. É o diário de viagem de uma poeta que não aceita ser submissa. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 11 partes, da partida de Moscou ao trem da volta.',
+          endText: 'Fim do livro. Você leu e ouviu Passe livre inteiro, até a última parte.',
+          cardPrefix: 'pl', shelfMeta: '11 partes · 1 h 12 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6068,6 +6090,7 @@
         shelfProgress(BOOKS['alice'], 'al');
         shelfProgress(BOOKS['revolucao-dos-bichos'], 'rb');
         shelfProgress(BOOKS['anjo-do-estranho'], 'poe');
+        shelfProgress(BOOKS['passe-livre'], 'pl');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -6821,6 +6844,7 @@
           meditacoesNote: 'Ainda não temos narração em inglês e espanhol.',
           revolucaoNote: 'Ainda não temos narração em inglês e espanhol.',
           poeNote: 'Ainda não temos narração em inglês e espanhol.',
+          passeNote: 'Ainda não temos narração em inglês e espanhol.',
           aliceNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           genericNote: 'Ainda não temos narração em outros idiomas.'
@@ -6878,7 +6902,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote',
           'o-principe': 'principeNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
