@@ -1544,7 +1544,27 @@
                 <button class="open-btn" id="ocBtn" data-open-book="ocidentais" type="button">Abrir o livro</button>
               </div>
             </article>
-            </div>
+                        <article class="book-card" data-search="cantos à beira-mar cantos a beira mar maria firmina dos reis poesia poemas maranhão abolicao">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/cantos-a-beira-mar.webp" alt="Capa pintada do livro Cantos à beira-mar, de Maria Firmina dos Reis" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Cantos à beira-mar</h2>
+                <p class="book-author">Maria Firmina dos Reis · 1871</p>
+                <p class="book-credit">Texto de Maria Firmina dos Reis (1871), em domínio público, a partir do texto digital do <a href="https://literaturaonline.com.br/livro/cantos-a-beira-mar/" target="_blank" rel="noopener">Literatura Online (literaturaonline.com.br/livro/cantos-a-beira-mar)</a>, conferido com o exemplar digitalizado no archive.org · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Os poemas de Maria Firmina diante do mar do Maranhão: saudade, fé, natureza e o desejo de liberdade em versos do século XIX.</p>
+                <p class="book-meta" id="cantosMeta">22 partes · 2 h 19 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Cantos à beira-mar">
+                  <button type="button" data-set-lang="pt" data-book="cantos-beira-mar" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="cantos-beira-mar">Outros idiomas</button>
+                <div class="track"><div id="cantosBar" style="width:0%"></div></div>
+                <p class="book-prog" id="cantosProg"></p>
+                <p class="book-dl" id="cantosDl" hidden></p>
+                <button class="open-btn" id="cantosBtn" data-open-book="cantos-beira-mar" type="button">Abrir o livro</button>
+              </div>
+            </article>
+</div>
           </section>
           <section class="genre">
             <div class="genre-head">
@@ -2096,7 +2116,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">87 livros a caminho</span>
+              <span class="genre-count">86 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
@@ -2155,14 +2175,6 @@
                 <p class="soon-author">H. G. Wells</p>
               
                 <p class="soon-desc" hidden>Um inventor vitoriano constrói uma máquina que viaja no tempo e avança centenas de milhares de anos. O que encontra no futuro da humanidade não é o paraíso que ele esperava.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Cantos à beira-mar">
-              <img class="cover" data-src="assets/cantos-a-beira-mar.webp" alt="Capa pintada do livro Cantos à beira-mar, de Maria Firmina dos Reis" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>Cantos à beira-mar</h3>
-                <p class="soon-author">Maria Firmina dos Reis</p>
-                <p class="soon-desc" hidden>Os poemas de Maria Firmina diante do mar do Maranhão: saudade, fé, natureza e o desejo de liberdade em versos do século XIX.</p>
               </div>
             </article>
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Três Mosqueteiros">
@@ -4101,6 +4113,18 @@
           lede: 'Raimundo, menino de um olho só e alvo de caçoada na rua, viaja para Tatipirun, a terra dos meninos pelados, onde ninguém estranha quem é diferente. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: os 23 capítulos, em 8 partes.',
           endText: 'Fim do livro. Você leu e ouviu A Terra dos Meninos Pelados inteiro, até o último capítulo.',
           cardPrefix: 'tmp', shelfMeta: '8 partes · 49 min de narração', lang: 'pt', langs: ['pt']
+        }        ,
+        'cantos-beira-mar': {
+          id: 'cantos-beira-mar', parts: null, totalParts: 22, durMin: 139,
+          glossario: 'assets/livros/cantos-beira-mar-glossario.js',
+          saveKey: 'cantos-beira-mar-progress-v1', prefix: 'https://archive.org/download/cantos-beira-mar-maria-firmina-dos-reis-audiobook-pt-br/cantos-beira-mar-parte-',
+          over: 'Ler ouvindo · Poesia brasileira · Domínio público',
+          title: 'Cantos à beira-mar',
+          authorName: 'Maria Firmina dos Reis', cover: 'assets/cantos-a-beira-mar.webp',
+          byline: 'de <strong>Maria Firmina dos Reis</strong>, poemas de 1871, em domínio público, a partir do texto digital do <a href="https://literaturaonline.com.br/livro/cantos-a-beira-mar/" target="_blank" rel="noopener">Literatura Online (literaturaonline.com.br/livro/cantos-a-beira-mar)</a>, conferido com o exemplar digitalizado no archive.org · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'Os poemas de Maria Firmina diante do mar do Maranhão: saudade, fé, natureza e o desejo de liberdade em versos do século XIX. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: a dedicatória e os 56 poemas, em 22 partes.',
+          endText: 'Fim do livro. Você leu e ouviu Cantos à beira-mar inteiro, até o último poema.',
+          cardPrefix: 'cantos', shelfMeta: '22 partes · 2 h 19 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6588,6 +6612,7 @@
         shelfProgress(BOOKS['a-escrava'], 'esc');
         shelfProgress(BOOKS['clara-dos-anjos'], 'cla');
         shelfProgress(BOOKS['terra-meninos-pelados'], 'tmp');
+        shelfProgress(BOOKS['cantos-beira-mar'], 'cantos');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -7432,6 +7457,7 @@
           escravaNote: 'Ainda não há narração em inglês e espanhol.',
           claraNote: 'Ainda não há narração em inglês e espanhol.',
           terraNote: 'Ainda não há narração em inglês e espanhol.',
+          cantosNote: 'Ainda não há narração em inglês e espanhol.',
           almasNote: 'Ainda não há narração no russo, o idioma original, nem em inglês e espanhol.',
           noitesNote: 'Ainda não há narração no russo, o idioma original.',
           genteNote: 'Ainda não há narração no russo, o idioma original.',
@@ -7492,7 +7518,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote', 'clara-dos-anjos': 'claraNote', 'terra-meninos-pelados': 'terraNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote', 'clara-dos-anjos': 'claraNote', 'terra-meninos-pelados': 'terraNote', 'cantos-beira-mar': 'cantosNote',
           'o-principe': 'principeNote', 'noites-brancas': 'noitesNote', 'gente-pobre': 'genteNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];

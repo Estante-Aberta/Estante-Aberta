@@ -61,3 +61,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [A escrava, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/a-escrava.html): ler e ouvir grátis, conto abolicionista completo em português, de 1887.
 - [Clara dos Anjos, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/clara-dos-anjos.html): ler e ouvir grátis, romance completo em português, folhetins de 1923–1924.
 - [A Terra dos Meninos Pelados, Graciliano Ramos](https://estante-aberta.github.io/Estante-Aberta/livro/a-terra-dos-meninos-pelados.html): ler e ouvir grátis, novela infantil completa em português, de 1939.
+- [Cantos à beira-mar, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/cantos-a-beira-mar.html): ler e ouvir grátis, poemas completos em português, de 1871.
