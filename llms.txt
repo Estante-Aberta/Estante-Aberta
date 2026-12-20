@@ -49,3 +49,8 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [A Revolução dos Bichos, George Orwell](https://estante-aberta.github.io/Estante-Aberta/livro/revolucao-dos-bichos.html): ler e ouvir grátis, completo em português.
 - [O Anjo do Estranho, Edgar Allan Poe](https://estante-aberta.github.io/Estante-Aberta/livro/anjo-do-estranho.html): ler e ouvir grátis, conto completo em português, tradução da Revista Belas Infiéis (CC BY 4.0).
 - [Passe livre — Marina Tsvetáieva](https://estante-aberta.github.io/Estante-Aberta/livro/passe-livre.html): ler e ouvir grátis, completo em português, tradução CC BY da UFRGS.
+- [Almas Mortas, Nikolai Gógol](https://estante-aberta.github.io/Estante-Aberta/livro/almas-mortas.html): ler e ouvir grátis, primeira parte completa e fragmentos da segunda em português.
+- [A Arte da Guerra, Sun Tzu](https://estante-aberta.github.io/Estante-Aberta/livro/arte-da-guerra.html): ler e ouvir grátis, completo em português, tradução da Une Sacra (CC BY-NC-SA 4.0, sem uso comercial).
+- [O Saci, Monteiro Lobato](https://estante-aberta.github.io/Estante-Aberta/livro/o-saci.html): ler e ouvir grátis, completo em português, com nota de contexto sobre a linguagem da época.
+- [Psicologia dos Sonhos, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/psicologia-dos-sonhos.html): ler e ouvir grátis, completo em português, compilação de excertos de A Interpretação dos Sonhos para iniciantes, tradução de Livros Domínio Público sem fins comerciais.
+- [Bagatelas, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/bagatelas.html): ler e ouvir grátis, completo em português, 41 crônicas.
