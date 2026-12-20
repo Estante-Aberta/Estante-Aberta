@@ -649,7 +649,7 @@
         margin: 0; font-size: .8rem; line-height: 1.35; color: var(--ink-soft);
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
-      .book-credit { margin: -4px 0 8px; font-size: .76rem; line-height: 1.45; color: var(--ink-soft); }
+      .book-credit, .correction-note { margin: -4px 0 8px; font-size: .76rem; line-height: 1.45; color: var(--ink-soft); }
       .book-credit a, .book .byline a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
       .book-credit a:focus-visible, .book .byline a:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       a.eugenia-link { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 6px 2px; margin: -6px -2px; position: relative; z-index: 2; pointer-events: auto; touch-action: manipulation; }
@@ -1086,6 +1086,7 @@
             <div class="req-modal-card">
               <h2 id="reqModalTitle">Pedir um livro ou falar com a gente</h2>
               <p>Quer um clássico na estante, tirar uma dúvida ou falar com a gente? Escreve aqui. Para pedir livro: só entram obras em domínio público: se o autor morreu há mais de 70 anos, o pedido vai para a nossa curadoria. Não coletamos dado nenhum de quem escreve: a mensagem chega para a gente sem o seu IP e sem dados do seu aparelho.</p>
+              <p>Também pode usar este formulário para avisar erro de pronúncia, de texto ou de áudio, indicando o livro e a parte. Nossa correção nos textos é básica, só para manter a obra do autor intacta, sem ferir a intenção real dela, e novas revisões podem ser feitas a partir dos avisos de quem lê e ouve.</p>
               <form id="reqForm">
                 <label>Título do livro (se for pedir um livro) <input name="titulo" maxlength="120" autocomplete="off" /></label>
                 <label>Autor <input name="autor" maxlength="80" autocomplete="off" /></label>
@@ -1144,6 +1145,7 @@
                 <h2>O Cortiço</h2>
                 <p class="book-author">Aluísio Azevedo · 1890</p>
                 <p class="book-credit">Fonte do texto: <a href="https://www.gutenberg.org/ebooks/69187" target="_blank" rel="noopener">Project Gutenberg</a> · edição em inglês: A Brazilian Tenement, tradução de Harry W. Brown (1926) · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>A vida num cortiço do Rio de Janeiro do século XIX: João Romão, Bertoleza e a ambição que vai engolindo todo mundo ao redor.</p>
                 <p class="book-meta" id="corticoMeta">113 partes · 9 h 46 min de narração</p>
@@ -1165,6 +1167,7 @@
                 <h2>Dom Casmurro</h2>
                 <p class="book-author">Machado de Assis · 1899</p>
                 <p class="book-credit">Fonte do texto: <a href="https://www.gutenberg.org/ebooks/55752" target="_blank" rel="noopener">Project Gutenberg #55752</a> · 1ª edição 1899 · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Bentinho reconta a vida inteira: o seminário, o amor por Capitu, o amigo Escobar, e a dúvida sobre a traição que o atormenta até a velhice.</p>
                 <p class="book-meta">91 partes · 8 h 29 min de narração</p>
@@ -1182,6 +1185,7 @@
                 <h2>Iracema</h2>
                 <p class="book-author">José de Alencar · 1865</p>
                 <p class="book-credit">Fonte do texto: <a href="https://www.gutenberg.org/ebooks/67740" target="_blank" rel="noopener">Project Gutenberg #67740</a> · edição de 1890 · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Iracema, a virgem dos lábios de mel, e o guerreiro branco Martim: o amor que nasce entre dois mundos nas terras do Ceará, e o filho que nasce dele.</p>
                 <p class="book-meta">38 partes · 3 h 39 min de narração</p>
@@ -1199,6 +1203,7 @@
                 <h2>Memórias Póstumas de Brás Cubas</h2>
                 <p class="book-author">Machado de Assis · 1881</p>
                 <p class="book-credit">Fonte do texto: <a href="https://www.gutenberg.org/ebooks/54829" target="_blank" rel="noopener">Project Gutenberg #54829</a> · 1ª edição 1881 · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Um defunto autor conta a própria vida com ironia e franqueza: a infância mimada, os amores, a ambição, e o balanço final de quem já não deve nada a ninguém.</p>
                 <p class="book-meta">88 partes · 7 h 53 min de narração</p>
@@ -1216,6 +1221,7 @@
                 <h2>O Alienista</h2>
                 <p class="book-author">Machado de Assis · 1882</p>
                 <p class="book-credit">Texto de Machado de Assis, Papéis Avulsos (Lombaerts &amp; C., 1882), transcrição do <a href="https://www.gutenberg.org/ebooks/57001" target="_blank" rel="noopener">Project Gutenberg (eBook #57001)</a> · ortografia atualizada pela Estante Aberta · obra em domínio público</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>O Dr. Simão Bacamarte funda a Casa Verde para estudar a loucura em Itaguaí, e vai internando a cidade inteira, até sobrar uma pergunta: quem é o louco de verdade?</p>
                 <p class="book-meta" id="alMeta">25 partes · 2 h 9 min de narração</p>
@@ -1236,6 +1242,7 @@
                 <h2>O Ateneu</h2>
                 <p class="book-author">Raul Pompeia · 1888</p>
                 <p class="book-credit">Texto de Raul Pompeia (1888), em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/O_Ateneu" target="_blank" rel="noopener">Wikisource (pt.wikisource.org)</a>, conferida com a 2ª edição definitiva do <a href="https://www.gutenberg.org/ebooks/68541" target="_blank" rel="noopener">Project Gutenberg (#68541)</a> · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Sérgio entra no internato Ateneu e descobre, entre colegas, mestres e humilhações, o mundo dos adultos: a crônica de saudades de Raul Pompeia sobre a escola que forma e fere.</p>
                 <p class="book-meta" id="atMeta">87 partes · 8 h 26 min de narração</p>
@@ -1256,6 +1263,7 @@
                 <h2>A Escrava Isaura</h2>
                 <p class="book-author">Bernardo Guimarães · 1875</p>
                 <p class="book-credit">Texto da edição original (B. L. Garnier, Rio de Janeiro, 1875), transcrição do <a href="https://www.gutenberg.org/ebooks/74475" target="_blank" rel="noopener">Project Gutenberg (eBook #74475)</a> · ortografia atualizada pela Estante Aberta · obra em domínio público</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Isaura nasceu escravizada, mas foi criada e educada como filha da casa. Entre o amor de Álvaro e a posse cruel de Leôncio, o romance que ajudou a campanha abolicionista.</p>
                 <p class="book-meta" id="isMeta">71 partes · 7 h 33 min de narração</p>
@@ -1276,6 +1284,7 @@
                 <h2>Triste Fim de Policarpo Quaresma</h2>
                 <p class="book-author">Lima Barreto · 1915</p>
                 <p class="book-credit">Texto original de Lima Barreto (edição de 1915), via <a href="https://www.gutenberg.org/ebooks/67535" target="_blank" rel="noopener">Project Gutenberg nº 67535</a> · ortografia atualizada pela Estante Aberta · obra em domínio público</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Policarpo Quaresma ama o Brasil com uma fé sem limites: propõe o tupi como língua oficial, planta a terra, apoia o governo, e descobre o preço de acreditar.</p>
                 <p class="book-meta" id="pqMeta">94 partes · 8 h 28 min de narração</p>
@@ -1296,6 +1305,7 @@
                 <h2>Úrsula</h2>
                 <p class="book-author">Maria Firmina dos Reis · 1859</p>
                 <p class="book-credit">Texto de Maria Firmina dos Reis (1859), em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/%C3%9Arsula" target="_blank" rel="noopener">Wikisource (pt.wikisource.org/wiki/Úrsula)</a> · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>O primeiro romance abolicionista do Brasil, escrito por uma mulher negra: o amor de Úrsula e Tancredo e, no centro, a voz de Susana contando a escravidão por dentro.</p>
                 <p class="book-meta" id="urMeta">57 partes · 5 h 35 min de narração</p>
@@ -1316,6 +1326,7 @@
                 <h2>Gupeva</h2>
                 <p class="book-author">Maria Firmina dos Reis · 1861</p>
                 <p class="book-credit">Texto de Maria Firmina dos Reis (1861–1865), em domínio público, a partir do texto digital do <a href="https://literaturaonline.com.br/livro/gupeva/" target="_blank" rel="noopener">Literatura Online (literaturaonline.com.br/livro/gupeva)</a>, versão completa revista, conferida com a coletânea Úrsula e outras obras (Edições Câmara, 2018) · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Romance indianista de Maria Firmina: um amor atravessado pelo choque entre mundos no Brasil do século XIX, contado por quem a literatura da época não deixava falar.</p>
                 <p class="book-meta" id="guMeta">10 partes · 1 h 00 min de narração</p>
@@ -1336,6 +1347,7 @@
                 <h2>Vidas Secas</h2>
                 <p class="book-author">Graciliano Ramos · 1938</p>
                 <p class="book-credit">Texto de Graciliano Ramos (1938), em domínio público no Brasil desde 2024, a partir da primeira edição (Livraria José Olympio, 1938) no Projecto Adamastor, licença CC BY-SA 4.0, com crédito ao Projecto Adamastor · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Fabiano, sinhá Vitória, os dois meninos e a cachorra Baleia atravessam o sertão fugindo da seca, entre a fome, o trabalho duro e a esperança de uma vida menos apertada.</p>
                 <p class="book-meta" id="vsMeta">36 partes · 3 h 45 min de narração</p>
@@ -1364,6 +1376,7 @@
                 <h2>Broquéis</h2>
                 <p class="book-author">Cruz e Sousa · 1893</p>
                 <p class="book-credit">Texto de Cruz e Sousa (1893), em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/Broqu%C3%A9is" target="_blank" rel="noopener">Wikisource (pt.wikisource.org/wiki/Broquéis)</a> da primeira edição · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Poemas de Cruz e Sousa, maior nome do simbolismo brasileiro: versos de imagens luminosas e melancólicas sobre a alma, a dor e o desejo de pureza, escritos por um poeta negro que o Brasil demorou a reconhecer.</p>
                 <p class="book-meta" id="brMeta">8 partes · 54 min de narração</p>
@@ -1384,6 +1397,7 @@
                 <h2>Primeiras Trovas Burlescas de Getulino</h2>
                 <p class="book-author">Luiz Gama · 1859</p>
                 <p class="book-credit">Texto de Luiz Gama (1859; 2ª edição corrigida e aumentada, 1861), em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/Primeiras_Trovas_Burlescas_de_Getulino" target="_blank" rel="noopener">Wikisource (pt.wikisource.org/wiki/Primeiras_Trovas_Burlescas_de_Getulino)</a> da 3ª edição (São Paulo, 1904), incluindo as poesias de José Bonifácio de Andrada e Silva que acompanham o volume desde 1861 · ortografia atualizada pela Estante Aberta. Os 3 poemas da 1ª edição foram retirados pelo próprio Luiz Gama na 2ª edição de 1861, e a Estante publica o livro como ele deixou.</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Luiz Gama, que nasceu livre, foi escravizado ilegalmente e virou advogado dos escravizados, estreia na poesia com versos satíricos e afiados contra a elite da época, assinando como Getulino.</p>
                 <p class="book-meta" id="ptMeta">35 partes · 3 h 38 min de narração</p>
@@ -1412,6 +1426,7 @@
                 <h2>A Alma Encantadora das Ruas</h2>
                 <p class="book-author">João do Rio · 1908</p>
                 <p class="book-credit">Texto de João do Rio (1908), em domínio público, a partir da edição digital da Fundação Biblioteca Nacional, conferida com a edição de 1910 transcrita no <a href="https://pt.wikisource.org/wiki/A_Alma_Encantadora_das_Ruas" target="_blank" rel="noopener">Wikisource (pt.wikisource.org/wiki/A_Alma_Encantadora_das_Ruas)</a> · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>João do Rio desce às ruas do Rio de Janeiro do começo do século XX e conta o que viu: tatuadores, mendigos, religiões escondidas e a vida noturna que a cidade oficial fingia não ver.</p>
                 <p class="book-meta" id="aeMeta">81 partes · 8 h 08 min de narração</p>
@@ -1432,6 +1447,7 @@
                 <h2>Bagatelas</h2>
                 <p class="book-author">Lima Barreto · 1923</p>
                 <p class="book-credit">Texto: edição de 1923 (Empresa de Romances Populares), exemplar digitalizado pela Biblioteca Brasiliana Guita e José Mindlin (USP) / Literatura Brasileira (UFSC) · ortografia atualizada pela Estante Aberta.</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Quarenta e uma crônicas de Lima Barreto sobre o Brasil do seu tempo: política, preconceito, literatura e o dia a dia do Rio, com a ironia afiada de quem via o país por baixo.</p>
                 <p class="book-meta" id="bgMeta">103 partes · 9 h 46 min de narração</p>
@@ -1452,6 +1468,7 @@
                 <h2>Vida Vertiginosa</h2>
                 <p class="book-author">João do Rio · 1911</p>
                 <p class="book-credit">Texto de João do Rio (1911), em domínio público, a partir da digitalização da edição Garnier no <a href="https://archive.org/details/vidavertiginosap00rioj" target="_blank" rel="noopener">Internet Archive (archive.org/details/vidavertiginosap00rioj)</a> · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Vinte e cinco crônicas de João do Rio sobre o Rio que entrava na modernidade: automóveis, feminismo, jornalismo, jogatina e a pressa nova da cidade, em 1911.</p>
                 <p class="book-meta" id="vvMeta">77 partes · 7 h 32 min de narração</p>
@@ -1480,6 +1497,7 @@
                 <h2>Noites Brancas</h2>
                 <p class="book-author">Fiódor Dostoiévski · 1848 · tradução de Carlos Loures</p>
                 <p class="book-credit">Digitalização: <a href="http://www.odialetico.hpg.ig.com.br/" target="_blank" rel="noopener">Site O Dialético (www.odialetico.hpg.ig.com.br)</a> · edição <a href="https://www.ebooksbrasil.org/" target="_blank" rel="noopener">eBooksBrasil</a> · inglês: tradução de Constance Garnett (<a href="https://www.gutenberg.org/ebooks/36034" target="_blank" rel="noopener">Project Gutenberg #36034</a>) · espanhol: edição do <a href="https://infolivros.org/" target="_blank" rel="noopener">Projeto Aldus</a></p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Um sonhador solitário conhece Nástenka junto a um canal de São Petersburgo, nas noites de verão em que a cidade não escurece.</p>
                 <p class="book-meta" id="nbMeta">29 partes · 2 h 27 min de narração</p>
@@ -1503,6 +1521,7 @@
                 <h2>Gente Pobre</h2>
                 <p class="book-author">Fiódor Dostoiévski · 1846 · edição do Projeto Aldus</p>
                 <p class="book-credit">Edição do <a href="https://infolivros.org/" target="_blank" rel="noopener">Projeto Aldus (InfoLivros)</a> · inglês: tradução de Constance Garnett</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Makar Diévuchkin e Várienka trocam cartas de uma janela para a outra, em frente: o primeiro romance de Dostoiévski, contado só em cartas.</p>
                 <p class="book-meta" id="gpMeta">71 partes · 6 h 5 min de narração</p>
@@ -1526,6 +1545,7 @@
                 <h2>A Morte de Ivan Ilitch</h2>
                 <p class="book-author">Liev Tolstói · 1886</p>
                 <p class="book-credit">Tradução de <a href="https://livrosdominiopublico.com.br/a-morte-de-ivan-ilitch/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do russo · compartilhamento gratuito sem fins comerciais · inglês: tradução de Constance Garnett (1915), <a href="https://www.gutenberg.org/ebooks/79990" target="_blank" rel="noopener">Project Gutenberg #79990</a></p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Ivan Ilitch, juiz respeitado, adoece e vê a vida inteira passar: a carreira, o casamento, as conveniências, e a pergunta que não cala sobre se viveu do jeito certo.</p>
                 <p class="book-meta" id="iiMeta">30 partes · 3 h 7 min de narração</p>
@@ -1547,6 +1567,7 @@
                 <h2>Passe livre</h2>
                 <p class="book-author">Marina Tsvetáieva · 1918</p>
                 <p class="book-credit">Tradução do russo de André Bacciotti Nogueira, <a href="https://seer.ufrgs.br/index.php/cadernosdetraducao/article/view/107173" target="_blank" rel="noopener">Cadernos de Tradução (UFRGS), n.45, 2020</a> · licença Creative Commons Atribuição (CC BY), crédito ao tradutor e à revista</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Em setembro de 1918, Marina Tsvetáieva viaja à província de Tambóv atrás de comida, com um passe livre para transportar painço. Entre trens lotados, fiscais, camponeses e soldados, ela registra fome, humilhação, coragem e um encontro que fica.</p>
                 <p class="book-meta" id="plMeta">11 partes · 1 h 12 min de narração</p>
@@ -1567,6 +1588,7 @@
                 <h2>Almas Mortas</h2>
                 <p class="book-author">Nikolai Gógol · 1842</p>
                 <p class="book-credit">Tradução de Isolino Caramalho (Lisboa, Gleba, 1937), em domínio público · ortografia atualizada pela Estante Aberta. A segunda parte ficou fragmentária, porque o próprio Gógol queimou o resto do manuscrito; publicamos como ele deixou, sem inventar final.</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Um viajante misterioso percorre a Rússia comprando servos que já morreram, mas ainda constam nos registros. Sátira afiada sobre ambição, burocracia e uma sociedade que trata gente como papel.</p>
                 <p class="book-meta" id="amMeta">168 partes · 15 h 12 min de narração</p>
@@ -1595,6 +1617,7 @@
                 <h2>Frankenstein ou o Prometeu Moderno</h2>
                 <p class="book-author">Mary Shelley · 1818 · edição do Projeto Aldus</p>
                 <p class="book-credit">Edição do <a href="https://infolivros.org/livro/frankenstein-mary-shelley/" target="_blank" rel="noopener">Projeto Aldus (InfoLivros)</a> · inglês: <a href="https://www.gutenberg.org/ebooks/84" target="_blank" rel="noopener">Project Gutenberg #84</a> (edição de 1831)</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Victor Frankenstein monta uma criatura a partir de restos de cadáveres e foge do que criou: abandonada por todos, a criatura volta-se contra o próprio criador.</p>
                 <p class="book-meta" id="fkMeta">96 partes · 8 h 51 min de audiodrama</p>
@@ -1618,6 +1641,7 @@
                 <h2>O Anjo do Estranho</h2>
                 <p class="book-author">Edgar Allan Poe · 1844</p>
                 <p class="book-credit">Original em domínio público, tradução brasileira de Adauto Lúcio Caetano Villela, <a href="https://doi.org/10.26512/belasinfieis.v10.n1.2021.32822" target="_blank" rel="noopener">Revista Belas Infiéis</a> (CC BY 4.0, crédito ao tradutor e à revista)</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Depois de um jantar pesado e muito vinho, um homem recebe a visita do Anjo do Estranho e passa a sofrer uma sequência de azares cada vez mais absurdos. Poe em modo cômico, rindo do acaso.</p>
                 <p class="book-meta" id="poeMeta">5 partes · 27 min de narração</p>
@@ -1646,6 +1670,7 @@
                 <h2>O Pequeno Príncipe</h2>
                 <p class="book-author">Antoine de Saint-Exupéry · 1943</p>
                 <p class="book-credit">Tradução de <a href="https://livrosdominiopublico.com.br/o-pequeno-principe/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do francês · compartilhamento gratuito sem fins comerciais · espanhol: tradução de <a href="https://www.elejandria.com/libro/el-principito/antoine-de-saint-exupery/2256" target="_blank" rel="noopener">Elejandría (elejandria.com)</a>, desde o francês · desenhos originais do autor</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Um piloto cai no deserto e conhece um principezinho vindo de um asteroide: a raposa, a rosa, o essencial que é invisível aos olhos.</p>
                 <p class="book-meta" id="ppMeta">20 partes · 1 h 44 min de narração</p>
@@ -1667,6 +1692,7 @@
                 <h2>Fábulas de Esopo</h2>
                 <p class="book-author">Esopo · Grécia antiga</p>
                 <p class="book-credit">Tradução atribuída a Manuel Mendes da Vidigueira, edição do <a href="https://livrosdominiopublico.com.br/as-fabulas-de-esopo/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do <a href="https://pt.wikisource.org/wiki/Fabulas_de_Esopo" target="_blank" rel="noopener">Wikisource (edição de 1848)</a> · ortografia atualizada pela Estante Aberta · compartilhamento gratuito sem fins comerciais · ilustrações clássicas em domínio público: Harrison Weir, John Tenniel e Ernest Griset (1884); gravuras da edição de S. Croxall (1814); Arthur Rackham (1912); Thomas Bewick (1818); xilogravuras do Ysopet espanhol (1489); gravuras de emblemas de Geffrey Whitney (1586), via Project Gutenberg e Archive.org</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>O galo e a pérola, o lobo e o cordeiro, a raposa e as uvas, a formiga e a cigarra: 92 fábulas em que animais falam como gente, cada uma fechando com sua moralidade, e, abrindo o livro, a Vida de Esopo, o escravo contador de histórias.</p>
                 <p class="book-meta" id="esMeta">25 partes · 1 h 58 min de narração</p>
@@ -1687,6 +1713,7 @@
                 <h2>Alice no País das Maravilhas</h2>
                 <p class="book-author">Lewis Carroll · 1865</p>
                 <p class="book-credit">Tradução colaborativa da <a href="https://pt.wikisource.org/wiki/Alice_no_Pa%C3%ADs_das_Maravilhas_(tradu%C3%A7%C3%A3o_colaborativa)" target="_blank" rel="noopener">Wikisource em português</a> (CC BY-SA), a partir do original de Lewis Carroll, em domínio público · ortografia atualizada pela Estante Aberta · gravuras originais de John Tenniel (1865), em domínio público</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Alice cai numa toca e encontra um mundo onde a lógica vira do avesso: Coelho Branco, Chapeleiro Maluco e uma Rainha que quer cortar cabeças.</p>
                 <p class="book-meta" id="alMeta">33 partes · 2 h 56 min de narração</p>
@@ -1707,6 +1734,7 @@
                 <h2>O Saci</h2>
                 <p class="book-author">Monteiro Lobato · 1921</p>
                 <p class="book-credit">Texto de Monteiro Lobato (1921), em domínio público, a partir da transcrição do Wikisource da 8ª edição (Companhia Editora Nacional, 1941) · ortografia atualizada pela Estante Aberta. Nota da Estante Aberta: O Saci, de 1921, traz a linguagem racializada da época, com personagens negros como Tio Barnabé e Tia Nastácia tratados nos termos daquele tempo, e o saci capturado e engarrafado. Publicamos a obra sem alterar o texto, para que cada leitor conheça, pense e julgue por si. Monteiro Lobato também foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Pedrinho caça o Saci na mata e aprende com ele os segredos do folclore brasileiro.</p>
                 <p class="book-meta" id="saciMeta">24 partes · 2 h 23 min de narração</p>
@@ -1735,6 +1763,7 @@
                 <h2>O Príncipe</h2>
                 <p class="book-author">Nicolau Maquiavel · 1532</p>
                 <p class="book-credit">Tradução de <a href="https://livrosdominiopublico.com.br/o-principe/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do italiano · compartilhamento gratuito sem fins comerciais · italiano: texto original, edição Einaudi a cura di Luigi Firpo (1961), via <a href="https://liberliber.it/autori/autori-m/niccol-machiavelli/il-principe/" target="_blank" rel="noopener">Liber Liber</a> · inglês: tradução de Luigi Ricci, <a href="https://www.gutenberg.org/ebooks/57037" target="_blank" rel="noopener">Project Gutenberg</a> · espanhol: tradução de 1854</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Escrito em 1513 e publicado em 1532, o tratado de Maquiavel sobre como conquistar e manter o poder: virtude e fortuna, armas próprias e mercenárias, ser amado ou temido, o livro que fundou a ciência política moderna.</p>
                 <p class="book-meta" id="prMeta">51 partes · 3 h 6 min de narração</p>
@@ -1759,6 +1788,7 @@
                 <h2>Ética</h2>
                 <p class="book-author">Baruch Spinoza · 1677</p>
                 <p class="book-credit">Tradução colaborativa do <a href="https://pt.wikisource.org/wiki/Em_Tradu%C3%A7%C3%A3o:%C3%89tica_(Espinoza)" target="_blank" rel="noopener">Wikisource (pt.wikisource.org)</a>, a partir da versão inglesa de R. H. M. Elwes · texto e narração em português sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt" target="_blank" rel="noopener">CC BY-SA 3.0</a>, creditando a Estante Aberta e a fonte do texto · inglês: tradução de R. H. M. Elwes (1884), <a href="https://www.gutenberg.org/ebooks/3800" target="_blank" rel="noopener">Project Gutenberg #3800</a></p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Demonstrada à maneira dos geômetras, com definições, axiomas e proposições: Deus, a mente, os afetos e a liberdade. A obra-prima de Spinoza, que via Deus e a Natureza como uma só coisa.</p>
                 <p class="book-meta" id="etMeta">118 partes · 11 h 32 min de narração</p>
@@ -1780,6 +1810,7 @@
                 <h2>Cinco Lições de Psicanálise</h2>
                 <p class="book-author">Sigmund Freud · 1910</p>
                 <p class="book-credit">Tradução de <a href="https://livrosdominiopublico.com.br/cinco-licoes-de-psicanalise/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do alemão (<a href="https://www.gutenberg.org/ebooks/20613" target="_blank" rel="noopener">Project Gutenberg nº 20613</a>) · compartilhamento gratuito sem fins comerciais</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Nas conferências de 1909, Freud apresenta a psicanálise a um público novo: o inconsciente, os sonhos, os atos falhos e a cura pela palavra, explicados por quem criou o método.</p>
                 <p class="book-meta" id="clMeta">22 partes · 2 h 13 min de narração</p>
@@ -1800,6 +1831,7 @@
                 <h2>Manual de Epicteto</h2>
                 <p class="book-author">Epicteto · compilado por Arriano</p>
                 <p class="book-credit">Tradução de D. Fr. Antônio de Sousa, edição de Lisboa, 1785, em domínio público · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>O guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle.</p>
                 <p class="book-meta" id="meMeta">9 partes · 58 min de narração</p>
@@ -1820,6 +1852,7 @@
                 <h2>Meditações</h2>
                 <p class="book-author">Marco Aurélio · século II</p>
                 <p class="book-credit">Texto em domínio público, tradução de <a href="https://livrosdominiopublico.com.br/meditacoes/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/meditacoes)</a>, a partir da versão inglesa de Meric Casaubon (1634) · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Diário de um imperador romano escrevendo para si mesmo no meio de guerras e doenças: como manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Um dos livros de cabeceira mais lidos do mundo.</p>
                 <p class="book-meta" id="maMeta">67 partes · 7 h 02 min de narração</p>
@@ -1840,6 +1873,7 @@
                 <h2>A Revolução dos Bichos</h2>
                 <p class="book-author">George Orwell · 1945</p>
                 <p class="book-credit">Texto em domínio público no Brasil, tradução de <a href="https://livrosdominiopublico.com.br/a-revolucao-dos-bichos/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/a-revolucao-dos-bichos)</a> · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Os animais tomam a fazenda para serem livres. Aos poucos, os porcos viram os novos donos. Uma fábula sobre poder que continua atual.</p>
                 <p class="book-meta" id="rbMeta">39 partes · 3 h 38 min de narração</p>
@@ -1860,6 +1894,7 @@
                 <h2>A Arte da Guerra</h2>
                 <p class="book-author">Sun Tzu · c. século V a.C.</p>
                 <p class="book-credit">Tradução popular da Une Sacra (unesacra.com), a partir da versão inglesa de E. F. Calthrop, The Book of War (1908), via Wikisource · licença CC BY-NC-SA 4.0, sem uso comercial e compartilhamento sob a mesma licença.</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Treze capítulos curtos sobre estratégia, terreno, engano e o custo da guerra. Um clássico chinês de mais de dois mil anos que continua sendo lido muito além do campo de batalha.</p>
                 <p class="book-meta" id="agMeta">11 partes · 1 h 07 min de narração</p>
@@ -1880,6 +1915,7 @@
                 <h2>Psicologia dos Sonhos</h2>
                 <p class="book-author">Sigmund Freud · 1920</p>
                 <p class="book-credit">Tradução de Livros Domínio Público (livrosdominiopublico.com.br/psicologia-dos-sonhos), a partir do inglês (Dream Psychology, 1920; Project Gutenberg nº 15489), compilação de excertos de A Interpretação dos Sonhos para iniciantes · compartilhamento gratuito sem fins comerciais.</p>
+                <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Por que a gente sonha o que sonha? Freud apresenta, em linguagem para iniciantes, a ideia de que o sonho tem sentido: é a realização disfarçada de um desejo. Compilação de excertos de A Interpretação dos Sonhos, feita em 1920 para quem está começando.</p>
                 <p class="book-meta" id="psMeta">65 partes · 6 h 37 min de narração</p>
@@ -2967,6 +3003,9 @@
               <h3>Fontes, créditos e licenças</h3>
               <p>Cada livro apresenta os créditos da fonte do texto e da tradução. Reconhecer quem preserva, digitaliza e disponibiliza essas obras é parte essencial do projeto, porque é graças a essas pessoas que os clássicos continuam circulando de graça.</p>
               <p>As narrações são geradas por inteligência artificial. Os textos são de domínio público ou seguem as licenças indicadas em cada livro. As narrações são publicadas sob Creative Commons BY 4.0, podendo ser reutilizadas com crédito à Estante Aberta e à fonte do texto indicada na obra. O código do site é software livre, sob a GNU GPL v3, para outras pessoas estudarem, usarem e melhorarem, mantendo livre o que publicarem a partir dele.</p>
+              <h3>Correções e revisões</h3>
+              <p>Quando dizemos que corrigimos um texto, a correção é básica: atualizamos a ortografia e arrumamos a apresentação para manter a obra do autor intacta, sem trocar as palavras dele e sem ferir a intenção real da obra. Não reescrevemos o livro nem modernizamos o jeito de o autor falar.</p>
+              <p>Novas revisões podem ser feitas com o tempo. Se você encontrar erro de pronúncia, de texto ou de áudio, pode avisar a gente pelo formulário “Pedir um livro”, indicando o livro e a parte onde o erro aparece. A ajuda de quem lê e ouve faz parte do cuidado com a estante.</p>
               <h3>Nome e identidade</h3>
               <p>Essas licenças não liberam o nome “Estante Aberta”, o logotipo ou a identidade visual do projeto. Ninguém pode usar esses sinais de um jeito que faça outra página, conta, produto ou serviço parecer oficial, pertencer ao projeto ou ter o apoio dele. Os canais oficiais são os ligados no rodapé desta página. Citar a Estante Aberta para dar o crédito exigido pela licença, ou para falar do projeto sem fingir ligação oficial, continua permitido.</p>
               <h3>Acompanhe e fale com a gente</h3>
@@ -3034,6 +3073,7 @@
         <p class="over" id="bookOver">Ler ouvindo · Romance de 1890 · Domínio público</p>
         <h1 id="bookTitle">O Cortiço</h1>
         <p class="byline" id="bookByline">de <strong>Aluísio Azevedo</strong>, narração gerada por IA</p>
+        <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
         <p class="lede" id="bookLede">A ideia é simples: <strong>o ouvido puxa o olho</strong>. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. Se quiser adiantar, toque em qualquer frase para ouvir a partir dela.</p>
         <div class="book-details" id="bookDetails" hidden></div>
         <div class="coverage">
