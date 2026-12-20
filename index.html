@@ -753,7 +753,18 @@
         display: flex; align-items: flex-end; gap: 10px;
         height: 104px; margin: 16px 0 8px;
       }
-      .monthly-col { flex: 1; min-width: 0; text-align: center; }
+      .monthly-col { flex: 1; min-width: 0; text-align: center; font: inherit; background: none; border: 0; padding: 6px 2px 2px; border-radius: 10px; cursor: pointer; color: inherit; }
+      .monthly-col:disabled { cursor: default; opacity: .55; }
+      .monthly-col.is-open { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .monthly-col:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .monthly-books { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .monthly-books[hidden] { display: none; }
+      .monthly-books h3 { font-family: "Newsreader", Georgia, serif; font-size: 1.05rem; margin: 0 0 8px; }
+      .monthly-book { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; cursor: pointer; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-top: 8px; min-height: 64px; }
+      .monthly-book:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+      .monthly-book img { width: 38px; height: 56px; object-fit: cover; border-radius: 5px; flex: none; }
+      .monthly-book-title { font-weight: 700; line-height: 1.25; }
+      .monthly-book-author { color: var(--ink-soft); font-size: .88rem; line-height: 1.35; }
       .monthly-bar {
         background: var(--accent); opacity: .35;
         border-radius: 6px 6px 0 0; min-height: 2px;
@@ -2959,9 +2970,10 @@
           <p class="shelf-dl-note" id="shelfDlNote" hidden></p>
           <section class="monthly-box" aria-labelledby="monthlyTitle">
             <h2 id="monthlyTitle">Suas leituras</h2>
-            <p class="monthly-sub">Livros terminados por mês, guardados só neste aparelho. Só conta leitura completa, com passagem real pelas partes: quem pula muitas partes não entra na conta, e o mesmo livro não conta duas vezes.</p>
-            <div class="monthly-chart" id="monthlyChart" role="img" aria-label="Gráfico de livros terminados nos últimos meses"></div>
+            <p class="monthly-sub">Livros terminados por mês, guardados só neste aparelho. Só conta leitura completa, com passagem real pelas partes: quem pula muitas partes não entra na conta, e o mesmo livro não conta duas vezes. Toque num mês, neste ou nos anteriores, para ver os livros terminados nele.</p>
+            <div class="monthly-chart" id="monthlyChart" aria-label="Livros terminados nos últimos meses"></div>
             <p class="monthly-summary" id="monthlySummary"></p>
+            <div class="monthly-books" id="monthlyBooks" hidden></div>
           </section>
           <section class="progress-box" aria-labelledby="progressTitle">
             <h2 id="progressTitle">Seu progresso, guardado com você</h2>
@@ -5059,6 +5071,7 @@
         if (!e || !e.parts) return 0;
         return Object.keys(e.parts).length / PARTS.length;
       }
+      var monthlyOpenKey = null;
       function renderMonthlyReadings() {
         var chart = document.getElementById('monthlyChart');
         var summary = document.getElementById('monthlySummary');
@@ -5069,15 +5082,34 @@
         var months = [];
         for (var back = 5; back >= 0; back--) {
           var d = new Date(now.getFullYear(), now.getMonth() - back, 1);
-          var data = all[monthKeyOf(d)] || {};
-          months.push({ date: d, parts: data.books ? Object.keys(data.books).length : 0, current: back === 0 });
+          var key = monthKeyOf(d);
+          var data = all[key] || {};
+          var ids = Object.keys(all._finished || {}).filter(function (id) {
+            return all._finished[id] === key && BOOKS[id];
+          });
+          if (!ids.length && data.books) {
+            ids = Object.keys(data.books).filter(function (id) { return BOOKS[id]; });
+          }
+          months.push({ date: d, key: key, ids: ids, parts: ids.length, current: back === 0 });
         }
         var max = 0;
         months.forEach(function (m) { if (m.parts > max) max = m.parts; });
         chart.innerHTML = '';
         months.forEach(function (m) {
-          var col = document.createElement('div');
-          col.className = 'monthly-col' + (m.current ? ' is-current' : '');
+          var col = document.createElement('button');
+          col.type = 'button';
+          col.className = 'monthly-col' + (m.current ? ' is-current' : '') + (monthlyOpenKey === m.key ? ' is-open' : '');
+          col.disabled = m.parts === 0;
+          col.setAttribute('aria-expanded', monthlyOpenKey === m.key ? 'true' : 'false');
+          col.setAttribute('aria-controls', 'monthlyBooks');
+          var mName = MONTH_NAMES[m.date.getMonth()] + ' de ' + m.date.getFullYear();
+          col.setAttribute('aria-label', m.parts
+            ? 'Ver os ' + m.parts + (m.parts === 1 ? ' livro terminado' : ' livros terminados') + ' em ' + mName
+            : 'Nenhum livro terminado em ' + mName);
+          col.addEventListener('click', function () {
+            monthlyOpenKey = (monthlyOpenKey === m.key) ? null : m.key;
+            renderMonthlyReadings();
+          });
           var count = document.createElement('div');
           count.className = 'monthly-count';
           count.textContent = m.parts ? String(m.parts) : '';
@@ -5101,6 +5133,45 @@
         monthName = monthName.charAt(0).toUpperCase() + monthName.slice(1);
         summary.textContent = monthName + ': ' + books + (books === 1 ? ' livro terminado' : ' livros terminados') +
           ' · ' + hours + 'h' + (mins < 10 ? '0' : '') + mins + ' de leitura completa';
+        var panel = document.getElementById('monthlyBooks');
+        if (!panel) return;
+        var open = null;
+        months.forEach(function (m) { if (m.key === monthlyOpenKey) open = m; });
+        panel.innerHTML = '';
+        if (!open || !open.ids.length) { panel.hidden = true; monthlyOpenKey = null; return; }
+        var h = document.createElement('h3');
+        var openName = MONTH_NAMES[open.date.getMonth()];
+        h.textContent = 'Lidos em ' + openName + ' de ' + open.date.getFullYear();
+        panel.appendChild(h);
+        open.ids.forEach(function (id) {
+          var book = BOOKS[id];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'monthly-book';
+          btn.setAttribute('aria-label', 'Abrir o livro: ' + (book.title || id));
+          if (book.cover) {
+            var img = document.createElement('img');
+            img.src = book.cover;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            btn.appendChild(img);
+          }
+          var txt = document.createElement('span');
+          var t = document.createElement('span');
+          t.className = 'monthly-book-title';
+          t.textContent = book.title || id;
+          var a = document.createElement('span');
+          a.className = 'monthly-book-author';
+          a.textContent = book.authorName || '';
+          txt.appendChild(t);
+          txt.appendChild(document.createElement('br'));
+          txt.appendChild(a);
+          btn.appendChild(txt);
+          btn.addEventListener('click', function () { openBook(id, false); });
+          panel.appendChild(btn);
+        });
+        panel.hidden = false;
       }
       function showResume(d) {
         var p = PARTS[d.part];
@@ -6744,7 +6815,9 @@
             paintCardState(it, clone);
           });
           var sec = grids[k].closest('section');
-          sec.hidden = buckets[k].length === 0;
+          // "Lidos/ouvidos" não fica mais exposto na estante: os livros
+          // terminados aparecem tocando no mês, em "Suas leituras"
+          sec.hidden = (k === 'done') ? true : buckets[k].length === 0;
           var count = sec.querySelector('.genre-count');
           if (count) count.textContent = countLabel(buckets[k].length);
         });
@@ -7665,6 +7738,7 @@
             // "Em breve", "Os mais lidos" e as fileiras temáticas ficam
             // fora da busca (duplicariam os cartões da casa): somem
             // enquanto busca, voltam ao limpar
+            if (sec.id === 'shelfDone') { sec.style.display = 'none'; return; }
             if (sec.id === 'shelfSoon' || sec.id === 'shelfMostRead' || sec.classList.contains('thematic-shelf')) { sec.style.display = words.length ? 'none' : ''; return; }
             var any = false;
             sec.querySelectorAll('.book-card').forEach(function (c) {
