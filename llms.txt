@@ -55,3 +55,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Psicologia dos Sonhos, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/psicologia-dos-sonhos.html): ler e ouvir grátis, completo em português, compilação de excertos de A Interpretação dos Sonhos para iniciantes, tradução de Livros Domínio Público sem fins comerciais.
 - [Bagatelas, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/bagatelas.html): ler e ouvir grátis, completo em português, 41 crônicas.
 - [Vida Vertiginosa, João do Rio](https://estante-aberta.github.io/Estante-Aberta/livro/vida-vertiginosa.html): ler e ouvir grátis, completo em português, 25 crônicas de 1911.
+- [Vidas Secas, Graciliano Ramos](https://estante-aberta.github.io/Estante-Aberta/livro/vidas-secas.html): ler e ouvir grátis, completo em português, 13 capítulos.

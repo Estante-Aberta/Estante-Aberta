@@ -1107,7 +1107,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance brasileiro</h2>
-              <span class="genre-count">10 livros</span>
+              <span class="genre-count">11 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o cortico aluísio azevedo a brazilian tenement">
@@ -1300,6 +1300,26 @@
                 <p class="book-prog" id="guProg"></p>
                 <p class="book-dl" id="guDl" hidden></p>
                 <button class="open-btn" id="guBtn" data-open-book="gupeva" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="vidas secas graciliano ramos sertão sertao nordeste seca fabiano baleia romance brasileiro">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/vidas-secas.svg" alt="Capa pintada de Vidas Secas, de Graciliano Ramos" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Vidas Secas</h2>
+                <p class="book-author">Graciliano Ramos · 1938</p>
+                <p class="book-credit">Texto de Graciliano Ramos (1938), em domínio público no Brasil desde 2024, a partir da primeira edição (Livraria José Olympio, 1938) no Projecto Adamastor, licença CC BY-SA 4.0, com crédito ao Projecto Adamastor · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Fabiano, sinhá Vitória, os dois meninos e a cachorra Baleia atravessam o sertão fugindo da seca, entre a fome, o trabalho duro e a esperança de uma vida menos apertada.</p>
+                <p class="book-meta" id="vsMeta">36 partes · 3 h 45 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Vidas Secas">
+                  <button type="button" data-set-lang="pt" data-book="vidas-secas" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="vidas-secas">Outros idiomas</button>
+                <div class="track"><div id="vsBar" style="width:0%"></div></div>
+                <p class="book-prog" id="vsProg"></p>
+                <p class="book-dl" id="vsDl" hidden></p>
+                <button class="open-btn" id="vsBtn" data-open-book="vidas-secas" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -3947,6 +3967,18 @@
           lede: 'Em 1911, João do Rio reuniu 25 crônicas sobre o Rio de Janeiro que entrava na modernidade: a era do automóvel, as visitas e o chá, o feminismo ativo, a jogatina, o jornalismo e até o dia de um homem em 1920, imaginado por ele. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 crônicas, em 77 partes.',
           endText: 'Fim do livro. Você leu e ouviu Vida Vertiginosa inteiro, até a última crônica.',
           cardPrefix: 'vv', shelfMeta: '77 partes · 7 h 32 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'vidas-secas': {
+          id: 'vidas-secas', parts: null, totalParts: 36, durMin: 225,
+          glossario: 'assets/livros/vidas-secas-glossario.js',
+          saveKey: 'vidas-secas-progress-v1', prefix: 'https://archive.org/download/vidas-secas-audiobook-pt-br/vidas-secas-parte-',
+          over: 'Ler ouvindo · Romance brasileiro de 1938 · Domínio público no Brasil',
+          title: 'Vidas Secas',
+          authorName: 'Graciliano Ramos', cover: 'assets/vidas-secas.svg',
+          byline: 'de <strong>Graciliano Ramos</strong>, texto de 1938, em domínio público no Brasil desde 2024, a partir da primeira edição (Livraria José Olympio, 1938) no Projecto Adamastor, licença CC BY-SA 4.0, com crédito ao Projecto Adamastor · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'Fabiano, sinhá Vitória, os dois meninos e a cachorra Baleia atravessam o sertão fugindo da seca, entre a fome, o trabalho duro, a injustiça e a esperança de uma vida menos apertada. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: os 13 capítulos, em 36 partes.',
+          endText: 'Fim do livro. Você leu e ouviu Vidas Secas inteiro, até o último capítulo.',
+          cardPrefix: 'vs', shelfMeta: '36 partes · 3 h 45 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6309,6 +6341,7 @@
         shelfProgress(BOOKS['psicologia-dos-sonhos'], 'ps');
         shelfProgress(BOOKS['bagatelas'], 'bg');
         shelfProgress(BOOKS['vida-vertiginosa'], 'vv');
+        shelfProgress(BOOKS['vidas-secas'], 'vs');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -7068,6 +7101,7 @@
           psicologiaNote: 'Ainda não temos narração no alemão, o idioma original, nem em inglês e espanhol.',
           bagatelasNote: 'Ainda não temos narração em inglês e espanhol.',
           vidaNote: 'Ainda não temos narração em inglês e espanhol.',
+          vidasNote: 'Ainda não temos narração em inglês e espanhol.',
           almasNote: 'Ainda não temos narração no russo, o idioma original, nem em inglês e espanhol.',
           noitesNote: 'Ainda não temos narração no russo, o idioma original.',
           genteNote: 'Ainda não temos narração no russo, o idioma original.',
@@ -7128,7 +7162,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote',
           'o-principe': 'principeNote', 'noites-brancas': 'noitesNote', 'gente-pobre': 'genteNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
