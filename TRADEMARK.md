@@ -27,7 +27,7 @@ Continuam permitidos:
 
 - Site: https://estante-aberta.github.io/Estante-Aberta/
 - Instagram: https://www.instagram.com/estanteaberta.classicos/
-- Kwai: https://www.kwai.com/@ltsfv774
+- Kwai: https://www.kwai.com/@classicos.estante
 - YouTube: https://youtube.com/@estante_abertaa
 - TikTok: https://www.tiktok.com/@estanteaberta
 - Código-fonte: https://github.com/estante-aberta/Estante-Aberta

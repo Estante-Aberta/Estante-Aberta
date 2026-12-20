@@ -4,7 +4,7 @@ Biblioteca gratuita de clássicos em domínio público para ler e ouvir ao mesmo
 
 - Site: https://estante-aberta.github.io/Estante-Aberta/
 - Instagram: [@estanteaberta.classicos](https://www.instagram.com/estanteaberta.classicos/)
-- Kwai: https://www.kwai.com/@ltsfv774
+- Kwai: https://www.kwai.com/@classicos.estante
 - YouTube: [@estante_abertaa](https://youtube.com/@estante_abertaa)
 - TikTok: [@estanteaberta](https://www.tiktok.com/@estanteaberta)
 
