@@ -1558,7 +1558,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Filosofia e política</h2>
-              <span class="genre-count">5 livros</span>
+              <span class="genre-count">6 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o príncipe principe nicolau maquiavel niccolo machiavelli il principe the prince el príncipe filosofia política poder">
@@ -1666,12 +1666,32 @@
                 <button class="open-btn" id="maBtn" data-open-book="meditacoes" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="a revolução dos bichos revolucao bichos george orwell animal farm fábula poder porcos napoleão">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/a-revolucao-dos-bichos.webp" alt="Capa pintada de A Revolução dos Bichos, de George Orwell" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>A Revolução dos Bichos</h2>
+                <p class="book-author">George Orwell · 1945</p>
+                <p class="book-credit">Texto em domínio público no Brasil, tradução de <a href="https://livrosdominiopublico.com.br/a-revolucao-dos-bichos/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/a-revolucao-dos-bichos)</a> · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Os animais tomam a fazenda para serem livres. Aos poucos, os porcos viram os novos donos. Uma fábula sobre poder que continua atual.</p>
+                <p class="book-meta" id="rbMeta">39 partes · 3 h 38 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de A Revolução dos Bichos">
+                  <button type="button" data-set-lang="pt" data-book="revolucao-dos-bichos" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="revolucao-dos-bichos">Outros idiomas</button>
+                <div class="track"><div id="rbBar" style="width:0%"></div></div>
+                <p class="book-prog" id="rbProg"></p>
+                <p class="book-dl" id="rbDl" hidden></p>
+                <button class="open-btn" id="rbBtn" data-open-book="revolucao-dos-bichos" type="button">Abrir o livro</button>
+              </div>
+            </article>
             </div>
           </section>
           <section class="genre thematic-shelf" id="shelfCriticaSocial">
             <div class="genre-head">
               <h2 class="genre-title">Crítica social</h2>
-              <span class="genre-count">6 livros</span>
+              <span class="genre-count">7 livros</span>
             </div>
             <p class="state-note">Livros que também olham para a sociedade e apontam o que está errado nela.</p>
             <div class="shelf-grid" id="gridCriticaSocial"></div>
@@ -1687,7 +1707,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">97 livros a caminho</span>
+              <span class="genre-count">95 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
@@ -1816,16 +1836,6 @@
                 <h3>As Regras do Método Sociológico</h3>
                 <p class="soon-author">Émile Durkheim</p>
                 <p class="soon-desc" hidden>Durkheim ensina a estudar a sociedade como ciência: tratar os fatos sociais como coisas e enxergar as forças que agem sobre cada pessoa.</p>
-                <p class="soon-hint">Ver sinopse</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Revolução dos Bichos">
-              <img class="cover" data-src="assets/a-revolucao-dos-bichos.webp" alt="Capa pintada de A Revolução dos Bichos, de George Orwell" loading="lazy" decoding="async" fetchpriority="low">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>A Revolução dos Bichos</h3>
-                <p class="soon-author">George Orwell</p>
-                <p class="soon-desc" hidden>Os animais tomam a fazenda para serem livres. Aos poucos, os porcos viram os novos donos. Uma fábula sobre poder que continua atual.</p>
                 <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
@@ -3657,6 +3667,19 @@
           lede: 'Alice segue um Coelho Branco de relógio no bolso, cai numa toca sem fim e entra num país onde crescer, encolher, tomar chá com o Chapeleiro Maluco e jogar cróquete com a Rainha de Copas são só o começo. É o clássico de Lewis Carroll de 1865, completo, com as 42 gravuras originais de John Tenniel no meio do texto: a narração pausa um instante em cada gravura para você olhar. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 33 partes, do poema de abertura ao depoimento de Alice.',
           endText: 'Fim do livro. Você leu e ouviu Alice no País das Maravilhas inteiro, até a última parte.',
           cardPrefix: 'al', shelfMeta: '33 partes · 2 h 56 min de narração', lang: 'pt', langs: ['pt']
+        }
+        ,
+        'revolucao-dos-bichos': {
+          id: 'revolucao-dos-bichos', parts: null, totalParts: 39, durMin: 218,
+          glossario: 'assets/livros/revolucao-dos-bichos-glossario.js',
+          saveKey: 'revolucao-dos-bichos-progress-v1', prefix: 'https://archive.org/download/a-revolucao-dos-bichos-audiobook-pt-br/revolucao-dos-bichos-parte-',
+          over: 'Ler ouvindo · Fábula política de 1945 · Domínio público',
+          title: 'A Revolução dos Bichos',
+          authorName: 'George Orwell', cover: 'assets/a-revolucao-dos-bichos.webp',
+          byline: 'de <strong>George Orwell</strong>, texto em domínio público no Brasil, tradução de <a href="https://livrosdominiopublico.com.br/a-revolucao-dos-bichos/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/a-revolucao-dos-bichos)</a> · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'Os animais da Granja do Solar se revoltam contra o dono e tentam construir uma fazenda livre e igual para todos. Aos poucos, o poder muda de mãos e as regras começam a mudar junto. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 39 partes, dos dez capítulos inteiros.',
+          endText: 'Fim do livro. Você leu e ouviu A Revolução dos Bichos inteiro, até o último capítulo.',
+          cardPrefix: 'rb', shelfMeta: '39 partes · 3 h 38 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6010,6 +6033,7 @@
         shelfProgress(BOOKS['manual-epicteto'], 'me');
         shelfProgress(BOOKS['meditacoes'], 'ma');
         shelfProgress(BOOKS['alice'], 'al');
+        shelfProgress(BOOKS['revolucao-dos-bichos'], 'rb');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -6131,7 +6155,7 @@
          livro, para a tela inicial não virar bagunça. A ordem é curada;
          com o seletor Ordenar ativo, vale o mesmo critério escolhido. */
       var THEMATIC_SHELVES = [
-        { grid: 'gridCriticaSocial', ids: ['esopo', 'alienista', 'policarpo', 'o-cortico', 'ursula', 'isaura'] },
+        { grid: 'gridCriticaSocial', ids: ['esopo', 'alienista', 'policarpo', 'o-cortico', 'ursula', 'isaura', 'revolucao-dos-bichos'] },
         { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto', 'meditacoes'] }
       ];
       function renderThematic(all) {
@@ -6761,6 +6785,7 @@
           trovasNote: 'Ainda não temos narração em inglês e espanhol.',
           epictetoNote: 'Ainda não temos narração em inglês e espanhol.',
           meditacoesNote: 'Ainda não temos narração em inglês e espanhol.',
+          revolucaoNote: 'Ainda não temos narração em inglês e espanhol.',
           aliceNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           genericNote: 'Ainda não temos narração em outros idiomas.'
@@ -6818,7 +6843,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote',
           'o-principe': 'principeNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];

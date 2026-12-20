@@ -46,3 +46,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Manual de Epicteto, Epicteto](https://estante-aberta.github.io/Estante-Aberta/livro/manual-epicteto.html): ler e ouvir grátis, completo em português.
 - [Meditações, Marco Aurélio](https://estante-aberta.github.io/Estante-Aberta/livro/meditacoes.html): ler e ouvir grátis, completo em português.
 - [Alice no País das Maravilhas — Lewis Carroll](https://estante-aberta.github.io/Estante-Aberta/livro/alice.html): ler e ouvir grátis, completo em português, com as gravuras originais de John Tenniel.
+- [A Revolução dos Bichos, George Orwell](https://estante-aberta.github.io/Estante-Aberta/livro/revolucao-dos-bichos.html): ler e ouvir grátis, completo em português.
