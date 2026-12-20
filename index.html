@@ -1458,7 +1458,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Romance gótico</h2>
-              <span class="genre-count">1 livro</span>
+              <span class="genre-count">2 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="frankenstein ou o prometeu moderno mary shelley">
@@ -1482,6 +1482,26 @@
                 <p class="book-prog" id="fkProg"></p>
                 <p class="book-dl" id="fkDl" hidden></p>
                 <button class="open-btn" id="fkBtn" data-open-book="frankenstein" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="o anjo do estranho edgar allan poe conto burlesco gótico gotico humor">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/o-anjo-do-estranho.svg" alt="Pintura de um cavalheiro assustado junto à lareira diante de um anjo estranho com corpo de barril de vinho e cabeça de funil" />
+              <div class="book-info">
+                <p class="book-status">Conto completo</p>
+                <h2>O Anjo do Estranho</h2>
+                <p class="book-author">Edgar Allan Poe · 1844</p>
+                <p class="book-credit">Original em domínio público, tradução brasileira de Adauto Lúcio Caetano Villela, <a href="https://doi.org/10.26512/belasinfieis.v10.n1.2021.32822" target="_blank" rel="noopener">Revista Belas Infiéis</a> (CC BY 4.0, crédito ao tradutor e à revista)</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Depois de um jantar pesado e muito vinho, um homem recebe a visita do Anjo do Estranho e passa a sofrer uma sequência de azares cada vez mais absurdos. Poe em modo cômico, rindo do acaso.</p>
+                <p class="book-meta" id="poeMeta">5 partes · 27 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de O Anjo do Estranho">
+                  <button type="button" data-set-lang="pt" data-book="anjo-do-estranho" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="anjo-do-estranho">Outros idiomas</button>
+                <div class="track"><div id="poeBar" style="width:0%"></div></div>
+                <p class="book-prog" id="poeProg"></p>
+                <p class="book-dl" id="poeDl" hidden></p>
+                <button class="open-btn" id="poeBtn" data-open-book="anjo-do-estranho" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -3680,6 +3700,19 @@
           lede: 'Os animais da Granja do Solar se revoltam contra o dono e tentam construir uma fazenda livre e igual para todos. Aos poucos, o poder muda de mãos e as regras começam a mudar junto. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 39 partes, dos dez capítulos inteiros.',
           endText: 'Fim do livro. Você leu e ouviu A Revolução dos Bichos inteiro, até o último capítulo.',
           cardPrefix: 'rb', shelfMeta: '39 partes · 3 h 38 min de narração', lang: 'pt', langs: ['pt']
+        }
+        ,
+        'anjo-do-estranho': {
+          id: 'anjo-do-estranho', parts: null, totalParts: 5, durMin: 27,
+          glossario: 'assets/livros/anjo-do-estranho-glossario.js',
+          saveKey: 'anjo-do-estranho-progress-v1', prefix: 'https://archive.org/download/o-anjo-do-estranho-audiobook-pt-br/anjo-do-estranho-parte-',
+          over: 'Ler ouvindo · Conto burlesco de 1844 · Domínio público',
+          title: 'O Anjo do Estranho',
+          authorName: 'Edgar Allan Poe', cover: 'assets/o-anjo-do-estranho.svg',
+          byline: 'de <strong>Edgar Allan Poe</strong>, original em domínio público, tradução brasileira de Adauto Lúcio Caetano Villela, <a href="https://doi.org/10.26512/belasinfieis.v10.n1.2021.32822" target="_blank" rel="noopener">Revista Belas Infiéis</a> (CC BY 4.0, crédito ao tradutor e à revista) · narração gerada por IA',
+          lede: 'Depois de um jantar pesado, muito vinho e um jornal que ele jura ser mentira, o narrador recebe a visita do Anjo do Estranho, uma criatura esquisita que fala com sotaque alemão. A partir daí, cada azar puxa outro maior, numa sequência absurda e engraçada. É Poe em modo cômico, rindo de quem não acredita no acaso. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O conto está <strong>completo</strong>: as 5 partes, do jantar de novembro ao desfecho.',
+          endText: 'Fim do conto. Você leu e ouviu O Anjo do Estranho inteiro.',
+          cardPrefix: 'poe', shelfMeta: '5 partes · 27 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6034,6 +6067,7 @@
         shelfProgress(BOOKS['meditacoes'], 'ma');
         shelfProgress(BOOKS['alice'], 'al');
         shelfProgress(BOOKS['revolucao-dos-bichos'], 'rb');
+        shelfProgress(BOOKS['anjo-do-estranho'], 'poe');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -6786,6 +6820,7 @@
           epictetoNote: 'Ainda não temos narração em inglês e espanhol.',
           meditacoesNote: 'Ainda não temos narração em inglês e espanhol.',
           revolucaoNote: 'Ainda não temos narração em inglês e espanhol.',
+          poeNote: 'Ainda não temos narração em inglês e espanhol.',
           aliceNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           genericNote: 'Ainda não temos narração em outros idiomas.'
@@ -6843,7 +6878,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote',
           'o-principe': 'principeNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
