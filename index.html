@@ -969,6 +969,13 @@
       .shelf-search input::placeholder { color: var(--ink-soft); }
       .search-empty { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); margin: 4px 0 30px; }
       .search-empty[hidden] { display: none; }
+      .search-empty .req-cta { margin-top: 12px; }
+      /* Na busca, o Em breve que combina aparece sinalizado no card */
+      #shelfSoon.searching .soon-info::after {
+        content: "Em breve"; align-self: flex-start; margin-top: 5px;
+        font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        background: var(--hl); color: var(--hl-ink); border-radius: 99px; padding: 2px 7px;
+      }
 
       /* ---- Marcadores e anotações (leitor) ---- */
       .marks-panel { border-bottom: 1px solid var(--line); background: var(--bg-raise); }
@@ -1158,7 +1165,10 @@
       </header>
       <main class="shelf-main">
         <div class="wrap">
-          <p class="search-empty" id="searchEmpty" hidden>Nenhum livro encontrado com essa busca. Tente o título ou o nome do autor.</p>
+          <div class="search-empty" id="searchEmpty" hidden>
+            <p style="margin:0">Nenhum livro encontrado com essa busca. Quer pedir esse livro para a estante?</p>
+            <button class="req-cta" id="searchReqBtn" type="button" aria-haspopup="dialog">+ Pedir um livro</button>
+          </div>
           <div class="undo-toast" id="undoToast" hidden role="status" aria-live="polite"><span id="undoToastText"></span><button id="undoToastBtn" type="button">Desfazer</button></div>
           <section class="genre state-shelf" id="shelfDoing" hidden>
             <div class="genre-head">
@@ -7719,6 +7729,9 @@
         function normTxt(s) {
           return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         }
+        var soonSec = document.getElementById('shelfSoon');
+        var soonHome = soonSec ? soonSec.parentNode : null;
+        var soonNext = soonSec ? soonSec.nextSibling : null;
         function applySearch() {
           var words = normTxt(input.value.trim()).split(/\s+/).filter(Boolean);
           var anyVisible = false;
@@ -7728,20 +7741,49 @@
             card.style.display = show ? '' : 'none';
             if (show) anyVisible = true;
           });
+          // Em breve entra na busca por título e autor: quem procura um
+          // livro que já está a caminho vê a capa e o título sinalizados
+          // como "Em breve", em vez de pedir o que já vai subir.
+          var anySoon = false;
+          if (soonSec) {
+            soonSec.querySelectorAll('.soon-card').forEach(function (card) {
+              var t = card.querySelector('h3');
+              var a = card.querySelector('.soon-author');
+              var hay = normTxt((t ? t.textContent : '') + ' ' + (a ? a.textContent : ''));
+              var show = !words.length || words.every(function (w) { return hay.indexOf(w) >= 0; });
+              card.style.display = show ? '' : 'none';
+              if (show && words.length) anySoon = true;
+            });
+            soonSec.classList.toggle('searching', words.length > 0);
+            if (words.length && emptyMsg && emptyMsg.parentNode) {
+              // logo abaixo da busca, não lá no fim da estante
+              emptyMsg.parentNode.insertBefore(soonSec, emptyMsg.nextSibling);
+            } else if (soonHome) {
+              soonHome.insertBefore(soonSec, soonNext);
+            }
+          }
           document.querySelectorAll('section.genre').forEach(function (sec) {
-            // "Em breve", "Os mais lidos" e as fileiras temáticas ficam
-            // fora da busca (duplicariam os cartões da casa): somem
-            // enquanto busca, voltam ao limpar
+            // "Os mais lidos" e as fileiras temáticas ficam fora da busca
+            // (duplicariam os cartões da casa): somem enquanto busca,
+            // voltam ao limpar. O Em breve fica, filtrado acima.
             if (sec.id === 'shelfDone') { sec.style.display = 'none'; return; }
-            if (sec.id === 'shelfSoon' || sec.id === 'shelfMostRead' || sec.classList.contains('thematic-shelf')) { sec.style.display = words.length ? 'none' : ''; return; }
+            if (sec.id === 'shelfSoon') { sec.style.display = (!words.length || anySoon) ? '' : 'none'; return; }
+            if (sec.id === 'shelfMostRead' || sec.classList.contains('thematic-shelf')) { sec.style.display = words.length ? 'none' : ''; return; }
             var any = false;
             sec.querySelectorAll('.book-card').forEach(function (c) {
               if (c.style.display !== 'none') any = true;
             });
             sec.style.display = any ? '' : 'none';
           });
-          if (emptyMsg) emptyMsg.hidden = anyVisible || words.length === 0;
+          if (emptyMsg) emptyMsg.hidden = anyVisible || anySoon || words.length === 0;
         }
+        var searchReqBtn = document.getElementById('searchReqBtn');
+        if (searchReqBtn) searchReqBtn.addEventListener('click', function () {
+          var cta = document.getElementById('reqCta');
+          if (cta) cta.click();
+          var form = document.getElementById('reqForm');
+          if (form && form.titulo && !form.titulo.value) form.titulo.value = input.value.trim();
+        });
         if (input) {
           input.addEventListener('input', applySearch);
           input.addEventListener('keydown', function (e) {
