@@ -59,3 +59,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Crisálidas, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/crisalidas.html): ler e ouvir grátis, completo em português, 29 poemas da edição de 1864.
 - [Ocidentais, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/ocidentais.html): ler e ouvir grátis, completo em português, 27 poemas.
 - [A escrava, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/a-escrava.html): ler e ouvir grátis, conto abolicionista completo em português, de 1887.
+- [Clara dos Anjos, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/clara-dos-anjos.html): ler e ouvir grátis, romance completo em português, folhetins de 1923–1924.
