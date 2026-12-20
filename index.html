@@ -969,7 +969,6 @@
       .shelf-search input::placeholder { color: var(--ink-soft); }
       .search-empty { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); margin: 4px 0 30px; }
       .search-empty[hidden] { display: none; }
-      .search-empty .req-cta { margin-top: 12px; }
       /* Na busca, o Em breve que combina aparece sinalizado no card */
       #shelfSoon.searching .soon-info::after {
         content: "Em breve"; align-self: flex-start; margin-top: 5px;
@@ -1166,8 +1165,7 @@
       <main class="shelf-main">
         <div class="wrap">
           <div class="search-empty" id="searchEmpty" hidden>
-            <p style="margin:0">Nenhum livro encontrado com essa busca. Quer pedir esse livro para a estante?</p>
-            <button class="req-cta" id="searchReqBtn" type="button" aria-haspopup="dialog">+ Pedir um livro</button>
+            <p style="margin:0">Nenhum livro encontrado com essa busca.</p>
           </div>
           <div class="undo-toast" id="undoToast" hidden role="status" aria-live="polite"><span id="undoToastText"></span><button id="undoToastBtn" type="button">Desfazer</button></div>
           <section class="genre state-shelf" id="shelfDoing" hidden>
@@ -7795,7 +7793,7 @@
           });
           // Em breve entra na busca por título e autor: quem procura um
           // livro que já está a caminho vê a capa e o título sinalizados
-          // como "Em breve", em vez de pedir o que já vai subir.
+          // como "Em breve".
           var anySoon = false;
           if (soonSec) {
             soonSec.querySelectorAll('.soon-card').forEach(function (card) {
@@ -7829,13 +7827,6 @@
           });
           if (emptyMsg) emptyMsg.hidden = anyVisible || anySoon || words.length === 0;
         }
-        var searchReqBtn = document.getElementById('searchReqBtn');
-        if (searchReqBtn) searchReqBtn.addEventListener('click', function () {
-          var cta = document.getElementById('reqCta');
-          if (cta) cta.click();
-          var form = document.getElementById('reqForm');
-          if (form && form.titulo && !form.titulo.value) form.titulo.value = input.value.trim();
-        });
         if (input) {
           input.addEventListener('input', applySearch);
           input.addEventListener('keydown', function (e) {
