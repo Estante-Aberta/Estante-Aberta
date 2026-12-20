@@ -1879,6 +1879,26 @@
                 <button class="open-btn" id="saciBtn" data-open-book="o-saci" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="a terra dos meninos pelados graciliano ramos raimundo infantil diferenca tatipirun">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/a-terra-dos-meninos-pelados.webp" alt="Capa pintada de A Terra dos Meninos Pelados, de Graciliano Ramos" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>A Terra dos Meninos Pelados</h2>
+                <p class="book-author">Graciliano Ramos · 1939</p>
+                <p class="book-credit">Texto de Graciliano Ramos (escrito em 1937, publicado em livro em 1939 pela Livraria do Globo), em domínio público no Brasil desde 2024, conferido com o exemplar do <a href="https://archive.org/details/graciliano-ramos-a-terra-dos-meninos-pelados" target="_blank" rel="noopener">Internet Archive (archive.org/details/graciliano-ramos-a-terra-dos-meninos-pelados)</a> · ortografia atualizada pela Estante Aberta. As ilustrações originais de 1939 não entraram, porque os direitos delas não estão comprovados.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Raimundo, menino de um olho só, viaja para uma terra onde ninguém estranha quem é diferente.</p>
+                <p class="book-meta" id="tmpMeta">8 partes · 49 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de A Terra dos Meninos Pelados">
+                  <button type="button" data-set-lang="pt" data-book="terra-meninos-pelados" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="terra-meninos-pelados">Outros idiomas</button>
+                <div class="track"><div id="tmpBar" style="width:0%"></div></div>
+                <p class="book-prog" id="tmpProg"></p>
+                <p class="book-dl" id="tmpDl" hidden></p>
+                <button class="open-btn" id="tmpBtn" data-open-book="terra-meninos-pelados" type="button">Abrir o livro</button>
+              </div>
+            </article>
             </div>
           </section>
           <section class="genre">
@@ -2078,7 +2098,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">88 livros a caminho</span>
+              <span class="genre-count">87 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
@@ -2362,14 +2382,6 @@
                 <p class="soon-author">Monteiro Lobato</p>
                 <p class="soon-desc" hidden>Os personagens dos contos de fadas vêm morar no sítio e a fantasia vira vizinha.</p>
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Terra dos Meninos Pelados">
-              <img class="cover" data-src="assets/a-terra-dos-meninos-pelados.webp" alt="Capa pintada de A Terra dos Meninos Pelados, de Graciliano Ramos" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>A Terra dos Meninos Pelados</h3>
-                <p class="soon-author">Graciliano Ramos</p>
-                <p class="soon-desc" hidden>Raimundo, menino de um olho só, viaja para uma terra onde ninguém estranha quem é diferente.</p>
               </div>
             </article>
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Reforma da Natureza">
@@ -4070,6 +4082,18 @@
           lede: 'Clara, jovem negra do subúrbio carioca, é seduzida por Cassi Jones, rapaz branco e rico, e descobre na pele o racismo e o abandono que Lima Barreto denunciou a vida inteira. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: os 11 capítulos, em 66 partes.',
           endText: 'Fim do livro. Você leu e ouviu Clara dos Anjos inteiro, até a última parte.',
           cardPrefix: 'cla', shelfMeta: '66 partes · 6 h 16 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'terra-meninos-pelados': {
+          id: 'terra-meninos-pelados', parts: null, totalParts: 8, durMin: 49,
+          glossario: 'assets/livros/terra-meninos-pelados-glossario.js',
+          saveKey: 'terra-meninos-pelados-progress-v1', prefix: 'https://archive.org/download/terra-meninos-pelados-audiobook-pt-br/terra-meninos-pelados-parte-',
+          over: 'Ler ouvindo · Infantil e juvenil · Domínio público',
+          title: 'A Terra dos Meninos Pelados',
+          authorName: 'Graciliano Ramos', cover: 'assets/a-terra-dos-meninos-pelados.webp',
+          byline: 'de <strong>Graciliano Ramos</strong>, escrito em 1937 e publicado em livro em 1939 pela Livraria do Globo, em domínio público no Brasil desde 2024, conferido com o exemplar do <a href="https://archive.org/details/graciliano-ramos-a-terra-dos-meninos-pelados" target="_blank" rel="noopener">Internet Archive (archive.org/details/graciliano-ramos-a-terra-dos-meninos-pelados)</a> · ortografia atualizada pela Estante Aberta · narração gerada por IA. As ilustrações originais de 1939 não entraram, porque os direitos delas não estão comprovados.',
+          lede: 'Raimundo, menino de um olho só e alvo de caçoada na rua, viaja para Tatipirun, a terra dos meninos pelados, onde ninguém estranha quem é diferente. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: os 23 capítulos, em 8 partes.',
+          endText: 'Fim do livro. Você leu e ouviu A Terra dos Meninos Pelados inteiro, até o último capítulo.',
+          cardPrefix: 'tmp', shelfMeta: '8 partes · 49 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6546,6 +6570,7 @@
         shelfProgress(BOOKS['ocidentais'], 'oc');
         shelfProgress(BOOKS['a-escrava'], 'esc');
         shelfProgress(BOOKS['clara-dos-anjos'], 'cla');
+        shelfProgress(BOOKS['terra-meninos-pelados'], 'tmp');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -7388,6 +7413,7 @@
           ocidentaisNote: 'Ainda não há narração em inglês e espanhol.',
           escravaNote: 'Ainda não há narração em inglês e espanhol.',
           claraNote: 'Ainda não há narração em inglês e espanhol.',
+          terraNote: 'Ainda não há narração em inglês e espanhol.',
           almasNote: 'Ainda não há narração no russo, o idioma original, nem em inglês e espanhol.',
           noitesNote: 'Ainda não há narração no russo, o idioma original.',
           genteNote: 'Ainda não há narração no russo, o idioma original.',
@@ -7448,7 +7474,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote', 'clara-dos-anjos': 'claraNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote', 'clara-dos-anjos': 'claraNote', 'terra-meninos-pelados': 'terraNote',
           'o-principe': 'principeNote', 'noites-brancas': 'noitesNote', 'gente-pobre': 'genteNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
