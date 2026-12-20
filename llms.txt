@@ -62,3 +62,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Clara dos Anjos, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/clara-dos-anjos.html): ler e ouvir grátis, romance completo em português, folhetins de 1923–1924.
 - [A Terra dos Meninos Pelados, Graciliano Ramos](https://estante-aberta.github.io/Estante-Aberta/livro/a-terra-dos-meninos-pelados.html): ler e ouvir grátis, novela infantil completa em português, de 1939.
 - [Cantos à beira-mar, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/cantos-a-beira-mar.html): ler e ouvir grátis, poemas completos em português, de 1871.
+- [A Menina do Narizinho Arrebitado, Monteiro Lobato](https://estante-aberta.github.io/Estante-Aberta/livro/a-menina-do-narizinho-arrebitado.html): ler e ouvir grátis, livro infantil completo em português, de 1920, com os 53 desenhos originais de Voltolino.

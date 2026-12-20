@@ -1917,7 +1917,27 @@
                 <button class="open-btn" id="tmpBtn" data-open-book="terra-meninos-pelados" type="button">Abrir o livro</button>
               </div>
             </article>
-            </div>
+                        <article class="book-card" data-search="a menina do narizinho arrebitado monteiro lobato emilia sitio picapau amarelo infantil voltolino">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/a-menina-do-narizinho-arrebitado.webp" alt="Capa pintada do livro A Menina do Narizinho Arrebitado, de Monteiro Lobato" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>A Menina do Narizinho Arrebitado</h2>
+                <p class="book-author">Monteiro Lobato · 1920</p>
+                <p class="book-credit">Texto de Monteiro Lobato (1920), em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/A_Menina_do_Narizinho_Arrebitado" target="_blank" rel="noopener">Wikisource</a> da primeira edição · desenhos de Voltolino (João Paulo Lemmo Lemmi, 1884-1926), em domínio público · ortografia atualizada pela Estante Aberta. Esta edição traz os 53 desenhos originais de Voltolino, de 1920, no livro todo. Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>O livro que deu origem ao Sítio do Picapau Amarelo: Narizinho, Emília e o reino das águas claras.</p>
+                <p class="book-meta" id="meninaMeta">9 partes · 53 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de A Menina do Narizinho Arrebitado">
+                  <button type="button" data-set-lang="pt" data-book="menina-narizinho" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="menina-narizinho">Outros idiomas</button>
+                <div class="track"><div id="meninaBar" style="width:0%"></div></div>
+                <p class="book-prog" id="meninaProg"></p>
+                <p class="book-dl" id="meninaDl" hidden></p>
+                <button class="open-btn" id="meninaBtn" data-open-book="menina-narizinho" type="button">Abrir o livro</button>
+              </div>
+            </article>
+</div>
           </section>
           <section class="genre">
             <div class="genre-head">
@@ -2116,7 +2136,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">86 livros a caminho</span>
+              <span class="genre-count">85 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
@@ -2311,15 +2331,6 @@
                 <h3>Era uma Vez...</h3>
                 <p class="soon-author">Júlia Lopes de Almeida</p>
                 <p class="soon-desc" hidden>Contos de fadas e histórias encantadas contadas com a voz de quem inventou a literatura infantil brasileira.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Menina do Narizinho Arrebitado">
-              <img class="cover" data-src="assets/a-menina-do-narizinho-arrebitado.webp" alt="Capa pintada do livro A Menina do Narizinho Arrebitado, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>A Menina do Narizinho Arrebitado</h3>
-                <p class="soon-author">Monteiro Lobato</p>
-                <p class="soon-desc" hidden>O livro que deu origem ao Sítio do Picapau Amarelo: Narizinho, Emília e o reino das águas claras.</p>
-                <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Reinações de Narizinho">
@@ -3461,6 +3472,19 @@
         return gridDrawing(ALICE_GRADES, rec[0], rec[1],
           'Gravura original de John Tenniel (1865): ' + rec[2], 44);
       }
+
+      // Desenhos originais de Voltolino (1920, dominio publico) de
+      // A Menina do Narizinho Arrebitado: os 53 desenhos do livro todo
+      // em 4 grades 4x4 leves no archive.org, na posicao original.
+      // Pausas medidas desenho a desenho no silencio depois do
+      // paragrafo da cena, antes da frase seguinte (20/12/2026).
+      var MENINA_GRADES = ['https://archive.org/download/menina-narizinho-desenhos-voltolino-estante-aberta/menina-grade-1.jpg', 'https://archive.org/download/menina-narizinho-desenhos-voltolino-estante-aberta/menina-grade-2.jpg', 'https://archive.org/download/menina-narizinho-desenhos-voltolino-estante-aberta/menina-grade-3.jpg', 'https://archive.org/download/menina-narizinho-desenhos-voltolino-estante-aberta/menina-grade-4.jpg'];
+      var MENINA_DESENHOS = {"1:-1": [[0, 0, "vinheta de abertura com a avó, Narizinho e tia Anastácia junto ao título do livro"]], "1:2": [[0, 1, "a boneca Emília de pano, de vestido vermelho, encostada na parede"]], "1:6": [[0, 2, "o Príncipe Escamado e um besouro sobre o rosto de Narizinho adormecida"]], "1:10": [[0, 3, "o príncipe e o besouro junto à cama de Narizinho"]], "1:15": [[0, 4, "o príncipe de espada na mão diante do sapo mestre Agarra"]], "2:1": [[0, 5, "o besouro cutucando o nariz de Narizinho com uma varinha"]], "2:8": [[0, 6, "o príncipe caído e o besouro de guarda-chuva fugindo do sapo"]], "2:20": [[0, 7, "o Príncipe Escamado de cartola e casaca diante de mestre Agarra"]], "2:23": [[0, 8, "mestre Agarra, o sapo, deitado de costas com uma lança"]], "2:27": [[0, 9, "Narizinho e o príncipe diante da rã dona do palácio"]], "3:5": [[0, 10, "a guarda de grilos perfilada diante do trono do príncipe"]], "3:10": [[0, 11, "a carruagem do príncipe puxada por peixinhos"]], "3:22": [[0, 12, "os doentes do reino nas camas da enfermaria"]], "3:28": [[0, 13, "Frei Louva-a-Deus com o cálice, o mosquito coroinha e Narizinho chorando"]], "4:0": [[0, 14, "as irmãs enfermeiras cuidando do pai-barata moribundo na cama"]], "4:3": [[0, 15, "a rã assassina pendurada pelo pescoço no galho do espinheiro"]], "4:8": [[1, 0, "Narizinho recebida pelo grilo mordomo no palácio real"]], "4:9": [[1, 1, "o jantar no palácio, Narizinho entre o príncipe e os criados grilos"]], "4:12": [[1, 2, "o bobo da corte Carlito Pirolito fazendo micagens para Narizinho"]], "4:17": [[1, 3, "as formigas mucamas mostrando o vestido de baile a Narizinho"]], "5:1": [[1, 4, "Dona Aranha vestindo Narizinho para o baile"]], "5:5": [[1, 5, "Narizinho diante do espelho que abre a boca de espanto, com Dona Aranha"]], "5:12": [[1, 6, "Narizinho entrando no salão do baile pelo braço do príncipe"]], "5:13": [[1, 7, "o grilinho verde de cartola e casaca rosa"], [1, 8, "a barata invejosa de mantilha"]], "5:15": [[1, 9, "três damas da corte: a abelha, a baratinha de mantilha e a mãe-d'água"], [1, 10, "o rato de casaca e a borboleta de touca de gaze"], [1, 11, "o camarão de colete e o caranguejo de sapatos de fivela"]], "5:16": [[1, 12, "o cágado de cartola, o caramujo e o marisco de casca aberta"]], "5:17": [[1, 13, "a orquestra do baile regida pelo sabiá-do-campo"]], "5:18": [[1, 14, "o príncipe convidando Narizinho, sentada no trono, para a valsa"]], "5:19": [[1, 15, "o cágado e o caramujo conversando durante a valsa"]], "6:0": [[2, 0, "o caranguejo dançando polka com a tatorana vermelha"]], "6:2": [[2, 1, "as três bailarinas libelinhas dançando no salão"]], "6:9": [[2, 2, "o Escorpião Negro assomando à porta e Narizinho apavorada"]], "6:11": [[2, 3, "o príncipe duelando de espada com o Escorpião Negro"]], "6:15": [[2, 4, "Emília furando os olhos do Escorpião com o espeto"]], "7:-1": [[2, 5, "o Escorpião preso no cárcere de pedra, guardado pelo grilo"]], "7:4": [[2, 6, "o príncipe a cavalo num cavalo-marinho, com peixes ao redor"], [2, 7, "Narizinho passeando no jardim com Dona Aranha"]], "7:7": [[2, 8, "mestre Agarra gemendo com a barriga cheia de pedrinhas diante de Narizinho"]], "7:13": [[2, 9, "o príncipe se curvando diante de Narizinho no jardim"]], "7:22": [[2, 10, "o doutor Caramujo examinando o sapo empanturrado"]], "8:0": [[2, 11, "o doutor Caramujo costurando a barriga de mestre Agarra"]], "8:4": [[2, 12, "a festa veneziana: Narizinho e o príncipe na gôndola de madrepérola"]], "8:13": [[2, 13, "Narizinho e o príncipe voando no aerogrilo, perto das nuvens"]], "8:15": [[2, 14, "mestre Agarra subindo à janela de Narizinho à noite"]], "8:19": [[2, 15, "mestre Agarra acordando Narizinho desmaiada com borrifos de água"]], "9:0": [[3, 0, "Narizinho avisando o príncipe, de camisola, no quarto dele"]], "9:3": [[3, 1, "os três grilos traidores caindo na gaiola de alçapão"]], "9:5": [[3, 2, "o príncipe e o grilo mensageiro de motocicleta"]], "9:9": [[3, 3, "o príncipe varando o capitão da guarda com a espada"]], "9:20": [[3, 4, "Narizinho acordando na relva, com a tia velha chamando da porteira"]]};
+      var MENINA_PAUSA_TEMPOS = {"1:-1": 4.48, "1:2": 89.42, "1:6": 228.47, "1:10": 321.79, "1:15": 385.75, "2:1": 26.75, "2:8": 88.94, "2:20": 198.35, "2:23": 242.21, "2:27": 350.07, "3:5": 55.88, "3:10": 114.23, "3:22": 236.67, "3:28": 343.93, "4:0": 40.94, "4:3": 62.89, "4:8": 142.07, "4:9": 181.18, "4:12": 248.77, "4:17": 340.71, "5:1": 35.13, "5:5": 68.63, "5:12": 152.71, "5:13": 154.45, "5:15": 202.43, "5:16": 260.95, "5:17": 290.81, "5:18": 325.99, "5:19": 330.97, "6:0": 14.27, "6:2": 90.33, "6:9": 165.93, "6:11": 198.46, "6:15": 275.75, "7:-1": 0.4, "7:4": 94.05, "7:7": 176.89, "7:13": 230.29, "7:22": 320.53, "8:0": 67.93, "8:4": 118.01, "8:13": 250.83, "8:15": 259.82, "8:19": 350.57, "9:0": 21.73, "9:3": 53.91, "9:5": 97.31, "9:9": 192.29, "9:20": 342.59};
+      function meninaDrawing(rec) {
+        return gridDrawing(MENINA_GRADES, rec[0], rec[1],
+          'Desenho original de Voltolino (1920): ' + rec[2], 44);
+      }
       var BOOKS = {
         'o-cortico': {
           id: 'o-cortico', parts: null, totalParts: 113, durMin: 586,
@@ -4125,6 +4149,18 @@
           lede: 'Os poemas de Maria Firmina diante do mar do Maranhão: saudade, fé, natureza e o desejo de liberdade em versos do século XIX. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: a dedicatória e os 56 poemas, em 22 partes.',
           endText: 'Fim do livro. Você leu e ouviu Cantos à beira-mar inteiro, até o último poema.',
           cardPrefix: 'cantos', shelfMeta: '22 partes · 2 h 19 min de narração', lang: 'pt', langs: ['pt']
+        }        ,
+        'menina-narizinho': {
+          id: 'menina-narizinho', parts: null, totalParts: 9, durMin: 53,
+          glossario: 'assets/livros/menina-narizinho-glossario.js',
+          saveKey: 'menina-narizinho-progress-v1', prefix: 'https://archive.org/download/menina-narizinho-audiobook-pt-br/menina-narizinho-parte-',
+          over: 'Ler ouvindo · Infantil e juvenil · Domínio público',
+          title: 'A Menina do Narizinho Arrebitado',
+          authorName: 'Monteiro Lobato', cover: 'assets/a-menina-do-narizinho-arrebitado.webp',
+          byline: 'de <strong>Monteiro Lobato</strong>, primeira edição de 1920, em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/A_Menina_do_Narizinho_Arrebitado" target="_blank" rel="noopener">Wikisource</a> · desenhos de Voltolino (João Paulo Lemmo Lemmi, 1884-1926), em domínio público · ortografia atualizada pela Estante Aberta · narração gerada por IA. Esta edição traz os 53 desenhos originais de Voltolino, de 1920, no livro todo. Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.',
+          lede: 'O livro que deu origem ao Sítio do Picapau Amarelo: Narizinho cochila à beira do ribeirão e acorda no reino das águas claras, entre o Príncipe Escamado, a boneca Emília e uma corte inteira de bichinhos. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: os 7 capítulos, em 9 partes, com os 53 desenhos originais de Voltolino.',
+          endText: 'Fim do livro. Você leu e ouviu A Menina do Narizinho Arrebitado inteiro, até o último capítulo.',
+          cardPrefix: 'menina', shelfMeta: '9 partes · 53 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -5468,6 +5504,13 @@
           textEl.appendChild(h);
           flat.push({ el: hs, start: 0, w: p.header.length + 14, text: p.header });
         }
+        if (BOOK.id === 'menina-narizinho' && (BOOK.lang || 'pt') === 'pt') {
+          (MENINA_DESENHOS[p.n + ':-1'] || []).forEach(function (meRec) {
+            var meFig0 = meninaDrawing(meRec);
+            textEl.appendChild(meFig0);
+            ppPauses.push({ fig: meFig0, nextIdx: flat.length, state: 'armed', pauseAt: MENINA_PAUSA_TEMPOS[p.n + ':-1'] });
+          });
+        }
         var base = flat.length ? flat[0].w : 0;
         var acc = base;
         p.paras.forEach(function (para, paraIdx) {
@@ -5517,6 +5560,13 @@
               textEl.appendChild(alFig);
               ppPauses.push({ fig: alFig, nextIdx: flat.length, state: 'armed', pauseAt: ALICE_PAUSA_TEMPOS[p.n + ':' + paraIdx] });
             }
+          }
+          if (BOOK.id === 'menina-narizinho' && (BOOK.lang || 'pt') === 'pt') {
+            (MENINA_DESENHOS[p.n + ':' + paraIdx] || []).forEach(function (meRec) {
+              var meFig = meninaDrawing(meRec);
+              textEl.appendChild(meFig);
+              ppPauses.push({ fig: meFig, nextIdx: flat.length, state: 'armed', pauseAt: MENINA_PAUSA_TEMPOS[p.n + ':' + paraIdx] });
+            });
           }
         });
         flat.total = acc;
@@ -5730,7 +5780,7 @@
       }
       function maybePpDrawingPause() {
         if (ppPauseActive || audio.paused || audio.ended || seeking) return false;
-        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo' && BOOK.id !== 'alice') || (BOOK.lang || 'pt') !== 'pt') return false;
+        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo' && BOOK.id !== 'alice' && BOOK.id !== 'menina-narizinho') || (BOOK.lang || 'pt') !== 'pt') return false;
         if (currentView !== 'reader' || readerMode !== 'both' || readOnly || !follow) return false;
         if (document.visibilityState !== 'visible') return false;
         var t = audio.currentTime || 0;
@@ -6613,6 +6663,7 @@
         shelfProgress(BOOKS['clara-dos-anjos'], 'cla');
         shelfProgress(BOOKS['terra-meninos-pelados'], 'tmp');
         shelfProgress(BOOKS['cantos-beira-mar'], 'cantos');
+        shelfProgress(BOOKS['menina-narizinho'], 'menina');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -7458,6 +7509,7 @@
           claraNote: 'Ainda não há narração em inglês e espanhol.',
           terraNote: 'Ainda não há narração em inglês e espanhol.',
           cantosNote: 'Ainda não há narração em inglês e espanhol.',
+          meninaNote: 'Ainda não há narração em inglês e espanhol.',
           almasNote: 'Ainda não há narração no russo, o idioma original, nem em inglês e espanhol.',
           noitesNote: 'Ainda não há narração no russo, o idioma original.',
           genteNote: 'Ainda não há narração no russo, o idioma original.',
@@ -7518,7 +7570,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote', 'clara-dos-anjos': 'claraNote', 'terra-meninos-pelados': 'terraNote', 'cantos-beira-mar': 'cantosNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote', 'vidas-secas': 'vidasNote', 'crisalidas': 'crisalidasNote', 'ocidentais': 'ocidentaisNote', 'a-escrava': 'escravaNote', 'clara-dos-anjos': 'claraNote', 'terra-meninos-pelados': 'terraNote', 'cantos-beira-mar': 'cantosNote', 'menina-narizinho': 'meninaNote',
           'o-principe': 'principeNote', 'noites-brancas': 'noitesNote', 'gente-pobre': 'genteNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
