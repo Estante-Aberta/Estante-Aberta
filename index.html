@@ -14,14 +14,14 @@
         }
       } catch (e) {}
     </script>
-    <link rel="icon" type="image/svg+xml" href="assets/icon-avatar-192.svg?v=136" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon-avatar-192.svg?v=137" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <meta name="theme-color" content="#1e5c43" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Sua Estante" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg?v=136" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.svg?v=137" />
         <meta name="description" content="Clássicos em domínio público para ler e ouvir de graça, sem conta. Um livro novo toda semana." />
     <meta property="og:title" content="Estante Aberta: clássicos para ler e ouvir" />
     <meta property="og:description" content="Clássicos em domínio público para ler e ouvir de graça, sem conta. Um livro novo toda semana." />
@@ -448,11 +448,6 @@
       /* Modo só ler: sem o player fixo, a página ganha o espaço dele */
       body.read-only { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       .shelf-head { padding: 38px 0 6px; }
-      .shelf-logo {
-        display: block; width: 96px; height: 96px; object-fit: cover;
-        border-radius: 24px; border: 1px solid var(--line);
-        background: #ffffff; margin: 0 0 16px;
-      }
       .shelf-head .over {
         font-size: .78rem; font-weight: 600; letter-spacing: .14em;
         text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
@@ -1036,7 +1031,6 @@
     <div id="shelfView">
       <header class="shelf-head">
         <div class="wrap">
-          <img class="shelf-logo" data-src="assets/logo.webp" fetchpriority="low" decoding="async" alt="Ilustração do assistente trabalhando no notebook, com uma pilha de livros ao lado" width="96" height="96" />
           <p class="over">Biblioteca · Clássicos em domínio público</p>
           <h1>Sua estante</h1>
           <p class="shelf-greeting" id="shelfGreeting"></p>
@@ -6603,7 +6597,7 @@
       }
       // Capas da estante moram em data-src e so viram src quando a
       // estante esta na tela: no link direto para um livro, nenhuma capa
-      // (nem o logo) disputa rede/CPU com o texto e o audio na primeira
+      // disputa rede/CPU com o texto e o audio na primeira
       // visita, que era o engasgo relatado em celular fraco. Ao abrir um
       // livro, capas ainda baixando sao pausadas (src volta para
       // data-src) e retomam ao voltar para a estante; o loading=lazy
@@ -6615,7 +6609,7 @@
         });
       }
       function pauseShelfCovers() {
-        document.querySelectorAll('#shelfView img.cover, #shelfView img.shelf-logo').forEach(function (img) {
+        document.querySelectorAll('#shelfView img.cover').forEach(function (img) {
           if (img.getAttribute('src') && !img.complete) {
             img.setAttribute('data-src', img.getAttribute('src'));
             img.removeAttribute('src');
