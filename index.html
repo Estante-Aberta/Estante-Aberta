@@ -2909,6 +2909,8 @@
           <footer class="shelf-footer">
             <p class="shelf-footer-name">Estante Aberta</p>
             <button class="about-btn" id="aboutBtn" type="button" aria-haspopup="dialog">Sobre</button>
+            <button class="about-btn" id="privacyBtn" type="button" aria-haspopup="dialog">Privacidade</button>
+            <button class="about-btn" id="installBtn" type="button" aria-haspopup="dialog">Usar como app</button>
             <a class="about-btn" href="https://www.instagram.com/estanteaberta.classicos/" target="_blank" rel="me noopener" style="text-decoration:none">Siga no Instagram</a>
             <a class="about-btn" href="https://www.kwai.com/@ltsfv774" target="_blank" rel="me noopener" style="text-decoration:none">Siga no Kwai</a>
             <a class="about-btn" href="https://youtube.com/@estante_abertaa" target="_blank" rel="me noopener" style="text-decoration:none">Siga no YouTube</a>
@@ -2945,6 +2947,42 @@
               <p>Quer pedir um livro, tirar uma dúvida ou falar com a gente? Use o botão “Pedir um livro”, no topo da estante: a mensagem chega para a gente sem coletar dado nenhum de quem escreve.</p>
               <div class="req-modal-actions">
                 <button class="req-closebtn" id="aboutModalClose" type="button">Fechar</button>
+              </div>
+            </div>
+          </div>
+          <div class="req-modal" id="privacyModal" hidden role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+            <div class="req-modal-backdrop" data-privacy-close></div>
+            <div class="req-modal-card about-modal-card">
+              <h2 id="privacyModalTitle">Política de Privacidade</h2>
+              <p>A Estante Aberta foi feita para ler e ouvir sem entregar dados pessoais. Não há conta obrigatória, não há cadastro, não há anúncios e não vendemos nem compartilhamos dados de leitores.</p>
+              <h3>O que fica no seu aparelho</h3>
+              <p>Seu progresso de leitura, prateleiras, marcadores, notas, tema e preferências ficam salvos somente no seu celular ou computador. Nada disso é enviado para a Estante Aberta. Se você limpar os dados do navegador ou trocar de aparelho sem salvar o progresso, essas informações se perdem, porque nós não temos cópia delas.</p>
+              <h3>Contagem de visitas</h3>
+              <p>Usamos o GoatCounter apenas para contar visitas de forma agregada e anônima, sem cookies e sem identificar quem leu. Serve só para saber quais livros são mais procurados. Não montamos perfil de leitor e não acompanhamos ninguém de site em site.</p>
+              <h3>Pedir um livro ou falar com a gente</h3>
+              <p>No formulário, só chega para a gente o que você escrever: o pedido ou a mensagem e, se você quiser, um e-mail para resposta. O caminho do formulário foi feito para descartar endereço IP e dados do aparelho antes de a mensagem chegar. Não use o formulário para enviar senha, documento ou dado sensível.</p>
+              <h3>Áudio e hospedagem</h3>
+              <p>Os áudios ficam hospedados no Archive.org e o site no GitHub Pages. Como qualquer servidor que entrega um arquivo, esses serviços recebem tecnicamente o endereço IP, o horário e o arquivo pedido para conseguir entregar a página e o som, e podem guardar registros próprios de acesso conforme as políticas deles. A Estante Aberta não coloca cookie próprio, contador escondido nem rastreador no áudio.</p>
+              <h3>Usar como aplicativo</h3>
+              <p>Instalar a Estante Aberta como aplicativo no celular não muda nenhuma regra acima. O ícone pesa só alguns kilobytes, os livros e áudios continuam carregando em separado quando você abre cada um, e o progresso continua guardado só no seu aparelho.</p>
+              <h3>Seus direitos</h3>
+              <p>Como não guardamos conta nem dados pessoais de leitores, não há cadastro para apagar aqui. Para apagar o que fica no seu aparelho, limpe os dados do site no navegador. Para falar sobre privacidade, use o botão “Pedir um livro”, no topo da estante.</p>
+              <div class="req-modal-actions"><button class="req-closebtn" id="privacyModalClose" type="button">Fechar</button></div>
+            </div>
+          </div>
+          <div class="req-modal" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+            <div class="req-modal-backdrop" data-install-close></div>
+            <div class="req-modal-card about-modal-card">
+              <h2 id="installModalTitle">Usar como aplicativo</h2>
+              <p>Você pode colocar a Estante Aberta na tela inicial do celular e abrir como aplicativo. Pesa só alguns kilobytes, porque é um atalho com ícone: os livros e os áudios continuam carregando em separado, só quando você abre cada um. As regras de dados são as mesmas do site, sem conta e com o progresso guardado só no seu aparelho.</p>
+              <h3>No Android, pelo Chrome</h3>
+              <p>1. Toque nos três pontinhos do navegador, no canto da tela.<br>2. Toque em “Instalar aplicativo” ou “Adicionar à tela inicial”.<br>3. Confirme em “Instalar” ou “Adicionar”. Pronto: o ícone da Estante Aberta aparece junto dos seus aplicativos.</p>
+              <h3>No iPhone, pelo Safari</h3>
+              <p>1. Toque no botão de compartilhar, o quadrado com a seta para cima.<br>2. Toque em “Adicionar à Tela de Início”.<br>3. Confirme em “Adicionar”. Pronto: o ícone aparece na tela inicial.</p>
+              <p>Se o seu navegador mostrar um botão de instalar aqui embaixo, pode tocar nele direto.</p>
+              <div class="req-modal-actions">
+                <button class="req-closebtn" id="installNowBtn" type="button" hidden>Instalar agora</button>
+                <button class="req-closebtn" id="installModalClose" type="button">Fechar</button>
               </div>
             </div>
           </div>
@@ -8114,6 +8152,45 @@
       })();
     </script>
 
+
+    <script>
+      /* "Privacidade" e "Usar como app" no rodapé, ao lado do "Sobre":
+         modais discretos, fecham no botão, tocando fora ou com Esc. */
+      (function () {
+        function wire(btnId, modalId, closeId, backdropAttr) {
+          var btn = document.getElementById(btnId);
+          var modal = document.getElementById(modalId);
+          if (!btn || !modal) return;
+          var closeBtn = document.getElementById(closeId);
+          function open() { modal.hidden = false; if (closeBtn) closeBtn.focus(); }
+          function close() { modal.hidden = true; btn.focus(); }
+          btn.addEventListener('click', open);
+          if (closeBtn) closeBtn.addEventListener('click', close);
+          var backdrop = modal.querySelector('[' + backdropAttr + ']');
+          if (backdrop) backdrop.addEventListener('click', close);
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) close();
+          });
+        }
+        wire('privacyBtn', 'privacyModal', 'privacyModalClose', 'data-privacy-close');
+        wire('installBtn', 'installModal', 'installModalClose', 'data-install-close');
+        var deferredPrompt = null;
+        var installNow = document.getElementById('installNowBtn');
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (installNow) installNow.hidden = false;
+        });
+        if (installNow) installNow.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            installNow.hidden = true;
+          });
+        });
+      })();
+    </script>
     <script>
       /* Saudação por horário: usa só o relógio do aparelho do visitante,
          sem nome e sem coletar nada. */
