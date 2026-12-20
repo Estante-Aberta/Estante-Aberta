@@ -45,3 +45,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Primeiras Trovas Burlescas de Getulino, Luiz Gama](https://estante-aberta.github.io/Estante-Aberta/livro/primeiras-trovas.html): ler e ouvir grátis, completo em português.
 - [Manual de Epicteto, Epicteto](https://estante-aberta.github.io/Estante-Aberta/livro/manual-epicteto.html): ler e ouvir grátis, completo em português.
 - [Meditações, Marco Aurélio](https://estante-aberta.github.io/Estante-Aberta/livro/meditacoes.html): ler e ouvir grátis, completo em português.
+- [Alice no País das Maravilhas — Lewis Carroll](https://estante-aberta.github.io/Estante-Aberta/livro/alice.html): ler e ouvir grátis, completo em português, com as gravuras originais de John Tenniel.

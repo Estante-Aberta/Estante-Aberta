@@ -1495,7 +1495,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Infantil e juvenil</h2>
-              <span class="genre-count">2 livros</span>
+              <span class="genre-count">3 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o pequeno príncipe pequeno principe antoine de saint-exupéry saint exupery el principito">
@@ -1537,6 +1537,26 @@
                 <p class="book-prog" id="esProg"></p>
                 <p class="book-dl" id="esDl" hidden></p>
                 <button class="open-btn" id="esBtn" data-open-book="esopo" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="alice no país das maravilhas pais maravilhas lewis carroll coelho branco chapeleiro maluco rainha de copas gato de cheshire">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/alice-no-pais-das-maravilhas.webp" alt="Capa pintada de Alice no País das Maravilhas, de Lewis Carroll" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Alice no País das Maravilhas</h2>
+                <p class="book-author">Lewis Carroll · 1865</p>
+                <p class="book-credit">Tradução colaborativa da <a href="https://pt.wikisource.org/wiki/Alice_no_Pa%C3%ADs_das_Maravilhas_(tradu%C3%A7%C3%A3o_colaborativa)" target="_blank" rel="noopener">Wikisource em português</a> (CC BY-SA), a partir do original de Lewis Carroll, em domínio público · ortografia atualizada pela Estante Aberta · gravuras originais de John Tenniel (1865), em domínio público</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Alice cai numa toca e encontra um mundo onde a lógica vira do avesso: Coelho Branco, Chapeleiro Maluco e uma Rainha que quer cortar cabeças.</p>
+                <p class="book-meta" id="alMeta">33 partes · 2 h 56 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Alice no País das Maravilhas">
+                  <button type="button" data-set-lang="pt" data-book="alice" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="alice">Outros idiomas</button>
+                <div class="track"><div id="alBar" style="width:0%"></div></div>
+                <p class="book-prog" id="alProg"></p>
+                <p class="book-dl" id="alDl" hidden></p>
+                <button class="open-btn" id="alBtn" data-open-book="alice" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -1762,16 +1782,6 @@
                 <h3>A escrava</h3>
                 <p class="soon-author">Maria Firmina dos Reis</p>
                 <p class="soon-desc" hidden>Conto abolicionista de Maria Firmina: uma mulher escravizada, uma família separada e a denúncia de um Brasil que tratava gente como coisa.</p>
-                <p class="soon-hint">Ver sinopse</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Alice no País das Maravilhas">
-              <img class="cover" data-src="assets/alice-no-pais-das-maravilhas.webp" alt="Capa pintada de Alice no País das Maravilhas, de Lewis Carroll" loading="lazy" decoding="async" fetchpriority="low">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>Alice no País das Maravilhas</h3>
-                <p class="soon-author">Lewis Carroll</p>
-                <p class="soon-desc" hidden>Alice cai numa toca e encontra um mundo onde a lógica vira do avesso: Coelho Branco, Chapeleiro Maluco e uma Rainha que quer cortar cabeças.</p>
                 <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
@@ -3052,7 +3062,8 @@
         if (!ppGradeImgs[src]) {
           ppGradeImgs[src] = new Promise(function (resolve, reject) {
             var im = new Image();
-            im.decoding = 'async';
+            im.crossOrigin = 'anonymous';
+          im.decoding = 'async';
             im.setAttribute('fetchpriority', 'low');
             im.onload = function () { resolve(im); };
             im.onerror = reject;
@@ -3169,6 +3180,19 @@
       function esopoDrawing(rec) {
         return gridDrawing(ESOPO_GRADES, rec[0], rec[1],
           'Ilustração clássica da fábula ' + rec[2] + ', de Esopo', 44);
+      }
+      // Gravuras originais de John Tenniel (1865, dominio publico) de
+      // Alice no Pais das Maravilhas: 42 gravuras em 3 grades 4x4 leves
+      // (alice-grade-1/2/3.jpg, rotulo no topo labelH=44), como foram
+      // desenhadas, sem redesenhar nem colorir. Mapa parte:paragrafo ->
+      // [grade, celula, legenda]; pausa medida desenho a desenho no
+      // silencio ao fim do paragrafo da cena, igual PP/Esopo.
+      var ALICE_GRADES = ['https://archive.org/download/alice-no-pais-das-maravilhas-audiobook-pt-br/alice-grade-1.jpg', 'https://archive.org/download/alice-no-pais-das-maravilhas-audiobook-pt-br/alice-grade-2.jpg', 'https://archive.org/download/alice-no-pais-das-maravilhas-audiobook-pt-br/alice-grade-3.jpg'];
+      var ALICE_DESENHOS = {"1:6": [0, 0, "Frontispício: o Rei e a Rainha de Copas no tribunal"], "1:9": [0, 1, "O Coelho Branco olhando o relógio"], "2:5": [0, 2, "Alice encontra a portinha atrás da cortina"], "3:1": [0, 3, "Alice pega a garrafinha «Beba-me»"], "4:0": [0, 4, "Alice esticada, crescendo sem parar"], "4:7": [0, 5, "Alice gigante vê o Coelho fugir"], "5:4": [0, 6, "Alice nadando na lagoa de lágrimas"], "5:5": [0, 7, "Alice e o Camundongo na lagoa de lágrimas"], "7:16": [0, 8, "O Dodô entrega o dedal a Alice"], "6:7": [0, 9, "O Camundongo conta sua história"], "9:3": [0, 10, "Alice apertada na casa do Coelho"], "9:11": [0, 11, "A mão de Alice tenta agarrar o Coelho"], "10:11": [0, 12, "«Lá vai o Bill!»"], "11:3": [0, 13, "O cachorrinho olha para Alice pequenininha"], "11:8": [0, 14, "Alice encontra a Lagarta"], "12:26": [0, 15, "O Pai William de cabeça para baixo"], "12:28": [1, 0, "O Pai William dá uma cambalhota na porta"], "12:30": [1, 1, "O Pai William depois de comer o ganso"], "12:32": [1, 2, "O Pai William equilibra uma enguia no nariz"], "14:12": [1, 3, "Os lacaios Peixe e Sapo"], "15:14": [1, 4, "A cozinha da Duquesa: cozinheira, Duquesa, Gato e bebê"], "16:17": [1, 5, "Alice com o bebê que virou porquinho"], "17:0": [1, 6, "Alice conversa com o Gato de Cheshire na árvore"], "17:27": [1, 7, "O Gato de Cheshire some e fica só o sorriso"], "18:0": [1, 8, "O chá maluco"], "18:9": [1, 9, "O Chapeleiro fazendo discurso"], "20:18": [1, 10, "Chapeleiro e Lebre mergulham o Arganaz no bule"], "20:22": [1, 11, "Dois, Cinco e Sete pintando as rosas de vermelho"], "21:8": [1, 12, "«Cortem a cabeça dela!»"], "22:11": [1, 13, "Alice joga croqué com flamingo e ouriço"], "23:14": [1, 14, "A cabeça do Gato de Cheshire e o carrasco"], "24:8": [1, 15, "Alice, de flamingo na mão, conversa com a Duquesa"], "25:7": [2, 0, "O Grifo dormindo ao sol"], "25:15": [2, 1, "A Tartaruga Fingida e o Grifo com Alice"], "27:5": [2, 2, "A dança da Quadrilha da Lagosta"], "28:10": [2, 3, "A lagosta se arrumando no espelho"], "29:15": [2, 4, "O Coelho Branco arauto toca a trombeta"], "29:20": [2, 5, "O Chapeleiro chega correndo para depor"], "31:1": [2, 6, "...e sai correndo do mesmo jeito"], "31:15": [2, 7, "Alice gigante vira a caixa do júri"], "32:36": [2, 8, "O Rei reflete no tribunal"], "33:9": [2, 9, "«Vocês não passam de um baralho!»"]};
+      var ALICE_PAUSA_TEMPOS = {"1:6": 115.28, "1:9": 207.89, "2:5": 276.39, "3:1": 77.69, "4:0": 53.4, "4:7": 180.79, "5:4": 190.74, "5:5": 209.45, "6:7": 264.47, "7:16": 223.44, "9:3": 143.48, "9:11": 311.98, "10:11": 205.91, "11:3": 108.48, "11:8": 276.22, "12:26": 223.55, "12:28": 251.8, "12:30": 282.82, "12:32": 311.86, "14:12": 283.72, "15:14": 204.63, "16:17": 270.82, "17:0": 21.79, "17:27": 240.03, "18:0": 31.93, "18:9": 107.48, "20:18": 176.32, "20:22": 264.4, "21:8": 223.77, "22:11": 174.68, "23:14": 188.61, "24:8": 122.58, "25:7": 110.05, "25:15": 202.28, "27:5": 66.19, "28:10": 136.63, "29:15": 281.97, "29:20": 332.7, "31:1": 16.16, "31:15": 174.88, "32:36": 292.83, "33:9": 90.71};
+      function aliceDrawing(rec) {
+        return gridDrawing(ALICE_GRADES, rec[0], rec[1],
+          'Gravura original de John Tenniel (1865): ' + rec[2], 44);
       }
       var BOOKS = {
         'o-cortico': {
@@ -3627,6 +3651,18 @@
           lede: 'Marco Aurélio, imperador de Roma, escreveu estas anotações para si mesmo, no meio de guerras e doenças, sem pensar em publicar. São doze livros de trechos curtos sobre manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 67 partes, dos doze livros inteiros.',
           endText: 'Fim do livro. Você leu e ouviu Meditações inteiro, até o último livro.',
           cardPrefix: 'ma', shelfMeta: '67 partes · 7 h 02 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'alice': {
+          id: 'alice', parts: null, totalParts: 33, durMin: 177,
+          glossario: 'assets/livros/alice-glossario.js',
+          saveKey: 'alice-progress-v1', prefix: 'https://archive.org/download/alice-no-pais-das-maravilhas-audiobook-pt-br/alice-parte-',
+          over: 'Ler ouvindo · Clássico infantil de 1865 · Domínio público',
+          title: 'Alice no País das Maravilhas',
+          authorName: 'Lewis Carroll', cover: 'assets/alice-no-pais-das-maravilhas.webp',
+          byline: 'de <strong>Lewis Carroll</strong>, tradução colaborativa da <a href="https://pt.wikisource.org/wiki/Alice_no_Pa%C3%ADs_das_Maravilhas_(tradu%C3%A7%C3%A3o_colaborativa)" target="_blank" rel="noopener">Wikisource em português</a> (CC BY-SA, compartilhar igual), a partir do original em domínio público · ortografia atualizada pela Estante Aberta · gravuras originais de John Tenniel (1865), em domínio público · narração gerada por IA',
+          lede: 'Alice segue um Coelho Branco de relógio no bolso, cai numa toca sem fim e entra num país onde crescer, encolher, tomar chá com o Chapeleiro Maluco e jogar cróquete com a Rainha de Copas são só o começo. É o clássico de Lewis Carroll de 1865, completo, com as 42 gravuras originais de John Tenniel no meio do texto: a narração pausa um instante em cada gravura para você olhar. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 33 partes, do poema de abertura ao depoimento de Alice.',
+          endText: 'Fim do livro. Você leu e ouviu Alice no País das Maravilhas inteiro, até a última parte.',
+          cardPrefix: 'al', shelfMeta: '33 partes · 2 h 56 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -4948,6 +4984,14 @@
               ppPauses.push({ fig: esFig, nextIdx: flat.length, state: 'armed', pauseAt: ESOPO_PAUSA_TEMPOS[p.n + ':' + paraIdx] });
             }
           }
+          if (BOOK.id === 'alice' && (BOOK.lang || 'pt') === 'pt') {
+            var alRec = ALICE_DESENHOS[p.n + ':' + paraIdx];
+            if (alRec) {
+              var alFig = aliceDrawing(alRec);
+              textEl.appendChild(alFig);
+              ppPauses.push({ fig: alFig, nextIdx: flat.length, state: 'armed', pauseAt: ALICE_PAUSA_TEMPOS[p.n + ':' + paraIdx] });
+            }
+          }
         });
         flat.total = acc;
         // Sincronia medida: quando a parte traz "tempos" (segundo real
@@ -5160,7 +5204,7 @@
       }
       function maybePpDrawingPause() {
         if (ppPauseActive || audio.paused || audio.ended || seeking) return false;
-        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo') || (BOOK.lang || 'pt') !== 'pt') return false;
+        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo' && BOOK.id !== 'alice') || (BOOK.lang || 'pt') !== 'pt') return false;
         if (currentView !== 'reader' || readerMode !== 'both' || readOnly || !follow) return false;
         if (document.visibilityState !== 'visible') return false;
         var t = audio.currentTime || 0;
@@ -5971,6 +6015,7 @@
         shelfProgress(BOOKS['primeiras-trovas'], 'pt');
         shelfProgress(BOOKS['manual-epicteto'], 'me');
         shelfProgress(BOOKS['meditacoes'], 'ma');
+        shelfProgress(BOOKS['alice'], 'al');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -6722,6 +6767,7 @@
           trovasNote: 'Ainda não temos narração em inglês e espanhol.',
           epictetoNote: 'Ainda não temos narração em inglês e espanhol.',
           meditacoesNote: 'Ainda não temos narração em inglês e espanhol.',
+          aliceNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           genericNote: 'Ainda não temos narração em outros idiomas.'
         },
@@ -6778,7 +6824,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote',
           'o-principe': 'principeNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
@@ -7480,7 +7526,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me', 'meditacoes': 'ma' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me', 'meditacoes': 'ma', 'alice': 'al' };
         function variantFor(book) {
           var lang = 'pt';
           try {
