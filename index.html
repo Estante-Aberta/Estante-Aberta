@@ -1544,7 +1544,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Filosofia e política</h2>
-              <span class="genre-count">3 livros</span>
+              <span class="genre-count">4 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="o príncipe principe nicolau maquiavel niccolo machiavelli il principe the prince el príncipe filosofia política poder">
@@ -1612,6 +1612,26 @@
                 <button class="open-btn" id="clBtn" data-open-book="cinco-licoes" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="manual de epicteto epicteto estoicismo filosofia encheiridion arriano">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/manual-de-epicteto.webp" alt="Capa pintada de Manual de Epicteto, de Epicteto" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Manual de Epicteto</h2>
+                <p class="book-author">Epicteto · compilado por Arriano</p>
+                <p class="book-credit">Tradução de D. Fr. Antônio de Sousa, edição de Lisboa, 1785, em domínio público · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>O guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle.</p>
+                <p class="book-meta" id="meMeta">9 partes · 58 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Manual de Epicteto">
+                  <button type="button" data-set-lang="pt" data-book="manual-epicteto" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="manual-epicteto">Outros idiomas</button>
+                <div class="track"><div id="meBar" style="width:0%"></div></div>
+                <p class="book-prog" id="meProg"></p>
+                <p class="book-dl" id="meDl" hidden></p>
+                <button class="open-btn" id="meBtn" data-open-book="manual-epicteto" type="button">Abrir o livro</button>
+              </div>
+            </article>
             </div>
           </section>
           <section class="genre thematic-shelf" id="shelfCriticaSocial">
@@ -1625,7 +1645,7 @@
           <section class="genre thematic-shelf" id="shelfPensarVida">
             <div class="genre-head">
               <h2 class="genre-title">Para pensar a vida</h2>
-              <span class="genre-count">4 livros</span>
+              <span class="genre-count">5 livros</span>
             </div>
             <p class="state-note">Livros que também fazem pensar sobre como a gente vive.</p>
             <div class="shelf-grid" id="gridPensarVida"></div>
@@ -1633,7 +1653,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">100 livros a caminho</span>
+              <span class="genre-count">99 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Meditações">
@@ -1734,16 +1754,6 @@
                 <h3>A escrava</h3>
                 <p class="soon-author">Maria Firmina dos Reis</p>
                 <p class="soon-desc" hidden>Conto abolicionista de Maria Firmina: uma mulher escravizada, uma família separada e a denúncia de um Brasil que tratava gente como coisa.</p>
-                <p class="soon-hint">Ver sinopse</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Manual de Epicteto">
-              <img class="cover" data-src="assets/manual-de-epicteto.webp" alt="Capa pintada de Manual de Epicteto, de Epicteto" loading="lazy" decoding="async" fetchpriority="low">
-              <p class="soon-badge">Em breve</p>
-              <div class="soon-info">
-                <h3>Manual de Epicteto</h3>
-                <p class="soon-author">Epicteto</p>
-                <p class="soon-desc" hidden>O guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle.</p>
                 <p class="soon-hint">Ver sinopse</p>
               </div>
             </article>
@@ -3595,6 +3605,18 @@
           lede: 'Em 1859, Luiz Gama, que nasceu livre, foi escravizado ilegalmente e se tornou advogado dos escravizados, estreou na poesia assinando como Getulino. São versos satíricos e afiados contra a elite da época, com o prefácio do autor e, ao fim, as poesias de José Bonifácio de Andrada e Silva que acompanham o volume desde 1861. Os 3 poemas da 1ª edição foram retirados pelo próprio Luiz Gama na 2ª edição de 1861, e a Estante publica o livro como ele deixou. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 35 partes, do prefácio ao último poema.',
           endText: 'Fim do livro. Você leu e ouviu Primeiras Trovas Burlescas de Getulino inteiro, até o último poema.',
           cardPrefix: 'pt', shelfMeta: '35 partes · 3 h 38 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'manual-epicteto': {
+          id: 'manual-epicteto', parts: null, totalParts: 9, durMin: 58,
+          glossario: 'assets/livros/manual-epicteto-glossario.js',
+          saveKey: 'manual-epicteto-progress-v1', prefix: 'https://archive.org/download/manual-de-epicteto-audiobook-pt-br/manual-epicteto-parte-',
+          over: 'Ler ouvindo · Filosofia estoica · Domínio público',
+          title: 'Manual de Epicteto',
+          authorName: 'Epicteto', cover: 'assets/manual-de-epicteto.webp',
+          byline: 'de <strong>Epicteto</strong>, compilado por Arriano, tradução de D. Fr. Antônio de Sousa (edição de Lisboa, 1785), em domínio público · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'O Manual de Epicteto é o guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle. São 79 capítulos breves, na tradução portuguesa de Antônio de Sousa, de 1785, com a linguagem da época preservada e glossário para as palavras difíceis. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 9 partes, do capítulo I ao LXXIX.',
+          endText: 'Fim do livro. Você leu e ouviu o Manual de Epicteto inteiro, até o último capítulo.',
+          cardPrefix: 'me', shelfMeta: '9 partes · 58 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -5937,6 +5959,7 @@
         shelfProgress(BOOKS['broqueis'], 'br');
         shelfProgress(BOOKS['alma-encantadora'], 'ae');
         shelfProgress(BOOKS['primeiras-trovas'], 'pt');
+        shelfProgress(BOOKS['manual-epicteto'], 'me');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -6059,7 +6082,7 @@
          com o seletor Ordenar ativo, vale o mesmo critério escolhido. */
       var THEMATIC_SHELVES = [
         { grid: 'gridCriticaSocial', ids: ['esopo', 'alienista', 'policarpo', 'o-cortico', 'ursula', 'isaura'] },
-        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas'] }
+        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto'] }
       ];
       function renderThematic(all) {
         var byId = {};
@@ -6686,6 +6709,7 @@
           broqueisNote: 'Ainda não temos narração em inglês e espanhol.',
           almaNote: 'Ainda não temos narração em inglês e espanhol.',
           trovasNote: 'Ainda não temos narração em inglês e espanhol.',
+          epictetoNote: 'Ainda não temos narração em inglês e espanhol.',
           principeNote: 'Este livro tem cinco versões na estante: português, italiano (o texto original de Maquiavel), inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           genericNote: 'Ainda não temos narração em outros idiomas.'
         },
@@ -6742,7 +6766,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote',
           'o-principe': 'principeNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];
@@ -7444,7 +7468,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me' };
         function variantFor(book) {
           var lang = 'pt';
           try {
