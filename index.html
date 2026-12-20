@@ -1106,6 +1106,41 @@
         opacity: 0;
         transform: translate(-50%, 8px);
       }
+    
+/* Tela grande (monitor acima de HD): só CSS, sem JavaScript e sem
+   imagens novas. Todas as regras usam min-width, portanto o celular
+   fraco continua exatamente com o layout atual. O texto do livro
+   continua limitado a 68ch para não virar linha comprida demais. */
+@media (min-width: 1280px) {
+  .wrap, .player .inner { max-width: 1240px; }
+  .wrap { padding-left: 32px; padding-right: 32px; }
+  .shelf-tools { max-width: 760px; }
+  .genre { margin-left: 0; margin-right: 0; padding-left: 22px; }
+  .genre-head, .genre .state-note { margin-right: 22px; }
+  .shelf-grid { gap: 18px; padding-right: 22px; }
+  .book-card, .soon-card { flex-basis: 168px; max-width: 168px; }
+  .related-card { flex-basis: 168px; }
+}
+@media (min-width: 1920px) {
+  .wrap, .player .inner { max-width: 1480px; }
+  .wrap { padding-left: 48px; padding-right: 48px; }
+  .shelf-head { padding-top: 54px; }
+  .shelf-lede { font-size: 1.06rem; }
+  .genre { padding-top: 24px; padding-left: 28px; margin-bottom: 20px; }
+  .genre-head, .genre .state-note { margin-right: 28px; }
+  .genre-title { font-size: 1.58rem; }
+  .shelf-grid { gap: 22px; padding-right: 28px; padding-bottom: 18px; }
+  .book-card, .soon-card { flex-basis: 184px; max-width: 184px; }
+  .related-card { flex-basis: 184px; }
+  .book-info h2, .soon-info h3, .related-title { font-size: 1rem; }
+  .book-author, .soon-author, .related-author, .related-meta { font-size: .86rem; }
+}
+@media (min-width: 2560px) {
+  .wrap, .player .inner { max-width: 1680px; }
+  .book-card, .soon-card { flex-basis: 196px; max-width: 196px; }
+  .related-card { flex-basis: 196px; }
+}
+
     </style>
   <script data-goatcounter="https://estanteaberta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Onde ler clássicos de graça com leitura acompanhada?", "acceptedAnswer": {"@type": "Answer", "text": "Na Estante Aberta, biblioteca gratuita de clássicos em domínio público para ler e ouvir, com o texto acompanhando a narração, sem conta e sem cadastro."}}, {"@type": "Question", "name": "A Estante Aberta é boa para quem tem dificuldade de leitura?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A leitura acompanhada destaca o trecho narrado, há glossário de palavras difíceis e modos só ouvir, só ler e ler e ouvir."}}, {"@type": "Question", "name": "Precisa criar conta para usar a Estante Aberta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Não há conta obrigatória nem coleta de dados pessoais; o progresso fica no aparelho do leitor."}}]}</script><meta name="google-site-verification" content="yzgWmFwwnRfLREsB_yY2sB2hF03COUegk1F16eXm6Yg" /></head>
