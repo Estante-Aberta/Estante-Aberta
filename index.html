@@ -1355,7 +1355,7 @@
           <section class="genre">
             <div class="genre-head">
               <h2 class="genre-title">Crônica brasileira</h2>
-              <span class="genre-count">2 livros</span>
+              <span class="genre-count">3 livros</span>
             </div>
             <div class="shelf-grid">
             <article class="book-card" data-search="a alma encantadora das ruas joão do rio joao do rio crônica cronica rio de janeiro ruas">
@@ -1396,6 +1396,26 @@
                 <p class="book-prog" id="bgProg"></p>
                 <p class="book-dl" id="bgDl" hidden></p>
                 <button class="open-btn" id="bgBtn" data-open-book="bagatelas" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="vida vertiginosa joão do rio joao do rio crônica cronica rio de janeiro modernidade automóvel">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/vida-vertiginosa.svg" alt="Capa pintada de Vida Vertiginosa, de João do Rio" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Vida Vertiginosa</h2>
+                <p class="book-author">João do Rio · 1911</p>
+                <p class="book-credit">Texto de João do Rio (1911), em domínio público, a partir da digitalização da edição Garnier no <a href="https://archive.org/details/vidavertiginosap00rioj" target="_blank" rel="noopener">Internet Archive (archive.org/details/vidavertiginosap00rioj)</a> · ortografia atualizada pela Estante Aberta</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Vinte e cinco crônicas de João do Rio sobre o Rio que entrava na modernidade: automóveis, feminismo, jornalismo, jogatina e a pressa nova da cidade, em 1911.</p>
+                <p class="book-meta" id="vvMeta">77 partes · 7 h 32 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Vida Vertiginosa">
+                  <button type="button" data-set-lang="pt" data-book="vida-vertiginosa" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="vida-vertiginosa">Outros idiomas</button>
+                <div class="track"><div id="vvBar" style="width:0%"></div></div>
+                <p class="book-prog" id="vvProg"></p>
+                <p class="book-dl" id="vvDl" hidden></p>
+                <button class="open-btn" id="vvBtn" data-open-book="vida-vertiginosa" type="button">Abrir o livro</button>
               </div>
             </article>
             </div>
@@ -3898,6 +3918,18 @@
           lede: 'Quarenta e uma crônicas de Lima Barreto sobre o Brasil do seu tempo: política, preconceito, literatura e o dia a dia do Rio, com a ironia afiada de quem via o país por baixo. Último volume preparado pelo próprio autor, publicado em 1923. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo: as 41 crônicas, em 103 partes.',
           endText: 'Fim do livro. Você leu e ouviu Bagatelas inteiro, até a última crônica.',
           cardPrefix: 'bg', shelfMeta: '103 partes · 9 h 46 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'vida-vertiginosa': {
+          id: 'vida-vertiginosa', parts: null, totalParts: 77, durMin: 452,
+          glossario: 'assets/livros/vida-vertiginosa-glossario.js',
+          saveKey: 'vida-vertiginosa-progress-v1', prefix: 'https://archive.org/download/vida-vertiginosa-joao-do-rio-audiobook-pt-br/vida-vertiginosa-parte-',
+          over: 'Ler ouvindo · Crônicas de 1911 · Domínio público',
+          title: 'Vida Vertiginosa',
+          authorName: 'João do Rio', cover: 'assets/vida-vertiginosa.svg',
+          byline: 'de <strong>João do Rio</strong>, texto de 1911, em domínio público, a partir da digitalização da edição Garnier no <a href="https://archive.org/details/vidavertiginosap00rioj" target="_blank" rel="noopener">Internet Archive (archive.org/details/vidavertiginosap00rioj)</a> · ortografia atualizada pela Estante Aberta · narração gerada por IA',
+          lede: 'Em 1911, João do Rio reuniu 25 crônicas sobre o Rio de Janeiro que entrava na modernidade: a era do automóvel, as visitas e o chá, o feminismo ativo, a jogatina, o jornalismo e até o dia de um homem em 1920, imaginado por ele. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 crônicas, em 77 partes.',
+          endText: 'Fim do livro. Você leu e ouviu Vida Vertiginosa inteiro, até a última crônica.',
+          cardPrefix: 'vv', shelfMeta: '77 partes · 7 h 32 min de narração', lang: 'pt', langs: ['pt']
         }
       };
       /* ---- Textos sob demanda ----
@@ -6259,6 +6291,7 @@
         shelfProgress(BOOKS['o-saci'], 'saci');
         shelfProgress(BOOKS['psicologia-dos-sonhos'], 'ps');
         shelfProgress(BOOKS['bagatelas'], 'bg');
+        shelfProgress(BOOKS['vida-vertiginosa'], 'vv');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -7017,6 +7050,7 @@
           saciNote: 'Ainda não temos narração em inglês e espanhol.',
           psicologiaNote: 'Ainda não temos narração no alemão, o idioma original, nem em inglês e espanhol.',
           bagatelasNote: 'Ainda não temos narração em inglês e espanhol.',
+          vidaNote: 'Ainda não temos narração em inglês e espanhol.',
           almasNote: 'Ainda não temos narração no russo, o idioma original, nem em inglês e espanhol.',
           noitesNote: 'Ainda não temos narração no russo, o idioma original.',
           genteNote: 'Ainda não temos narração no russo, o idioma original.',
@@ -7077,7 +7111,7 @@
           'ateneu': 'ateneuNote', 'isaura': 'isauraNote',
           'policarpo': 'policarpoNote', 'ursula': 'ursulaNote',
           'gupeva': 'gupevaNote', 'broqueis': 'broqueisNote',
-          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote',
+          'alma-encantadora': 'almaNote', 'primeiras-trovas': 'trovasNote', 'manual-epicteto': 'epictetoNote', 'meditacoes': 'meditacoesNote', 'alice': 'aliceNote', 'revolucao-dos-bichos': 'revolucaoNote', 'anjo-do-estranho': 'poeNote', 'passe-livre': 'passeNote', 'almas-mortas': 'almasNote', 'arte-da-guerra': 'arteNote', 'o-saci': 'saciNote', 'psicologia-dos-sonhos': 'psicologiaNote', 'bagatelas': 'bagatelasNote', 'vida-vertiginosa': 'vidaNote',
           'o-principe': 'principeNote', 'noites-brancas': 'noitesNote', 'gente-pobre': 'genteNote'
         };
         if (keys[bookId] && m[keys[bookId]]) return m[keys[bookId]];

@@ -54,3 +54,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [O Saci, Monteiro Lobato](https://estante-aberta.github.io/Estante-Aberta/livro/o-saci.html): ler e ouvir grátis, completo em português, com nota de contexto sobre a linguagem da época.
 - [Psicologia dos Sonhos, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/psicologia-dos-sonhos.html): ler e ouvir grátis, completo em português, compilação de excertos de A Interpretação dos Sonhos para iniciantes, tradução de Livros Domínio Público sem fins comerciais.
 - [Bagatelas, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/bagatelas.html): ler e ouvir grátis, completo em português, 41 crônicas.
+- [Vida Vertiginosa, João do Rio](https://estante-aberta.github.io/Estante-Aberta/livro/vida-vertiginosa.html): ler e ouvir grátis, completo em português, 25 crônicas de 1911.
