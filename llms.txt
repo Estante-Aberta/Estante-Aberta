@@ -34,7 +34,7 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Ética, Baruch Spinoza](https://estante-aberta.github.io/Estante-Aberta/livro/etica.html): ler e ouvir grátis, completo em português e em inglês (The Ethics, tradução de R. H. M. Elwes).
 - [Fábulas de Esopo, Esopo](https://estante-aberta.github.io/Estante-Aberta/livro/esopo.html): ler e ouvir grátis, completo em português.
 - [O Alienista, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/alienista.html): ler e ouvir grátis, completo em português.
-- [Cinco Lições de Psicanálise, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/cinco-licoes.html): ler e ouvir grátis, completo em português.
+- [Cinco Lições de Psicanálise, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/cinco-licoes.html): ler e ouvir grátis, completo em português e em inglês (The Origin and Development of Psychoanalysis, tradução de Harry W. Chase).
 - [O Ateneu, Raul Pompeia](https://estante-aberta.github.io/Estante-Aberta/livro/ateneu.html): ler e ouvir grátis, completo em português.
 - [A Escrava Isaura, Bernardo Guimarães](https://estante-aberta.github.io/Estante-Aberta/livro/isaura.html): ler e ouvir grátis, completo em português.
 - [Triste Fim de Policarpo Quaresma, Lima Barreto](https://estante-aberta.github.io/Estante-Aberta/livro/policarpo.html): ler e ouvir grátis, completo em português.
