@@ -311,9 +311,9 @@
       .gloss-pop .gloss-close:focus-visible { outline: 3px solid var(--hl); outline-offset: 1px; }
       .gloss-pop .gloss-source { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .78rem; }
       .gloss-pop .gloss-source[hidden] { display: none; }
-      .alfa-badge { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 1px dashed var(--accent);
+      .palavra-badge { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 1px dashed var(--accent);
         border-radius: 999px; color: var(--ink-soft); font-family: "Archivo", system-ui, sans-serif; font-size: .8rem; }
-      .alfa-badge[hidden] { display: none; }
+      .palavra-badge[hidden] { display: none; }
       .endmark {
         margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line);
         display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
@@ -1191,7 +1191,7 @@
             }
             if (hex === HASH) {
               try {
-                // Função alfa de significados: marca separada, só neste
+                // Marca separada do piloto de significados, só neste
                 // aparelho, ativada pelo mesmo link especial do dono.
                 // Desfazer com alfa apaga só a alfa; desfazer com dono
                 // apaga só a marca de não contar visitas.
@@ -1940,7 +1940,7 @@
                 <button class="open-btn" id="ppBtn" data-open-book="pequeno-principe" type="button">Abrir o livro</button>
               </div>
             </article>
-            <article class="book-card" data-search="fábulas de esopo fabulas esopo aesop animais moralidade galo raposa lobo cordeiro formiga cigarra">
+            <article class="book-card" data-search="fábulas de esopo fabulas esopo aesop fables english animais moralidade galo raposa lobo cordeiro formiga cigarra">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/Esopo%20(3).webp" alt="Pintura de Esopo idoso, de barba grisalha e coroa de louros, com um pergaminho, cercado por raposa, lobo, corvo com queijo no bico, tartaruga e galo, com oliveiras e ruínas de templo grego ao fundo" />
               <div class="book-info">
                 <p class="book-status">Livro completo</p>
@@ -1953,6 +1953,7 @@
                 <p class="book-meta" id="esMeta">25 partes · 1 h 58 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Fábulas de Esopo">
                   <button type="button" data-set-lang="pt" data-book="esopo" aria-pressed="true">Português</button>
+                  <button type="button" data-set-lang="en" data-book="esopo" aria-pressed="false">English</button>
                 </div>
                 <button class="lang-other-btn" type="button" data-other-lang="esopo">Outros idiomas</button>
                 <div class="track"><div id="esBar" style="width:0%"></div></div>
@@ -3063,7 +3064,7 @@
               <p>Estante Aberta. Clássicos para ler e ouvir, de graça, para todo mundo.</p>
               <h3>Como funciona</h3>
               <p>Você pode ler e ouvir ao mesmo tempo: enquanto a narração toca, a frase correspondente fica destacada e o texto acompanha a leitura. Também dá para só ler ou só ouvir, ajustar a velocidade, marcar trechos, baixar o áudio para ouvir sem internet e continuar exatamente de onde parou.</p>
-              <p>Nos livros em português, as palavras difíceis ou antigas podem ser tocadas para mostrar o significado em linguagem simples, sem interromper a leitura.</p>
+              <p>Nos livros em português, as palavras difíceis ou antigas podem ser tocadas para mostrar o significado em linguagem simples, sem interromper a leitura. Em Memórias Póstumas de Brás Cubas, qualquer palavra pode ser tocada para ver o significado, guardado no próprio aparelho, sem consulta externa; esse recurso entra nos outros livros aos poucos.</p>
               <p>Todo livro novo entra nesta mesma estante, como livro separado, com a própria página de leitura e o próprio progresso salvo. O texto e o áudio de cada livro carregam por fora, um por vez, então a estante continua leve mesmo com muitos livros.</p>
               <h3>Um acervo em crescimento</h3>
               <p>Livro novo entra toda semana. O acervo reúne literatura brasileira e estrangeira, filosofia, política e obras para crianças e jovens, sempre com textos completos e traduções que podem circular livremente. Alguns livros também estão disponíveis em outros idiomas.</p>
@@ -3906,7 +3907,17 @@
           byline: 'de <strong>Esopo</strong>, tradução atribuída a Manuel Mendes da Vidigueira, edição do <a href="https://livrosdominiopublico.com.br/as-fabulas-de-esopo/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br)</a>, a partir do <a href="https://pt.wikisource.org/wiki/Fabulas_de_Esopo" target="_blank" rel="noopener">Wikisource (edição de 1848)</a> · ortografia atualizada pela Estante Aberta · compartilhamento gratuito sem fins comerciais · ilustrações clássicas em domínio público: Harrison Weir, John Tenniel e Ernest Griset (1884); gravuras da edição de S. Croxall (1814); Arthur Rackham (1912); Thomas Bewick (1818); xilogravuras do Ysopet espanhol (1489); gravuras de emblemas de Geffrey Whitney (1586), via Project Gutenberg e Archive.org · narração gerada por IA',
           lede: 'Um galo ciscando no monturo acha uma pérola e a despreza por uma migalha; um lobo inventa culpas para comer o cordeiro; uma raposa chama de verdes as uvas que não alcança. São as fábulas de Esopo, contadas há mais de dois mil anos e aqui na tradução de Manuel Mendes da Vidigueira, com a Vida de Esopo abrindo o volume e a moralidade fechando cada história. Aperte o play e acompanhe o texto, a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está <strong>completo</strong>: as 25 partes, da Vida de Esopo à última fábula, com gravuras clássicas nas fábulas, cada uma com descrição para leitor de tela.',
           endText: 'Fim do livro. Você leu e ouviu as Fábulas de Esopo inteiras, até a última parte.',
-          cardPrefix: 'es', shelfMeta: '25 partes · 1 h 58 min de narração', lang: 'pt', langs: ['pt']
+          cardPrefix: 'es', shelfMeta: '25 partes · 1 h 58 min de narração', lang: 'pt', langs: ['pt', 'en'],
+          en: {
+            parts: null, totalParts: 59,
+            saveKey: 'esopo-en-progress-v1', prefix: 'https://archive.org/download/three-hundred-aesops-fables-townsend-audiobook-en/aesop-part-',
+            over: 'Read along · Fables from ancient Greece · Public domain',
+            title: "Three Hundred Aesop's Fables",
+            byline: 'by <strong>Aesop</strong>, literally translated from the Greek by George Fyler Townsend (London, 1867, via <a href="https://www.gutenberg.org/ebooks/21" target="_blank" rel="noopener">Project Gutenberg #21</a>) · public domain · AI-generated narration. This English edition is larger than the Portuguese one: it brings the preface, the Life of Aesop and 313 fables, against 92 in Portuguese.',
+            lede: 'A cock scratching in the farmyard finds a jewel and throws it aside for a grain of corn; a wolf invents charges to eat the lamb; a fox calls the grapes sour because she cannot reach them. These are Aesop\'s fables, told for more than two thousand years, here in George Fyler Townsend\'s translation, with his preface and the Life of Aesop opening the volume. Press play and follow the text: the sentence being narrated is highlighted and the page scrolls on its own. The book is <strong>complete</strong> in English: all 59 parts, from the preface to the last fable. This edition has 313 fables, many more than the 92 of the Portuguese edition.',
+            endText: "The end. You have read and heard Three Hundred Aesop's Fables all the way through, to the very last part.",
+            shelfMeta: '59 parts · 4 h 44 min of narration'
+          }
         },
         'alienista': {
           id: 'alienista', parts: null, totalParts: 25, durMin: 129,
@@ -4369,36 +4380,36 @@
         el.onerror = done;
         document.head.appendChild(el);
       }
-      /* ---- Função alfa: tocar em qualquer palavra e ver o significado.
-         Piloto escondido, só no aparelho de quem mantém a estante (marca
-         local ativada por link especial, a mesma chave do dono) e só em
-         Memórias Póstumas de Brás Cubas em português. Leitor comum não
-         vê nada diferente e o pacote de significados nem baixa.
+      /* ---- Tocar em qualquer palavra e ver o significado.
+         Liberado para todo leitor em 21/12/2026, depois do piloto no
+         aparelho do Giam (Brás Cubas). Entra livro a livro, aos
+         poucos: só livro com pacote de significados nesta lista tem o
+         toque em qualquer palavra; os demais seguem só com o glossário
+         até a vez deles na fila.
          Híbrido: palavra do glossário da Estante manda; o resto vem do
          pacote local do Dicionário Aberto (1913, domínio público),
          guardado no aparelho junto do livro. Nenhuma consulta externa:
          nada do leitor sai do aparelho. O toque acha a palavra no ponto
          tocado, sem transformar cada palavra em botão, para não pesar
          em celular fraco; só a parte aberta é tocável. */
-      var ALFA_KEY = 'estante-alfa-palavra-v1';
-      var alfaCache = {};
-      window.__estanteSignificadosAlfa = function (id, pacote) {
-        if (id && pacote) alfaCache[id] = pacote;
+      var SIGNIFICADOS_LIVROS = {
+        'bras-cubas': 'assets/livros/bras-cubas-significados.js'
       };
-      function alfaMarked() {
-        try { return window.localStorage.getItem(ALFA_KEY) === '1'; } catch (e) { return false; }
+      var significadosCache = {};
+      window.__estanteSignificados = function (id, pacote) {
+        if (id && pacote) significadosCache[id] = pacote;
+      };
+      function significadosActive() {
+        return typeof BOOK !== 'undefined' && BOOK &&
+          !!SIGNIFICADOS_LIVROS[BOOK.id] && (!BOOK.lang || BOOK.lang === 'pt');
       }
-      function alfaActive() {
-        return alfaMarked() && typeof BOOK !== 'undefined' && BOOK &&
-          BOOK.id === 'bras-cubas' && (!BOOK.lang || BOOK.lang === 'pt');
-      }
-      function ensureAlfa(book, cb) {
+      function ensureSignificados(book, cb) {
         cb = cb || function () {};
-        if (!alfaMarked() || !book || book.id !== 'bras-cubas' ||
-            (book.lang && book.lang !== 'pt') || alfaCache[book.id]) { cb(); return; }
+        if (!book || !SIGNIFICADOS_LIVROS[book.id] ||
+            (book.lang && book.lang !== 'pt') || significadosCache[book.id]) { cb(); return; }
         var el = document.createElement('script');
         el.setAttribute('fetchpriority', 'low');
-        el.src = 'assets/livros/bras-cubas-significados-alfa.js';
+        el.src = SIGNIFICADOS_LIVROS[book.id];
         var settled = false;
         var timer = setTimeout(function () { done(); }, 15000);
         function done() {
@@ -4412,13 +4423,13 @@
         el.onerror = done;
         document.head.appendChild(el);
       }
-      function alfaMeaning(word, properContext) {
+      function palavraMeaning(word, properContext) {
         var w = String(word || '').toLowerCase();
         var gloss = glossCache[BOOK.id];
         if (gloss && gloss[w]) {
-          return { meaning: gloss[w], source: 'Glossário da Estante Aberta · função alfa' };
+          return { meaning: gloss[w], source: 'Glossário da Estante Aberta' };
         }
-        var pack = alfaCache[BOOK.id];
+        var pack = significadosCache[BOOK.id];
         // Nome próprio não puxa verbete de palavra comum: Cotrim é
         // personagem do livro, não a antiga moeda portuguesa (correção
         // do Giam, 21/12/2026). Vale a marca do pacote (nomes marcados
@@ -4433,7 +4444,7 @@
         // nome próprio.
         if (pack && pack.referencias && pack.referencias[w]) {
           return { meaning: pack.referencias[w],
-            source: 'Referência citada · função alfa' };
+            source: 'Referência citada' };
         }
         var isProper = false;
         if (pack && pack.proprios && pack.proprios.indexOf(w) !== -1) isProper = true;
@@ -4443,34 +4454,34 @@
             ? pack.defs[pack.mapa[w]] : '';
           if (/personagem do livro|nome próprio|sobrenome de|cidade|continente|defunto autor|forma antiga e popular de tratar|poeta romano|capital de/i.test(def)) {
             return { meaning: def,
-              source: 'Nome próprio na obra · função alfa' };
+              source: 'Nome próprio na obra' };
           }
           return { meaning: 'Nome próprio na obra: é nome de personagem, lugar ou referência citada no livro, não palavra comum para buscar no dicionário.',
-            source: 'Função alfa · nome próprio' };
+            source: 'Nome próprio na obra' };
         }
         if (pack && pack.mapa && typeof pack.mapa[w] === 'number') {
           return { meaning: pack.defs[pack.mapa[w]],
-            source: 'Dicionário Aberto (1913), guardado no aparelho · função alfa' };
+            source: 'Dicionário Aberto (1913), guardado no aparelho' };
         }
         if (!pack) {
-          return { meaning: 'O pacote de significados da função alfa ainda está carregando neste aparelho. Toque de novo daqui a pouco.',
-            source: 'Função alfa' };
+          return { meaning: 'O pacote de significados ainda está carregando neste aparelho. Toque de novo daqui a pouco.',
+            source: 'Significados' };
         }
-        return { meaning: 'Sem significado guardado para esta palavra nesta função alfa. Pode ser nome próprio, palavra estrangeira ou forma rara.',
-          source: 'Função alfa' };
+        return { meaning: 'Sem significado guardado para esta palavra. Pode ser nome próprio, palavra estrangeira ou forma rara.',
+          source: 'Significados' };
       }
-      function paintAlfaBadge() {
+      function paintPalavraBadge() {
         var head = document.querySelector('.part-head');
         if (!head) return;
-        var badge = document.getElementById('alfaBadge');
+        var badge = document.getElementById('palavraBadge');
         if (!badge) {
           badge = document.createElement('span');
-          badge.id = 'alfaBadge';
-          badge.className = 'alfa-badge';
-          badge.textContent = 'Função alfa: toque numa palavra para ver o significado';
+          badge.id = 'palavraBadge';
+          badge.className = 'palavra-badge';
+          badge.textContent = 'Toque numa palavra para ver o significado';
           head.appendChild(badge);
         }
-        badge.hidden = !alfaActive();
+        badge.hidden = !significadosActive();
       }
       /* ---- Modos de leitura: ler e ouvir (padrão), só ler (sem player,
          página só com o texto) e só ouvir (capa grande, texto escondido).
@@ -5625,7 +5636,7 @@
         document.getElementById('glossMeaning').textContent = g.getAttribute('data-significado');
         var src = document.getElementById('glossSource');
         if (src) {
-          var fonte = alfaActive() ? 'Glossário da Estante Aberta · função alfa' : '';
+          var fonte = significadosActive() ? 'Glossário da Estante Aberta' : '';
           src.textContent = fonte;
           src.hidden = !fonte;
         }
@@ -5643,8 +5654,8 @@
         glossPop.style.left = x + 'px';
         glossPop.style.top = Math.max(8, y) + 'px';
       }
-      function openAlfaWordPop(word, rect, properContext) {
-        var found = alfaMeaning(word, properContext);
+      function openPalavraPop(word, rect, properContext) {
+        var found = palavraMeaning(word, properContext);
         glossAnchor = null;
         document.getElementById('glossWord').textContent = word;
         document.getElementById('glossMeaning').textContent = found.meaning;
@@ -5704,7 +5715,7 @@
         ppPauses = [];
         ppLastT = null;
         closeGlossPop(false, false);
-        paintAlfaBadge();
+        paintPalavraBadge();
         cur = i;
         partLoadedAt = Date.now();
         partPlayedSec = (typeof startAt === 'number' && startAt > 0) ? startAt : 0;
@@ -6104,10 +6115,10 @@
           else openGlossPop(g);
           return;
         }
-        // Função alfa (piloto Brás Cubas, só aparelho marcado): toque em
-        // qualquer palavra abre o significado sem pausar a narração.
-        // Neste modo o toque não pula o áudio para a frase.
-        if (alfaActive()) {
+        // Livro com pacote de significados: toque em qualquer palavra
+        // abre o significado sem pausar a narração. Neste modo o toque
+        // não pula o áudio para a frase.
+        if (significadosActive()) {
           var sent = e.target.closest ? e.target.closest('.s') : null;
           if (!sent) return;
           // Sem isto o clique sobe até o document, que fecha o balão
@@ -6166,7 +6177,7 @@
           var wr = document.createRange();
           wr.setStart(node, ini);
           wr.setEnd(node, fim);
-          openAlfaWordPop(palavra, wr.getBoundingClientRect(), properContext);
+          openPalavraPop(palavra, wr.getBoundingClientRect(), properContext);
           return;
         }
         var t = e.target;
@@ -7372,9 +7383,9 @@
           step();
         });
         ensureGlossario(BOOK, step);
-        // pacote alfa baixa em paralelo e nunca segura a abertura;
-        // sem marca no aparelho, ensureAlfa nem baixa nada
-        ensureAlfa(BOOK);
+        // pacote de significados baixa em paralelo e nunca segura a
+        // abertura; livro fora da lista nem baixa nada
+        ensureSignificados(BOOK);
       }
       document.getElementById('bookLoadRetry').addEventListener('click', function () {
         loadRetries++;
@@ -7812,7 +7823,7 @@
           ppNote: 'Ainda não há narração em inglês, francês e espanhol europeu.',
           fullNote: 'Este livro já tem todas as versões que a estante oferece: português, inglês e espanhol (latino e europeu), cada uma com texto, narração e progresso próprios.',
           eticaNote: 'Ainda não há narração no latim, o idioma original, nem em espanhol.',
-          esopoNote: 'Ainda não há narração no grego, o idioma original, nem em inglês e espanhol.',
+          esopoNote: 'Ainda não há narração no grego, o idioma original, nem em espanhol.',
           alienistaNote: 'Ainda não há narração em inglês e espanhol.',
           cincoNote: 'Ainda não há narração pro original em alemão.',
           ateneuNote: 'Ainda não há narração em inglês e espanhol.',
