@@ -1142,7 +1142,60 @@
 }
 
     </style>
-  <script data-goatcounter="https://estanteaberta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    // Contador agregado e anonimo (GoatCounter, sem cookies).
+    // Marca local opcional, guardada so neste aparelho, para as visitas
+    // de quem mantem a estante nao entrarem na contagem. A chave chega
+    // uma unica vez pela URL e e conferida pelo resumo SHA-256: a chave
+    // em si nao fica escrita neste codigo publico. Nenhum dado novo e
+    // coletado e nenhum leitor e identificado por causa disto.
+    (function () {
+      var KEY = 'estante-nao-contar-visitas';
+      var HASH = '075d815665572dd82f435f548b1f72f25166db90216a2bc41fea96efb60cd22d';
+      function marked() {
+        try { return window.localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+      }
+      function loadCounter() {
+        if (marked()) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.setAttribute('data-goatcounter', 'https://estanteaberta.goatcounter.com/count');
+        s.src = '//gc.zgo.at/count.js';
+        document.head.appendChild(s);
+      }
+      function cleanUrl() {
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.delete('dono');
+          u.searchParams.delete('desfazer');
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      }
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var token = params.get('dono');
+        if (token && window.crypto && window.crypto.subtle && window.TextEncoder) {
+          window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)).then(function (buf) {
+            var bytes = new Uint8Array(buf);
+            var hex = '';
+            for (var i = 0; i < bytes.length; i++) {
+              hex += ('0' + bytes[i].toString(16)).slice(-2);
+            }
+            if (hex === HASH) {
+              try {
+                if (params.get('desfazer') === '1') window.localStorage.removeItem(KEY);
+                else window.localStorage.setItem(KEY, '1');
+              } catch (e) {}
+            }
+            cleanUrl();
+            loadCounter();
+          }, function () { cleanUrl(); loadCounter(); });
+          return;
+        }
+      } catch (e) {}
+      loadCounter();
+    })();
+  </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Onde ler clássicos de graça com leitura acompanhada?", "acceptedAnswer": {"@type": "Answer", "text": "Na Estante Aberta, biblioteca gratuita de clássicos em domínio público para ler e ouvir, com o texto acompanhando a narração, sem conta e sem cadastro."}}, {"@type": "Question", "name": "A Estante Aberta é boa para quem tem dificuldade de leitura?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A leitura acompanhada destaca o trecho narrado, há glossário de palavras difíceis e modos só ouvir, só ler e ler e ouvir."}}, {"@type": "Question", "name": "Precisa criar conta para usar a Estante Aberta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Não há conta obrigatória nem coleta de dados pessoais; o progresso fica no aparelho do leitor."}}]}</script><meta name="google-site-verification" content="yzgWmFwwnRfLREsB_yY2sB2hF03COUegk1F16eXm6Yg" /></head>
   <body class="on-shelf">
     <div id="shelfView">
@@ -7357,6 +7410,7 @@
         return true;
       }
       function countBookOpen(id, title) {
+        try { if (window.localStorage.getItem('estante-nao-contar-visitas') === '1') return; } catch (e) {}
         if (bookCountSent[id]) return;
         bookCountSent[id] = 1;
         bookCountQueue.push({ id: id, title: title || id });
