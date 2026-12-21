@@ -5576,17 +5576,11 @@
          junto com o texto enquanto a página acompanha a narração. */
       var glossPop = document.getElementById('glossPop');
       var glossAnchor = null;
-      var alfaResumePlay = false;
-      function alfaPauseForPop() {
-        if (!alfaActive()) return;
-        if (audio && !audio.paused && !audio.ended) {
-          alfaResumePlay = true;
-          audio.pause();
-        }
-      }
+      // Abrir significado nunca pausa a narração: pausar parecia
+      // defeito do player (correção do Giam, 21/12/2026). A narração
+      // segue tocando e fechar o balão não retoma nada.
       function openGlossPop(g) {
         glossAnchor = g;
-        alfaPauseForPop();
         document.getElementById('glossWord').textContent = g.getAttribute('data-palavra');
         document.getElementById('glossMeaning').textContent = g.getAttribute('data-significado');
         var src = document.getElementById('glossSource');
@@ -5612,7 +5606,6 @@
       function openAlfaWordPop(word, rect) {
         var found = alfaMeaning(word);
         glossAnchor = null;
-        alfaPauseForPop();
         document.getElementById('glossWord').textContent = word;
         document.getElementById('glossMeaning').textContent = found.meaning;
         var src = document.getElementById('glossSource');
@@ -5630,21 +5623,11 @@
         glossPop.style.left = x + 'px';
         glossPop.style.top = Math.max(8, y) + 'px';
       }
-      function closeGlossPop(refocus, resume) {
-        if (!glossPop || glossPop.hidden) { alfaResumePlay = false; return; }
+      function closeGlossPop(refocus) {
+        if (!glossPop || glossPop.hidden) return;
         glossPop.hidden = true;
         if (refocus && glossAnchor && glossAnchor.focus) glossAnchor.focus();
         glossAnchor = null;
-        // Na função alfa, fechar o significado retoma a narração de onde
-        // parou, se ela estava tocando quando o significado abriu.
-        // Fechamento interno (troca de parte/modo) passa resume=false.
-        var shouldResume = resume !== false && alfaResumePlay;
-        alfaResumePlay = false;
-        if (shouldResume && currentView === 'reader' && !readOnly &&
-            audio && audio.paused && !audio.ended && audio.src) {
-          userPaused = false;
-          tryPlay();
-        }
       }
       document.getElementById('glossClose').addEventListener('click', function () {
         closeGlossPop(true);
@@ -6082,8 +6065,8 @@
           return;
         }
         // Função alfa (piloto Brás Cubas, só aparelho marcado): toque em
-        // qualquer palavra abre o significado e pausa a narração; fechar
-        // retoma. Neste modo o toque não pula o áudio para a frase.
+        // qualquer palavra abre o significado sem pausar a narração.
+        // Neste modo o toque não pula o áudio para a frase.
         if (alfaActive()) {
           var sent = e.target.closest ? e.target.closest('.s') : null;
           if (!sent) return;
