@@ -4426,6 +4426,15 @@
         // que também aparece capitalizada fica de fora pela lista
         // "comuns". Identificação certa já guardada (Brás, Quincas,
         // Lisboa) continua valendo em vez do aviso genérico.
+        // Referência real citada no texto (Stendhal é escritor, Sterne
+        // e Lamb também): identificação curta guardada no pacote
+        // local, sem spoiler. Glossário da Estante já mandou acima;
+        // personagem da obra não entra aqui e segue com aviso de
+        // nome próprio.
+        if (pack && pack.referencias && pack.referencias[w]) {
+          return { meaning: pack.referencias[w],
+            source: 'Referência citada · função alfa' };
+        }
         var isProper = false;
         if (pack && pack.proprios && pack.proprios.indexOf(w) !== -1) isProper = true;
         else if (properContext && !(pack && pack.comuns && pack.comuns.indexOf(w) !== -1)) isProper = true;
