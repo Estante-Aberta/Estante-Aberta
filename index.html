@@ -4401,13 +4401,33 @@
         el.onerror = done;
         document.head.appendChild(el);
       }
-      function alfaMeaning(word) {
+      function alfaMeaning(word, properContext) {
         var w = String(word || '').toLowerCase();
         var gloss = glossCache[BOOK.id];
         if (gloss && gloss[w]) {
           return { meaning: gloss[w], source: 'Glossário da Estante Aberta · função alfa' };
         }
         var pack = alfaCache[BOOK.id];
+        // Nome próprio não puxa verbete de palavra comum: Cotrim é
+        // personagem do livro, não a antiga moeda portuguesa (correção
+        // do Giam, 21/12/2026). Vale a marca do pacote (nomes marcados
+        // na produção) e a maiúscula no meio da frase; palavra comum
+        // que também aparece capitalizada fica de fora pela lista
+        // "comuns". Identificação certa já guardada (Brás, Quincas,
+        // Lisboa) continua valendo em vez do aviso genérico.
+        var isProper = false;
+        if (pack && pack.proprios && pack.proprios.indexOf(w) !== -1) isProper = true;
+        else if (properContext && !(pack && pack.comuns && pack.comuns.indexOf(w) !== -1)) isProper = true;
+        if (isProper) {
+          var def = (pack && pack.mapa && typeof pack.mapa[w] === 'number')
+            ? pack.defs[pack.mapa[w]] : '';
+          if (/personagem do livro|nome próprio|sobrenome de|cidade|continente|defunto autor|forma antiga e popular de tratar|poeta romano|capital de/i.test(def)) {
+            return { meaning: def,
+              source: 'Nome próprio na obra · função alfa' };
+          }
+          return { meaning: 'Nome próprio na obra: é nome de personagem, lugar ou referência citada no livro, não palavra comum para buscar no dicionário.',
+            source: 'Função alfa · nome próprio' };
+        }
         if (pack && pack.mapa && typeof pack.mapa[w] === 'number') {
           return { meaning: pack.defs[pack.mapa[w]],
             source: 'Dicionário Aberto (1913), guardado no aparelho · função alfa' };
@@ -5603,8 +5623,8 @@
         glossPop.style.left = x + 'px';
         glossPop.style.top = Math.max(8, y) + 'px';
       }
-      function openAlfaWordPop(word, rect) {
-        var found = alfaMeaning(word);
+      function openAlfaWordPop(word, rect, properContext) {
+        var found = alfaMeaning(word, properContext);
         glossAnchor = null;
         document.getElementById('glossWord').textContent = word;
         document.getElementById('glossMeaning').textContent = found.meaning;
@@ -6100,10 +6120,33 @@
             closeGlossPop();
             return;
           }
+          // Maiúscula no meio da frase é sinal de nome próprio; no
+          // começo da frase, palavra comum também vem capitalizada e
+          // não pode virar nome próprio. O antes da palavra sai do
+          // texto da frase até o ponto tocado.
+          var properContext = false;
+          if (/[A-ZÀ-ÖØ-Þ]/.test(palavra[0]) && palavra !== palavra.toUpperCase()) {
+            var antes = '';
+            var walker = document.createTreeWalker(sent, NodeFilter.SHOW_TEXT);
+            var tn;
+            while ((tn = walker.nextNode())) {
+              if (tn === node) { antes += texto.slice(0, ini); break; }
+              antes += tn.textContent || '';
+            }
+            var trimmed = antes.replace(/\s+$/, '');
+            if (trimmed) {
+              var lastChar = trimmed[trimmed.length - 1];
+              var prevWord = (trimmed.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+$/) || [''])[0];
+              var sentenceStart = '.!?…:;—–-“"‘\'«('.indexOf(lastChar) !== -1;
+              // "Dr. Cotrim": ponto de abreviatura não começa frase
+              if (lastChar === '.' && /^(dr|sr|sra|etc)$/i.test(prevWord)) sentenceStart = false;
+              properContext = !sentenceStart;
+            }
+          }
           var wr = document.createRange();
           wr.setStart(node, ini);
           wr.setEnd(node, fim);
-          openAlfaWordPop(palavra, wr.getBoundingClientRect());
+          openAlfaWordPop(palavra, wr.getBoundingClientRect(), properContext);
           return;
         }
         var t = e.target;
