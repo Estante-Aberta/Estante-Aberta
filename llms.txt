@@ -32,7 +32,7 @@ A Estante Aberta reúne clássicos completos em português (e outros idiomas qua
 
 Textos em domínio público ou com licença indicada em cada livro. Narrações sob Creative Commons BY 4.0 com crédito à Estante Aberta e à fonte do texto de cada livro (Ética em português: CC BY-SA 3.0). Código do site sob GNU GPL v3.
 - [Ética, Baruch Spinoza](https://estante-aberta.github.io/Estante-Aberta/livro/etica.html): ler e ouvir grátis, completo em português e em inglês (The Ethics, tradução de R. H. M. Elwes).
-- [Fábulas de Esopo, Esopo](https://estante-aberta.github.io/Estante-Aberta/livro/esopo.html): ler e ouvir grátis, completo em português.
+- [Fábulas de Esopo, Esopo](https://estante-aberta.github.io/Estante-Aberta/livro/esopo.html): ler e ouvir grátis, completo em português e em inglês (Three Hundred Aesop's Fables, tradução de George Fyler Townsend, 1867, com prefácio, Vida de Esopo e 313 fábulas, recorte maior que as 92 da edição em português).
 - [O Alienista, Machado de Assis](https://estante-aberta.github.io/Estante-Aberta/livro/alienista.html): ler e ouvir grátis, completo em português.
 - [Cinco Lições de Psicanálise, Sigmund Freud](https://estante-aberta.github.io/Estante-Aberta/livro/cinco-licoes.html): ler e ouvir grátis, completo em português, em inglês (The Origin and Development of Psychoanalysis, tradução de Harry W. Chase) e em espanhol (Cinco conferencias sobre psicoanálisis, tradução de Luis López-Ballesteros, 1922).
 - [O Ateneu, Raul Pompeia](https://estante-aberta.github.io/Estante-Aberta/livro/ateneu.html): ler e ouvir grátis, completo em português.
