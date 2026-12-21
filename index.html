@@ -6087,6 +6087,10 @@
         if (alfaActive()) {
           var sent = e.target.closest ? e.target.closest('.s') : null;
           if (!sent) return;
+          // Sem isto o clique sobe até o document, que fecha o balão
+          // recém-aberto no mesmo toque (só palavra do glossário parava
+          // a propagação, por isso só as sinalizadas abriam).
+          e.stopPropagation();
           var range = null;
           if (document.caretRangeFromPoint) {
             range = document.caretRangeFromPoint(e.clientX, e.clientY);
