@@ -527,6 +527,7 @@
          o resto aparece no painel de detalhes dentro do livro */
       .book-card .book-credit, .book-card .correction-note, .book-card .sinopse-btn, .book-card .book-desc,
       .book-card .book-meta, .book-card .langctl, .book-card .lang-other-btn, .book-card .lang-pills,
+      .book-card .country-note, .book-card .lang-unavail,
       .book-card .book-prog, .book-card .open-btn, .book-card .state-row {
         display: none !important;
       }
@@ -589,6 +590,25 @@
       .book-details .langctl { margin: 0 10px 11px 0; vertical-align: middle; }
       .book-details .lang-other-btn { margin: 0 0 11px; }
       .book-details .lang-pills { margin: 0 0 11px; }
+      /* Aviso de país: obra livre no Brasil, mas ainda protegida nos
+         Estados Unidos ou na França. Aparece na ficha para todo mundo,
+         sem perguntar país, sem coletar dado e sem bloquear ninguém. */
+      .country-note {
+        margin: 0 0 12px; padding: 11px 12px; border-radius: 10px;
+        background: var(--bg); border: 1px solid var(--line);
+        font-size: .92rem; line-height: 1.5; color: var(--ink);
+      }
+      .country-note strong { display: block; margin-bottom: 3px; }
+      /* Idioma sem tradução ou sem gravação ainda: mensagem no lugar
+         do botão de ouvir, sem baixar nada e sem quebrar o leitor. */
+      .lang-unavail {
+        margin: 0 0 12px; padding: 12px; border-radius: 10px; text-align: center;
+        background: var(--bg); border: 1px dashed var(--line); color: var(--ink);
+      }
+      .lang-unavail[hidden] { display: none; }
+      .lang-unavail strong { display: block; font-size: .98rem; margin-bottom: 4px; }
+      .lang-unavail span { display: block; font-size: .88rem; line-height: 1.45; color: var(--ink-soft); }
+      .req-modal-card .lang-unavail { text-align: left; }
       .book-details .state-row { flex-direction: row; flex-wrap: wrap; margin-top: 4px; }
       .book-details .state-btn { flex: 1 1 140px; }
 
@@ -1534,6 +1554,7 @@
                 <div class="langctl" role="group" aria-label="Idioma de Vidas Secas">
                   <button type="button" data-set-lang="pt" data-book="vidas-secas" aria-pressed="true">Português</button>
                 </div>
+                <p class="country-note"><strong>Nos Estados Unidos, esta obra ainda está protegida.</strong>No Brasil ela já é livre, e é por isso que está aqui. Lá o prazo ainda não acabou, então ela não está disponível lá.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="vidas-secas">Outros idiomas</button>
                 <div class="track"><div id="vsBar" style="width:0%"></div></div>
                 <p class="book-prog" id="vsProg"></p>
@@ -1933,6 +1954,7 @@
                   <button type="button" data-set-lang="pt" data-book="pequeno-principe" aria-pressed="true">Português</button>
                   <button type="button" data-set-lang="es-MX" data-book="pequeno-principe" aria-pressed="false">Español latino</button>
                 </div>
+                <p class="country-note"><strong>Nos Estados Unidos e na França, esta obra ainda está protegida.</strong>No Brasil ela já é livre, e é por isso que está aqui. Naqueles países o prazo ainda não acabou, então ela não está disponível lá.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="pequeno-principe">Outros idiomas</button>
                 <div class="track"><div id="ppBar" style="width:0%"></div></div>
                 <p class="book-prog" id="ppProg"></p>
@@ -2017,6 +2039,7 @@
                 <div class="langctl" role="group" aria-label="Idioma de A Terra dos Meninos Pelados">
                   <button type="button" data-set-lang="pt" data-book="terra-meninos-pelados" aria-pressed="true">Português</button>
                 </div>
+                <p class="country-note"><strong>Nos Estados Unidos, esta obra ainda está protegida.</strong>No Brasil ela já é livre, e é por isso que está aqui. Lá o prazo ainda não acabou, então ela não está disponível lá.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="terra-meninos-pelados">Outros idiomas</button>
                 <div class="track"><div id="tmpBar" style="width:0%"></div></div>
                 <p class="book-prog" id="tmpProg"></p>
@@ -2177,6 +2200,7 @@
                 <div class="langctl" role="group" aria-label="Idioma de A Revolução dos Bichos">
                   <button type="button" data-set-lang="pt" data-book="revolucao-dos-bichos" aria-pressed="true">Português</button>
                 </div>
+                <p class="country-note"><strong>Nos Estados Unidos, esta obra ainda está protegida.</strong>No Brasil ela já é livre, e é por isso que está aqui. Lá o prazo ainda não acabou, então ela não está disponível lá.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="revolucao-dos-bichos">Outros idiomas</button>
                 <div class="track"><div id="rbBar" style="width:0%"></div></div>
                 <p class="book-prog" id="rbProg"></p>
@@ -3408,6 +3432,7 @@
         <p class="lang-modal-sec" id="langAvailTitle">Disponível neste livro</p>
         <div class="lang-avail-row" id="langAvailList"></div>
         <p class="lang-note" id="langNote"></p>
+        <div class="lang-unavail" id="langUnavail" role="status" hidden></div>
         <p class="lang-modal-sec" id="langReqTitle">Pedir um idioma que falta</p>
         <div class="lang-req-row" id="langReqRow"></div>
         <p class="lang-hint" id="langReqHint">O pedido fica anotado neste aparelho e entra na lista de idiomas pedidos desta estante.</p>
@@ -4800,6 +4825,15 @@
         LANG_FIELDS.forEach(function (k) { if (src[k] !== undefined) book[k] = src[k]; });
         book.lang = (src === book.pt) ? 'pt' : lang;
       }
+      // Motivo curto quando o idioma tocado ainda não tem áudio.
+      // Sem inventar: só afirma proteção onde a auditoria conferiu.
+      function missingLangReason(bookId, lang) {
+        if (bookId === 'pequeno-principe' && lang === 'en') return 'Nos Estados Unidos esta obra ainda está protegida, então a narração em inglês ainda não pode entrar.';
+        if (bookId === 'pequeno-principe' && lang === 'fr') return 'Na França esta obra ainda está protegida, então a narração em francês ainda não pode entrar.';
+        if (bookId === 'revolucao-dos-bichos' && lang === 'en') return 'Nos Estados Unidos esta obra ainda está protegida, então a narração em inglês ainda não pode entrar.';
+        if ((bookId === 'vidas-secas' || bookId === 'terra-meninos-pelados') && lang === 'en') return 'Nos Estados Unidos esta obra ainda está protegida, e ainda não há narração em inglês aqui.';
+        return 'Ainda não há narração neste idioma nesta estante. Quando houver, ela entra aqui.';
+      }
       // Alternativa C: gera a linha de selos de idioma de cada cartão a
       // partir de bookLangs(), igual em todos os livros, no lugar dos
       // botões repetidos no HTML. Na prateleira a linha fica escondida
@@ -4834,7 +4868,8 @@
             var miss = document.createElement('button');
             miss.type = 'button';
             miss.className = 'lang-pill is-missing';
-            miss.setAttribute('data-other-lang', id);
+            miss.setAttribute('data-missing-lang', 'en');
+            miss.setAttribute('data-book', id);
             miss.setAttribute('aria-label', 'English: ainda não há narração em inglês neste livro');
             miss.textContent = 'English \u2014';
             row.appendChild(miss);
@@ -4845,9 +4880,29 @@
           link.setAttribute('data-other-lang', id);
           link.textContent = 'Outros idiomas \u2192';
           row.appendChild(link);
+          var unavail = document.createElement('div');
+          unavail.className = 'lang-unavail';
+          unavail.setAttribute('role', 'status');
+          unavail.hidden = true;
           var oldCtl = card.querySelector('.langctl');
           var anchor = oldCtl || other;
           anchor.parentNode.insertBefore(row, anchor);
+          anchor.parentNode.insertBefore(unavail, anchor);
+          row.querySelectorAll('[data-missing-lang]').forEach(function (missBtn) {
+            missBtn.addEventListener('click', function () {
+              unavail.innerHTML = '';
+              var strong = document.createElement('strong');
+              strong.textContent = 'Áudio ainda não disponível neste idioma';
+              var span = document.createElement('span');
+              span.textContent = missingLangReason(id, missBtn.getAttribute('data-missing-lang'));
+              unavail.appendChild(strong);
+              unavail.appendChild(span);
+              unavail.hidden = false;
+            });
+          });
+          row.querySelectorAll('[data-set-lang]').forEach(function (okBtn) {
+            okBtn.addEventListener('click', function () { unavail.hidden = true; });
+          });
           if (oldCtl) oldCtl.parentNode.removeChild(oldCtl);
           other.parentNode.removeChild(other);
         });
@@ -7698,7 +7753,7 @@
         var info = card.querySelector('.book-info');
         if (!info) return;
         var sels = ['.book-status', '.book-credit', '.correction-note', '.sinopse-btn', '.book-desc', '.book-meta',
-          '.lang-pills', '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
+          '.country-note', '.lang-pills', '.lang-unavail', '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
         sels.forEach(function (sel) {
           var node = info.querySelector(sel);
           if (!node) return;
@@ -8065,6 +8120,8 @@
           });
           availRow.appendChild(b);
         });
+        var unavailEl = document.getElementById('langUnavail');
+        if (unavailEl) unavailEl.hidden = true;
         var note = langNoteFor(bookId, inReader ? (BOOK.lang || 'pt') : 'pt');
         var noteEl = document.getElementById('langNote');
         noteEl.textContent = note;
@@ -8077,7 +8134,6 @@
         var candidates = ['en', 'es-MX', 'es-ES', 'it', 'fr', 'de'].filter(function (l) {
           if (avail.indexOf(l) >= 0) return false;
           if (bookId === 'o-cortico' && (l === 'es-MX' || l === 'es-ES')) return false;
-          if (bookId === 'pequeno-principe' && (l === 'en' || l === 'fr')) return false;
           return true;
         });
         var pedidos = langPedidos();
@@ -8090,13 +8146,26 @@
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
           b.textContent = (LANG_NAMES[l] || l) + (on ? ' ✓' : '');
           b.addEventListener('click', function () {
+            var box = document.getElementById('langUnavail');
+            if (box) {
+              box.innerHTML = '';
+              var strong = document.createElement('strong');
+              strong.textContent = 'Áudio ainda não disponível neste idioma';
+              var span = document.createElement('span');
+              span.textContent = missingLangReason(bookId, l);
+              box.appendChild(strong);
+              box.appendChild(span);
+              box.hidden = false;
+            }
             var all = langPedidos();
             var arr = all[bookId] || [];
             var i = arr.indexOf(l);
             if (i >= 0) { arr.splice(i, 1); } else { arr.push(l); }
             all[bookId] = arr;
             saveLangPedidos(all);
-            openLangModal(bookId);
+            var nowOn = arr.indexOf(l) >= 0;
+            b.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+            b.textContent = (LANG_NAMES[l] || l) + (nowOn ? ' \u2713' : '');
           });
           row.appendChild(b);
         });
