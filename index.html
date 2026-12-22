@@ -4457,13 +4457,16 @@
          recarregar a página em loop. */
       var textCache = {};
       window.__estanteTexto = function (id, lang, parts) {
-        if (id && lang && parts && parts.length) textCache[id + '|' + lang] = parts;
+        // chave sempre em minúsculas: arquivo que se registra como
+        // "es-mx" e livro que pede "es-MX" têm de se encontrar
+        // (defeito do Pequeno Príncipe em espanhol, 22/12/2026).
+        if (id && lang && parts && parts.length) textCache[id + '|' + String(lang).toLowerCase()] = parts;
       };
       function variantOf(book, lang) {
         return (lang === 'pt') ? (book.pt || book) : book[lang];
       }
       function ensureParts(book, lang, retry, cb) {
-        var key = book.id + '|' + lang;
+        var key = book.id + '|' + String(lang).toLowerCase();
         function done(parts) {
           var v = variantOf(book, lang);
           if (v) v.parts = parts;
