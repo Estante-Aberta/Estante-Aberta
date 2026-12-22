@@ -542,7 +542,7 @@
          o resto aparece no painel de detalhes dentro do livro */
       .book-card .book-credit, .book-card .correction-note, .book-card .sinopse-btn, .book-card .book-desc,
       .book-card .book-meta, .book-card .langctl, .book-card .lang-other-btn, .book-card .lang-pills,
-      .book-card .country-note, .book-card .lang-unavail,
+      .book-card .country-note, .book-card .lang-soon-note, .book-card .lang-unavail,
       .book-card .book-prog, .book-card .open-btn, .book-card .state-row {
         display: none !important;
       }
@@ -608,12 +608,12 @@
       /* Aviso de país: obra livre no Brasil, mas ainda protegida nos
          Estados Unidos ou na França. Aparece na ficha para todo mundo,
          sem perguntar país, sem coletar dado e sem bloquear ninguém. */
-      .country-note {
+      .country-note, .lang-soon-note {
         margin: 0 0 12px; padding: 11px 12px; border-radius: 10px;
         background: var(--bg); border: 1px solid var(--line);
         font-size: .92rem; line-height: 1.5; color: var(--ink);
       }
-      .country-note strong { display: block; margin-bottom: 3px; }
+      .country-note strong, .lang-soon-note strong { display: block; margin-bottom: 3px; }
       /* Idioma sem tradução ou sem gravação ainda: mensagem no lugar
          do botão de ouvir, sem baixar nada e sem quebrar o leitor. */
       .lang-unavail {
@@ -1397,8 +1397,9 @@
                 <p class="book-credit" lang="pt-BR">Fonte do texto: <a href="https://www.gutenberg.org/ebooks/67740" target="_blank" rel="noopener">Project Gutenberg #67740</a> · edição de 1890 · ortografia atualizada pela Estante Aberta</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Iracema, a virgem dos lábios de mel, e o guerreiro branco Martim: o amor que nasce entre dois mundos nas terras do Ceará, e o filho que nasce dele.</p>
+                <p class="book-desc" hidden>Iracema, a virgem dos lábios de mel, e o guerreiro branco Martim: o amor que nasce entre dois mundos nas terras do Ceará, e o filho que nasce dele. Entrará em breve também em inglês.</p>
                 <p class="book-meta">38 partes · 3 h 39 min de narração</p>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Tradução de Isabel Burton (1886), em domínio público, transcrição do <a href="https://en.wikisource.org/wiki/Iraçéma:_the_Honey-lips,_a_Legend_of_Brazil" target="_blank" rel="noopener">Wikisource em inglês</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="iracema">Outros idiomas</button>
                 <div class="track"><div id="irBar" style="width:0%"></div></div>
                 <p class="book-prog" id="irProg"></p>
@@ -1898,11 +1899,12 @@
                 <p class="book-credit" lang="pt-BR">Tradução de Isolino Caramalho (Lisboa, Gleba, 1937), em domínio público · ortografia atualizada pela Estante Aberta. A segunda parte ficou fragmentária, porque o próprio Gógol queimou o resto do manuscrito; está publicado como ele deixou, sem inventar final.</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Um viajante misterioso percorre a Rússia comprando servos que já morreram, mas ainda constam nos registros. Sátira afiada sobre ambição, burocracia e uma sociedade que trata gente como papel.</p>
+                <p class="book-desc" hidden>Um viajante misterioso percorre a Rússia comprando servos que já morreram, mas ainda constam nos registros. Sátira afiada sobre ambição, burocracia e uma sociedade que trata gente como papel. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="amMeta">168 partes · 15 h 12 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Almas Mortas">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="almas-mortas" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Tradução de Constance Garnett (1922), em domínio público, edição digitalizada no <a href="https://ia801406.us.archive.org/33/items/deadsoulsgog00gogouoft/deadsoulsgog00gogouoft.pdf" target="_blank" rel="noopener">Internet Archive</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="almas-mortas">Outros idiomas</button>
                 <div class="track"><div id="amBar" style="width:0%"></div></div>
                 <p class="book-prog" id="amProg"></p>
@@ -1950,11 +1952,12 @@
                 <p class="book-credit" lang="pt-BR">Original em domínio público, tradução brasileira de Adauto Lúcio Caetano Villela, <a href="https://doi.org/10.26512/belasinfieis.v10.n1.2021.32822" target="_blank" rel="noopener">Revista Belas Infiéis</a> (CC BY 4.0, crédito ao tradutor e à revista)</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Depois de um jantar pesado e muito vinho, um homem recebe a visita do Anjo do Estranho e passa a sofrer uma sequência de azares cada vez mais absurdos. Poe em modo cômico, rindo do acaso.</p>
+                <p class="book-desc" hidden>Depois de um jantar pesado e muito vinho, um homem recebe a visita do Anjo do Estranho e passa a sofrer uma sequência de azares cada vez mais absurdos. Poe em modo cômico, rindo do acaso. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="poeMeta">5 partes · 27 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de O Anjo do Estranho">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="anjo-do-estranho" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Texto original de Edgar Allan Poe (1844), em domínio público, no <a href="https://www.gutenberg.org/ebooks/10947" target="_blank" rel="noopener">Project Gutenberg</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="anjo-do-estranho">Outros idiomas</button>
                 <div class="track"><div id="poeBar" style="width:0%"></div></div>
                 <p class="book-prog" id="poeProg"></p>
@@ -2023,11 +2026,12 @@
                 <p class="book-credit" lang="pt-BR">Tradução colaborativa da <a href="https://pt.wikisource.org/wiki/Alice_no_Pa%C3%ADs_das_Maravilhas_(tradu%C3%A7%C3%A3o_colaborativa)" target="_blank" rel="noopener">Wikisource em português</a> (CC BY-SA), a partir do original de Lewis Carroll, em domínio público · ortografia atualizada pela Estante Aberta · gravuras originais de John Tenniel (1865), em domínio público</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Alice cai numa toca e encontra um mundo onde a lógica vira do avesso: Coelho Branco, Chapeleiro Maluco e uma Rainha que quer cortar cabeças.</p>
+                <p class="book-desc" hidden>Alice cai numa toca e encontra um mundo onde a lógica vira do avesso: Coelho Branco, Chapeleiro Maluco e uma Rainha que quer cortar cabeças. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="alMeta">33 partes · 2 h 56 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Alice no País das Maravilhas">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="alice" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Texto original de Lewis Carroll (1865), em domínio público, no <a href="http://www.gutenberg.org/files/11/11-h/11-h.htm" target="_blank" rel="noopener">Project Gutenberg</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="alice">Outros idiomas</button>
                 <div class="track"><div id="alBar" style="width:0%"></div></div>
                 <p class="book-prog" id="alProg"></p>
@@ -2085,11 +2089,12 @@
                 <p class="book-author">Monteiro Lobato · 1920</p>
                 <p class="book-credit" lang="pt-BR">Texto de Monteiro Lobato (1920), em domínio público, a partir da transcrição do <a href="https://pt.wikisource.org/wiki/A_Menina_do_Narizinho_Arrebitado" target="_blank" rel="noopener">Wikisource</a> da primeira edição · desenhos de Voltolino (João Paulo Lemmo Lemmi, 1884-1926), em domínio público · ortografia atualizada pela Estante Aberta. Esta edição traz os 53 desenhos originais de Voltolino, de 1920, no livro todo. Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>O livro que deu origem ao Sítio do Picapau Amarelo: Narizinho, Emília e o reino das águas claras.</p>
+                <p class="book-desc" hidden>O livro que deu origem ao Sítio do Picapau Amarelo: Narizinho, Emília e o reino das águas claras. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="meninaMeta">9 partes · 53 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de A Menina do Narizinho Arrebitado">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="menina-narizinho" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Tradução coletiva do <a href="https://En.wikisource.org/wiki/Translation:The_girl_with_a_turned_up_nose" target="_blank" rel="noopener">Wikisource em inglês</a>, sob licença CC BY 4.0, com crédito à tradução.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="menina-narizinho">Outros idiomas</button>
                 <div class="track"><div id="meninaBar" style="width:0%"></div></div>
                 <p class="book-prog" id="meninaProg"></p>
@@ -2183,11 +2188,12 @@
                 <p class="book-credit" lang="pt-BR">Tradução de D. Fr. Antônio de Sousa, edição de Lisboa, 1785, em domínio público · ortografia atualizada pela Estante Aberta</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>O guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle.</p>
+                <p class="book-desc" hidden>O guia curto do estoicismo: o que depende de nós, o que não depende, e como não entregar a própria paz ao que está fora do nosso controle. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="meMeta">9 partes · 58 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Manual de Epicteto">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="manual-epicteto" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Tradução de Thomas Wentworth Higginson (1865), em domínio público, no <a href="http://www.gutenberg.org/ebooks/45109" target="_blank" rel="noopener">Project Gutenberg</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="manual-epicteto">Outros idiomas</button>
                 <div class="track"><div id="meBar" style="width:0%"></div></div>
                 <p class="book-prog" id="meProg"></p>
@@ -2204,11 +2210,12 @@
                 <p class="book-credit" lang="pt-BR">Texto em domínio público, tradução de <a href="https://livrosdominiopublico.com.br/meditacoes/" target="_blank" rel="noopener">Livros Domínio Público (livrosdominiopublico.com.br/meditacoes)</a>, a partir da versão inglesa de Meric Casaubon (1634) · compartilhamento gratuito sem fins comerciais · ortografia atualizada pela Estante Aberta</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Diário de um imperador romano escrevendo para si mesmo no meio de guerras e doenças: como manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Um dos livros de cabeceira mais lidos do mundo.</p>
+                <p class="book-desc" hidden>Diário de um imperador romano escrevendo para si mesmo no meio de guerras e doenças: como manter a calma, aceitar o que não depende de nós e não perder tempo com o que não importa. Um dos livros de cabeceira mais lidos do mundo. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="maMeta">67 partes · 7 h 02 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Meditações">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="meditacoes" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Tradução de George Long (1862), em domínio público, no <a href="https://www.gutenberg.org/ebooks/15877" target="_blank" rel="noopener">Project Gutenberg</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="meditacoes">Outros idiomas</button>
                 <div class="track"><div id="maBar" style="width:0%"></div></div>
                 <p class="book-prog" id="maProg"></p>
@@ -2247,11 +2254,12 @@
                 <p class="book-credit" lang="pt-BR">Tradução popular da <a href="https://unesacra.com/pt/ler/tradicoes-chinesas/arte-da-guerra/" target="_blank" rel="noopener">Une Sacra</a> (unesacra.com), a partir da versão inglesa de E. F. Calthrop, The Book of War (1908), via Wikisource · licença CC BY-NC-SA 4.0, sem uso comercial e compartilhamento sob a mesma licença.</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Treze capítulos curtos sobre estratégia, terreno, engano e o custo da guerra. Um clássico chinês de mais de dois mil anos que continua sendo lido muito além do campo de batalha.</p>
+                <p class="book-desc" hidden>Treze capítulos curtos sobre estratégia, terreno, engano e o custo da guerra. Um clássico chinês de mais de dois mil anos que continua sendo lido muito além do campo de batalha. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="agMeta">11 partes · 1 h 07 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de A Arte da Guerra">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="arte-da-guerra" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Tradução de E. F. Calthrop (1908), em domínio público, no <a href="https://www.gutenberg.org/files/44024/old/44024.txt" target="_blank" rel="noopener">Project Gutenberg</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="arte-da-guerra">Outros idiomas</button>
                 <div class="track"><div id="agBar" style="width:0%"></div></div>
                 <p class="book-prog" id="agProg"></p>
@@ -2268,11 +2276,12 @@
                 <p class="book-credit" lang="pt-BR">Tradução de <a href="https://livrosdominiopublico.com.br/psicologia-dos-sonhos/" target="_blank" rel="noopener">Livros Domínio Público</a> (livrosdominiopublico.com.br/psicologia-dos-sonhos), a partir do inglês (Dream Psychology, 1920; Project Gutenberg nº 15489), compilação de excertos de A Interpretação dos Sonhos para iniciantes · compartilhamento gratuito sem fins comerciais.</p>
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
-                <p class="book-desc" hidden>Por que a gente sonha o que sonha? Freud apresenta, em linguagem para iniciantes, a ideia de que o sonho tem sentido: é a realização disfarçada de um desejo. Compilação de excertos de A Interpretação dos Sonhos, feita em 1920 para quem está começando.</p>
+                <p class="book-desc" hidden>Por que a gente sonha o que sonha? Freud apresenta, em linguagem para iniciantes, a ideia de que o sonho tem sentido: é a realização disfarçada de um desejo. Compilação de excertos de A Interpretação dos Sonhos, feita em 1920 para quem está começando. Entrará em breve também em inglês.</p>
                 <p class="book-meta" id="psMeta">65 partes · 6 h 37 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de Psicologia dos Sonhos">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="psicologia-dos-sonhos" aria-pressed="true">Português</button>
                 </div>
+                <p class="lang-soon-note" lang="pt-BR"><strong>Entrará em breve também em inglês.</strong> Texto em inglês de Dream Psychology (1920), tradução de M. D. Eder, em domínio público, no <a href="https://www.gutenberg.org/ebooks/15489" target="_blank" rel="noopener">Project Gutenberg</a>.</p>
                 <button class="lang-other-btn" type="button" data-other-lang="psicologia-dos-sonhos">Outros idiomas</button>
                 <div class="track"><div id="psBar" style="width:0%"></div></div>
                 <p class="book-prog" id="psProg"></p>
@@ -7993,7 +8002,7 @@
         var info = card.querySelector('.book-info');
         if (!info) return;
         var sels = ['.book-status', '.book-credit', '.correction-note', '.sinopse-btn', '.book-desc', '.book-meta',
-          '.country-note', '.lang-pills', '.lang-unavail', '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
+          '.country-note', '.lang-soon-note', '.lang-pills', '.lang-unavail', '.langctl', '.lang-other-btn', '.book-prog', '.state-row'];
         sels.forEach(function (sel) {
           var node = info.querySelector(sel);
           if (!node) return;
