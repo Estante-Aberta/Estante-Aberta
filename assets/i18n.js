@@ -202,6 +202,8 @@
     });
   }
 
+  var DARK_TEXT = ["Gente Pobre", "Anne de Green Gables", "Dançando"];
+  function coverSlug(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function coverOverlay(card, l, ptT, e) {
     var img = card.querySelector('img.cover');
     if (!img) return;
@@ -214,15 +216,18 @@
       var ov = document.createElement('span');
       ov.className = 'cover-i18n';
       ov.setAttribute('aria-hidden', 'true');
-      ov.innerHTML = '<span class="ci-shade ci-top"></span><span class="ci-shade ci-bottom"></span>' +
-        '<span class="ci-author"></span><span class="ci-title"></span>' +
-        '<span class="ci-logo">📖<br>Estante Aberta</span>';
+      ov.innerHTML = '<span class="ci-author"></span><span class="ci-rule">· ◆ ·</span><span class="ci-title"></span>';
       wrap.appendChild(ov);
     }
     var ov2 = wrap.querySelector('.cover-i18n');
+    if (!img.dataset.origCover) img.dataset.origCover = img.getAttribute('data-src') || img.getAttribute('src') || '';
+    var wanted = l === 'pt' ? img.dataset.origCover : 'assets/capas-limpas/' + coverSlug(ptT) + '.svg';
+    if (img.hasAttribute('data-src')) img.setAttribute('data-src', wanted);
+    else if (img.getAttribute('src') !== wanted) img.src = wanted;
     if (l === 'pt') { ov2.hidden = true; return; }
     ov2.hidden = false;
-    ov2.querySelector('.ci-author').textContent = (e['author_' + l] || '').toUpperCase();
+    ov2.classList.toggle('ci-dark', DARK_TEXT.indexOf(ptT) >= 0);
+    ov2.querySelector('.ci-author').textContent = e['author_' + l] || '';
     ov2.querySelector('.ci-title').textContent = e[l] || ptT;
   }
 
