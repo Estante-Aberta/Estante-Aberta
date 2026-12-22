@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <script>
+      /* A página já abre em português, inglês ou espanhol conforme o
+         aparelho. Sem isto, a tradução automática do navegador briga
+         com o idioma da página e embaralha os textos. */
+      try {
+        var prefs0 = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'pt'];
+        var dev0 = String(prefs0[0] || '').toLowerCase().slice(0, 2);
+        if (dev0 === 'pt' || dev0 === 'en' || dev0 === 'es') {
+          document.documentElement.setAttribute('translate', 'no');
+          var mt0 = document.createElement('meta');
+          mt0.setAttribute('name', 'google'); mt0.setAttribute('content', 'notranslate');
+          document.head.appendChild(mt0);
+        }
+      } catch (e) {}
+    </script>
+    <script>
       /* Tema claro/escuro: aplica a escolha salva neste aparelho antes da
          página desenhar, para não piscar. Sem escolha, o CSS segue o sistema. */
       try {
