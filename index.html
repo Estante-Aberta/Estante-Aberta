@@ -4815,6 +4815,15 @@
       function storeLang(book, lang) {
         try { localStorage.setItem(book.id + '-lang-v1', lang); } catch (e) {}
       }
+      // A pessoa já escolheu um idioma neste livro alguma vez? Sem escolha
+      // guardada, o livro pode abrir no idioma do progresso salvo; com
+      // escolha guardada, ela manda e o progresso de outro idioma nunca
+      // troca o idioma por cima (defeito do Esopo em 22/12/2026: tocar em
+      // English no cartão e o livro abrir em português por causa do
+      // progresso salvo em português).
+      function hasStoredLang(book) {
+        try { return localStorage.getItem(book.id + '-lang-v1') !== null; } catch (e) { return false; }
+      }
       function applyLang(book, lang) {
         if (!hasVariants(book)) { book.lang = 'pt'; return; }
         if (!book.pt) {
@@ -7852,7 +7861,7 @@
         // escolhido no cartão, o livro abre nesse idioma, já na posição dele
         var lang = chosenLang(book);
         var prog = bookProgress(book);
-        if (prog && prog.lang !== lang) { lang = prog.lang; storeLang(book, lang); }
+        if (!hasStoredLang(book) && prog && prog.lang !== lang) { lang = prog.lang; storeLang(book, lang); }
         applyLang(book, lang);
         loadRetries = 0;
         currentView = 'reader';
