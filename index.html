@@ -235,6 +235,7 @@
 
       .toolbar {
         position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
         background: color-mix(in srgb, var(--bg) 88%, transparent);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
@@ -296,18 +297,19 @@
       }
       #text p { margin: 0 0 1.15em; }
       #text .s { border-radius: 4px; padding: 1px 2px; margin: 0 -2px; cursor: pointer; transition: background-color .08s ease, color .08s ease; }
-      #text .s:hover { background: color-mix(in srgb, var(--hl) 45%, transparent); }
+      #text .s:hover { background: var(--hl); background: color-mix(in srgb, var(--hl) 45%, transparent); }
       #text .s.done { color: var(--read); }
       #text .s.now { background-color: var(--hl); color: var(--hl-ink); background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-position: bottom left; background-size: var(--p, 0%) 3px; }
       /* Glossário: palavra difícil/arcaica com sublinhado pontilhado leve;
          o toque abre o significado sem sair da leitura nem pausar o áudio. */
       #text .gloss {
         text-decoration: underline dotted;
+        text-decoration-color: var(--accent);
         text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
         text-decoration-thickness: 1.5px; text-underline-offset: 4px;
         cursor: help; border-radius: 3px;
       }
-      #text .s.now .gloss { text-decoration-color: color-mix(in srgb, var(--hl-ink) 65%, transparent); }
+      #text .s.now .gloss { text-decoration-color: var(--hl-ink); text-decoration-color: color-mix(in srgb, var(--hl-ink) 65%, transparent); }
       #text .gloss:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .gloss-pop {
         position: absolute; z-index: 30; max-width: min(320px, calc(100vw - 24px));
@@ -1068,10 +1070,10 @@
       .req-modal-card input, .req-modal-card textarea { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line, #ccc); border-radius: 8px; font: inherit; background: var(--bg-raise); color: var(--ink); box-sizing: border-box; }
       .req-modal[hidden] { display: none !important; }
       .req-modal {
-        position: fixed; inset: 0; z-index: 60;
+        position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 60;
         display: flex; align-items: center; justify-content: center; padding: 20px;
       }
-      .req-modal-backdrop { position: absolute; inset: 0; background: rgba(10, 16, 12, .55); }
+      .req-modal-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: rgba(10, 16, 12, .55); }
       .req-modal-card {
         position: relative; background: var(--bg-raise); color: var(--ink);
         border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
@@ -1112,7 +1114,7 @@
       }
       .social-panel[hidden] { display: none; }
       .social-panel a { text-decoration: underline; }
-      .about-modal-card { max-width: 560px; max-height: calc(100dvh - 40px); overflow-y: auto; }
+      .about-modal-card { max-width: 560px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
       .about-modal-card p:last-of-type { margin-bottom: 20px; }
       .about-modal-card h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 1.12rem; margin: 22px 0 8px; }
       .about-modal-card p { margin-bottom: 12px; }
@@ -1187,9 +1189,22 @@
       .page-lang select { font:inherit; font-size:.88rem; font-weight:600; cursor:pointer; background:var(--bg-raise); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:7px 10px; min-height:40px; }
       .shelf-footer .page-lang { margin:10px 0 0; }
       .cover-wrap { position:relative; display:block; }
-      .cover-i18n { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; color:#fff6e3; padding:5% 5% 5%; pointer-events:none; border-radius:10px; overflow:hidden; }
+      .cover-i18n { position:absolute; top:0; right:0; bottom:0; left:0; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; color:#fff6e3; padding:5% 5% 5%; pointer-events:none; border-radius:10px; overflow:hidden; }
       .cover-i18n.ci-dark { color:#211812; }
       .cover-i18n[hidden] { display:none; }
+      /* Android 10 com navegador parado (Chrome anterior ao 88):
+         sem aspect-ratio, a capa ganha altura fixa na mesma
+         proporcao 7/10. Navegador atual nao ve este bloco. */
+      @supports not (aspect-ratio: 7 / 10) {
+        .book-card .cover, .soon-card .cover, .soon-cover-placeholder,
+        .related-card img { height: 160px; }
+        .soon-modal-cover { height: 149px; }
+        .listen-cover { height: calc(min(62vw, 300px) * 10 / 7); }
+        @media (min-width: 700px) {
+          .book-card .cover, .soon-card .cover, .soon-cover-placeholder,
+          .related-card img { height: 214px; }
+        }
+      }
       .ci-author { position:relative; font-family:Georgia,serif; font-size:.58rem; font-weight:500; text-shadow:0 1px 8px rgba(0,0,0,.45); line-height:1.2; }
       .ci-dark .ci-author, .ci-dark .ci-title, .ci-dark .ci-rule { text-shadow:none; }
       .ci-rule { position:relative; font-size:.42rem; letter-spacing:.2em; margin:3% 0 1%; opacity:.92; text-shadow:0 1px 8px rgba(0,0,0,.45); }
@@ -9498,7 +9513,62 @@
         if (backdrop) backdrop.addEventListener('click', closeSoon);
       })();
     </script>
-    <script src="assets/i18n.js" defer></script>
+    <script>
+      /* Idioma da pagina sem pesar em celular fraco: quem le em
+         portugues (a maioria) nao baixa o arquivo de idiomas
+         (231 KB). Ele so carrega se o aparelho ou a escolha salva
+         for ingles/espanhol, ou quando a pessoa trocar no seletor,
+         que continua visivel do mesmo jeito. */
+      (function () {
+        var KEY = 'estante-idioma-pagina-v1';
+        var lang = 'pt';
+        try {
+          var saved = localStorage.getItem(KEY);
+          if (saved === 'pt' || saved === 'en' || saved === 'es') lang = saved;
+          else {
+            var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'pt'];
+            for (var i = 0; i < prefs.length; i++) {
+              var p = String(prefs[i] || '').toLowerCase().slice(0, 2);
+              if (p === 'pt' || p === 'en' || p === 'es') { lang = p; break; }
+            }
+          }
+        } catch (e) {}
+        var loading = false;
+        function loadI18n() {
+          if (loading || window.__estanteSetPageLang) return;
+          loading = true;
+          var sc = document.createElement('script');
+          sc.src = 'assets/i18n.js';
+          sc.defer = true;
+          document.body.appendChild(sc);
+        }
+        if (lang !== 'pt') { loadI18n(); return; }
+        function make(id) {
+          var wrap = document.createElement('span');
+          wrap.className = 'page-lang';
+          var lab = document.createElement('label');
+          lab.setAttribute('for', id);
+          lab.id = id + 'Label';
+          lab.textContent = 'Idioma da página:';
+          var sel = document.createElement('select');
+          sel.id = id;
+          sel.innerHTML = '<option value="pt" lang="pt-BR">Português</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option>';
+          sel.value = 'pt';
+          sel.addEventListener('change', function () {
+            var v = sel.value;
+            try { localStorage.setItem(KEY, v); } catch (e) {}
+            if (window.__estanteSetPageLang) { window.__estanteSetPageLang(v, true); return; }
+            if (v !== 'pt') loadI18n();
+          });
+          wrap.appendChild(lab); wrap.appendChild(sel);
+          return wrap;
+        }
+        var head = document.querySelector('.shelf-head .wrap');
+        if (head && !document.getElementById('pageLangSel')) head.appendChild(make('pageLangSel'));
+        var foot = document.querySelector('.shelf-footer');
+        if (foot && !document.getElementById('pageLangSelFoot')) foot.appendChild(make('pageLangSelFoot'));
+      })();
+    </script>
 
   </body>
 </html>
