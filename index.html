@@ -3347,7 +3347,7 @@
           </section>
           <section class="progress-box" aria-labelledby="progressTitle">
             <h2 id="progressTitle">Seu progresso, guardado com você</h2>
-            <p>Suas prateleiras, marcadores e o ponto onde você parou ficam salvos neste aparelho.<span class="lede-more" id="progressMore" hidden> Também ficam salvos os livros que você removeu de “Lendo/ouvindo no momento”. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar. Para recuperar tudo em outro aparelho ou navegador, abra a Estante Aberta lá, toque em “Restaurar progresso” e escolha esse arquivo.</span> <button class="ver-mais-btn" type="button" data-ver-mais="progressMore" aria-expanded="false" aria-controls="progressMore">Ver mais</button></p>
+            <p>Suas prateleiras, marcadores e o ponto onde você parou ficam salvos neste aparelho.<span class="lede-more" id="progressMore" hidden> Também ficam salvos os livros que você removeu de “Lendo/ouvindo no momento”. Ao tocar em “Salvar meu progresso”, você baixa um arquivo com tudo isso e com a lista dos áudios baixados para ouvir sem internet, para baixar de novo ao restaurar. Guarde esse arquivo onde quiser: ele é só seu, e nada sai do aparelho sem você mandar. Para recuperar tudo em outro aparelho ou navegador, abra a Estante Aberta lá, toque em “Restaurar progresso” e escolha esse arquivo.</span> <button class="ver-mais-btn" type="button" data-ver-mais="progressMore" aria-expanded="false" aria-controls="progressMore">Ver mais</button></p>
             <div class="progress-actions">
               <button class="progress-btn" id="progressExportBtn" type="button">Salvar meu progresso</button>
               <button class="progress-btn" id="progressImportBtn" type="button">Restaurar progresso</button>
@@ -9488,11 +9488,23 @@
             k === 'estante-modo-leitura-v1' ||
             k === 'estante-glossario-v1' ||
             k === 'estante-sincronia-v1' || k === 'estante-sincronia-padrao-v2' ||
-            k === 'estante-leituras-mes-v1';
+            k === 'estante-leituras-mes-v1' || k === 'estante-ordenacao-v1' ||
+            k === 'estante-idioma-pagina-v1';
         }
+        /* Pede ao navegador para nao apagar progresso e audios baixados
+           por falta de espaco. Nao coleta nada e nao cria conta. */
+        try {
+          if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+        } catch (e) {}
         var status = document.getElementById('progressStatus');
         function say(msg) { if (status) status.textContent = msg; }
 
+        function audioUrlsBaixados() {
+          if (!window.caches) return Promise.resolve([]);
+          return caches.open('estante-audio-v1').then(function (c) { return c.keys(); })
+            .then(function (reqs) { return reqs.map(function (r) { return r.url; }); })
+            .catch(function () { return []; });
+        }
         var exportBtn = document.getElementById('progressExportBtn');
         if (exportBtn) exportBtn.addEventListener('click', function () {
           var data = {};
@@ -9502,20 +9514,34 @@
               if (k && isShelfKey(k)) data[k] = localStorage.getItem(k);
             }
           } catch (e) {}
-          var payload = {
-            app: 'estante-aberta', kind: 'progresso', version: 1,
-            savedAt: new Date().toISOString(), data: data
-          };
-          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'estante-aberta-progresso.json';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          say('Arquivo de progresso baixado. Guarde ele num lugar seguro.');
+          /* O arquivo guarda tambem a lista dos audios baixados para
+             ouvir sem internet (so os enderecos, nao os audios em si):
+             ao restaurar, a estante oferece baixar esses audios de novo.
+             Nada sai do aparelho sem a pessoa mandar o arquivo. */
+          audioUrlsBaixados().then(function (audios) {
+            var payload = {
+              app: 'estante-aberta', kind: 'progresso', version: 2,
+              savedAt: new Date().toISOString(), data: data, audios: audios
+            };
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            var file = null;
+            try { file = new File([blob], 'estante-aberta-progresso.json', { type: 'application/json' }); } catch (e) {}
+            if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: 'Progresso da Estante Aberta' }).then(function () {
+                say('Progresso compartilhado. Guarde o arquivo num lugar seguro.');
+              }).catch(function () {});
+              return;
+            }
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'estante-aberta-progresso.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            say('Arquivo de progresso baixado. Guarde ele num lugar seguro.');
+          });
         });
 
         var importBtn = document.getElementById('progressImportBtn');
@@ -9553,6 +9579,27 @@
                 }
               } catch (e) {
                 say('Não consegui restaurar o progresso neste aparelho. Nada foi alterado.');
+                return;
+              }
+              var audios = (payload.audios || []).filter(function (u) {
+                return typeof u === 'string' && /^https:\/\//.test(u);
+              });
+              if (audios.length && window.caches && window.confirm(
+                  'Esse arquivo tambem lista ' + audios.length + ' audio(s) baixado(s) para ouvir sem internet. Baixar esses audios de novo agora? Pode usar bastante internet.')) {
+                say('Progresso restaurado. Baixando os audios de novo, nao feche a estante…');
+                caches.open('estante-audio-v1').then(function (c) {
+                  var fila = audios.slice();
+                  function proximo() {
+                    var u = fila.shift();
+                    if (!u) { say('Progresso e audios restaurados. Recarregando…'); setTimeout(function () { window.location.reload(); }, 600); return; }
+                    say('Baixando audios de novo: faltam ' + (fila.length + 1) + '…');
+                    c.match(u).then(function (hit) {
+                      if (hit) return null;
+                      return fetch(u).then(function (r) { if (r && r.ok) return c.put(u, r); });
+                    }).catch(function () {}).then(proximo);
+                  }
+                  proximo();
+                }).catch(function () { window.location.reload(); });
                 return;
               }
               say('Progresso restaurado. Recarregando a estante…');
