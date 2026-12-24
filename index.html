@@ -1211,6 +1211,72 @@
       .ci-title { position:relative; font-family:Georgia,serif; font-size:1.05rem; line-height:1.13; font-weight:500; text-shadow:0 1px 8px rgba(0,0,0,.45); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
       @media (min-width:700px){ .ci-author{font-size:.72rem} .ci-title{font-size:1.3rem} }
       .syn-lang-note { margin:0 0 6px; font-size:.78rem; font-style:italic; color:var(--ink-soft); }
+
+      /* ---- Horizontal (paisagem) em qualquer aparelho, 24/12/2026 ----
+         O app instalado nao fica mais travado em retrato (manifest com
+         orientation "any"). Aqui so CSS: em celular deitado a altura e
+         pouca, entao cabecalho, capas, barra e player ficam compactos
+         para sobrar tela para ler. Vertical nao muda nada: todas as
+         regras vivem dentro de orientation: landscape. Celular fraco
+         e navegador antigo: sem recurso novo, so tamanhos menores e
+         margem segura do recorte da tela (notch) nas laterais. */
+      @media (orientation: landscape) and (max-width: 1279px) {
+        .wrap {
+          padding-left: max(20px, env(safe-area-inset-left, 0px));
+          padding-right: max(20px, env(safe-area-inset-right, 0px));
+        }
+        .player {
+          padding-left: max(16px, env(safe-area-inset-left, 0px));
+          padding-right: max(16px, env(safe-area-inset-right, 0px));
+        }
+      }
+      @media (orientation: landscape) and (max-height: 540px) {
+        /* Topo da estante e do livro: titulo menor, menos respiro */
+        .shelf-head { padding: 16px 0 2px; }
+        .shelf-head h1 { font-size: 2rem; margin-bottom: 6px; }
+        .shelf-lede, .shelf-greeting { font-size: .95rem; }
+        header.book { padding: 16px 0 4px; }
+        .book h1 { font-size: 2.1rem; }
+        .shelf-main .wrap { padding-top: 14px; padding-bottom: 18px; }
+        main .wrap { padding-top: 14px; }
+        .coverage { margin-top: 12px; }
+        /* Capas na medida da altura: fileira nao toma a tela toda */
+        .genre { padding-top: 12px; margin-bottom: 10px; }
+        .genre-title { font-size: 1.2rem; }
+        .book-card, .soon-card { flex-basis: 104px; max-width: 104px; }
+        .related-card { flex-basis: 104px; }
+        .shelf-grid { padding-bottom: 8px; }
+        /* Barra do leitor mais baixa */
+        .toolbar { margin-top: 10px; }
+        .toolbar .wrap { padding-top: 6px; padding-bottom: 6px; }
+        .toolbar select, .tbtn, .gearbtn { min-height: 36px; }
+        .gearbtn { width: 36px; height: 36px; }
+        .readerbar .wrap { padding-top: 6px; padding-bottom: 6px; }
+        /* Modo so ouvir: capa cabe na altura da tela deitada */
+        .listen-view { padding: 12px 0 6px; }
+        .listen-cover { width: min(200px, 38vh); }
+        .listen-title { font-size: 1.5rem; margin: 10px 0 4px; }
+        /* Gravura do livro nao estoura a altura */
+        .book-drawing canvas { max-height: 72vh; width: auto; max-width: 100%; }
+        /* Player mais baixo, sem esconder o texto */
+        .player { padding-top: 8px; padding-bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .pill-info { min-height: 44px; }
+        .pill-cover { width: 36px; height: 36px; }
+        .pill-btn { width: 40px; height: 40px; }
+        .pill-btn.play { width: 44px; height: 44px; }
+        body.player-pill { padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        body.player-expanded { padding-bottom: calc(216px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        body.player-pill .book-footer { bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        body.player-expanded .book-footer { bottom: calc(208px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        /* Janelas e significado da palavra cabem na tela deitada */
+        .req-modal-card, .about-modal-card {
+          max-height: calc(100vh - 24px);
+          max-height: calc(100dvh - 24px);
+          overflow-y: auto;
+        }
+        .gloss-pop { max-height: 72vh; overflow-y: auto; }
+        .undo-toast { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+      }
 </style>
   <script>
     // Contador agregado e anonimo (GoatCounter, sem cookies).
@@ -2117,6 +2183,106 @@
                 <button class="open-btn" id="meninaBtn" data-open-book="menina-narizinho" type="button">Abrir o livro</button>
               </div>
             </article>
+            <article class="book-card" data-search="a menina que ficou rica salaama wanale african storybook infantil africa">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/a-menina-que-ficou-rica.webp" alt="Capa pintada do livro A Menina Que Ficou Rica, de Salaama Wanale" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>A Menina Que Ficou Rica</h2>
+                <p class="book-author">Salaama Wanale · 2015</p>
+                <p class="book-credit" lang="pt-BR">História do <a href="https://www.africanstorybook.org/reader.php?id=16582" target="_blank" rel="noopener">African Storybook</a>, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" target="_blank" rel="noopener">CC BY 4.0</a>: texto de Salaama Wanale, tradução de Translators without Borders, Debora Santos, ilustrações originais de Mango Tree, com créditos. Esta edição traz as 12 ilustrações originais no livro todo.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Uma menina africana descobre um caminho para mudar a vida da família. História infantil do African Storybook, com protagonista negra.</p>
+                <p class="book-meta" id="mrMeta">1 parte · 3 min de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de A Menina Que Ficou Rica">
+                  <button type="button" data-set-lang="pt" lang="pt-BR" data-book="a-menina-que-ficou-rica" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="a-menina-que-ficou-rica">Outros idiomas</button>
+                <div class="track"><div id="mrBar" style="width:0%"></div></div>
+                <p class="book-prog" id="mrProg"></p>
+                <p class="book-dl" id="mrDl" hidden></p>
+                <button class="open-btn" id="mrBtn" data-open-book="a-menina-que-ficou-rica" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="dancando mary nabire tessa welch african storybook infantil africa danca">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/dancando.webp" alt="Capa pintada do livro Dançando, de Mary Nabire e Tessa Welch" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Dançando</h2>
+                <p class="book-author">Mary Nabire e Tessa Welch · 2014</p>
+                <p class="book-credit" lang="pt-BR">História do <a href="https://api.bloomlibrary.org/v1/fs/upload/vx6Sk9YvjP/Dan%c3%a7ando.pdf" target="_blank" rel="noopener">African Storybook</a>, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" target="_blank" rel="noopener">CC BY 4.0</a>: texto de Mary Nabire e Tessa Welch, tradução de Catarina Ribas, ilustrações originais de Catherine Groenewald, com créditos. Esta edição traz as 5 ilustrações originais no livro todo.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Uma menina dança quando está contente, triste, sozinha ou zangada. História infantil do African Storybook, com protagonista negra.</p>
+                <p class="book-meta" id="danMeta">1 parte · 35 s de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Dançando">
+                  <button type="button" data-set-lang="pt" lang="pt-BR" data-book="dancando" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="dancando">Outros idiomas</button>
+                <div class="track"><div id="danBar" style="width:0%"></div></div>
+                <p class="book-prog" id="danProg"></p>
+                <p class="book-dl" id="danDl" hidden></p>
+                <button class="open-btn" id="danBtn" data-open-book="dancando" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="khalai fala com as plantas ursula nafalu african storybook infantil africa">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/khalai-fala-com-as-plantas.webp" alt="Capa pintada do livro Khalai fala com as plantas, de Ursula Nafula" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Khalai fala com as plantas</h2>
+                <p class="book-author">Ursula Nafula · 2015</p>
+                <p class="book-credit" lang="pt-BR">História do <a href="https://globalstorybooks.net/outline/pdf/pt/pt-0089_khalai-outline.pdf" target="_blank" rel="noopener">African Storybook</a>, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" target="_blank" rel="noopener">CC BY 4.0</a>: texto de Ursula Nafula, tradução de Priscilla Freitas de Oliveira, ilustrações originais de Jesse Pietersen, com créditos. Esta edição traz as 8 ilustrações originais no livro todo.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Khalai, de sete anos, conversa com a laranjeira todas as manhãs. História infantil do African Storybook, com protagonista negra.</p>
+                <p class="book-meta" id="khaMeta">1 parte · 87 s de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Khalai fala com as plantas">
+                  <button type="button" data-set-lang="pt" lang="pt-BR" data-book="khalai-fala-com-as-plantas" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="khalai-fala-com-as-plantas">Outros idiomas</button>
+                <div class="track"><div id="khaBar" style="width:0%"></div></div>
+                <p class="book-prog" id="khaProg"></p>
+                <p class="book-dl" id="khaDl" hidden></p>
+                <button class="open-btn" id="khaBtn" data-open-book="khalai-fala-com-as-plantas" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="eu gosto de ler letta machoga african storybook infantil africa leitura">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/eu-gosto-de-ler.webp" alt="Capa pintada do livro Eu gosto de ler, de Letta Machoga" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Eu gosto de ler</h2>
+                <p class="book-author">Letta Machoga · 2014</p>
+                <p class="book-credit" lang="pt-BR">História do <a href="https://storybookscanada.globalstorybooks.net/editions/bilingual/pt-en/0087_read-bilingual_pt-en.pdf" target="_blank" rel="noopener">African Storybook</a>, sob licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt" target="_blank" rel="noopener">CC BY 3.0</a>: texto de Letta Machoga, tradução de Translators without Borders, Marcella Selwyn e Priscilla Freitas de Oliveira, ilustrações originais de Wiehan de Jager, com créditos. Esta edição traz as 8 ilustrações originais no livro todo.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Uma criança que ama ler procura alguém para ouvir sua história. História infantil do African Storybook, com protagonista negro.</p>
+                <p class="book-meta" id="lerMeta">1 parte · 20 s de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Eu gosto de ler">
+                  <button type="button" data-set-lang="pt" lang="pt-BR" data-book="eu-gosto-de-ler" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="eu-gosto-de-ler">Outros idiomas</button>
+                <div class="track"><div id="lerBar" style="width:0%"></div></div>
+                <p class="book-prog" id="lerProg"></p>
+                <p class="book-dl" id="lerDl" hidden></p>
+                <button class="open-btn" id="lerBtn" data-open-book="eu-gosto-de-ler" type="button">Abrir o livro</button>
+              </div>
+            </article>
+            <article class="book-card" data-search="azizi o boneco lawrence konjuro african storybook infantil africa">
+              <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/azizi-o-boneco.webp" alt="Capa pintada do livro Azizi o boneco, de Lawrence A. Konjuro" />
+              <div class="book-info">
+                <p class="book-status">Livro completo</p>
+                <h2>Azizi o boneco</h2>
+                <p class="book-author">Lawrence A. Konjuro · 2015</p>
+                <p class="book-credit" lang="pt-BR">História do <a href="https://www.africanstorybook.org/reader.php?id=35799" target="_blank" rel="noopener">African Storybook</a>, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" target="_blank" rel="noopener">CC BY 4.0</a>: texto de Lawrence A. Konjuro, tradução de Jose Luiz Correa, ilustrações originais de Natalie Propa, com créditos. Esta edição traz as 12 ilustrações originais no livro todo.</p>
+                <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
+                <p class="book-desc" hidden>Azizi e seu boneco de pano, numa história de afeto e brincadeira. História infantil do African Storybook, com protagonista negro.</p>
+                <p class="book-meta" id="aziMeta">1 parte · 54 s de narração</p>
+                <div class="langctl" role="group" aria-label="Idioma de Azizi o boneco">
+                  <button type="button" data-set-lang="pt" lang="pt-BR" data-book="azizi-o-boneco" aria-pressed="true">Português</button>
+                </div>
+                <button class="lang-other-btn" type="button" data-other-lang="azizi-o-boneco">Outros idiomas</button>
+                <div class="track"><div id="aziBar" style="width:0%"></div></div>
+                <p class="book-prog" id="aziProg"></p>
+                <p class="book-dl" id="aziDl" hidden></p>
+                <button class="open-btn" id="aziBtn" data-open-book="azizi-o-boneco" type="button">Abrir o livro</button>
+              </div>
+            </article>
 </div>
           </section>
           <section class="genre">
@@ -2345,7 +2511,7 @@
           <section class="genre" id="shelfSoon">
             <div class="genre-head">
               <h2 class="genre-title">Em breve na estante</h2>
-              <span class="genre-count">95 livros a caminho</span>
+              <span class="genre-count">90 livros a caminho</span>
             </div>
             <div class="shelf-grid">
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Divina Comédia">
@@ -3037,46 +3203,6 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em espanhol e inglês.</p>
               </div>
             </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Menina Que Ficou Rica">
-              <img class="cover" data-src="assets/a-menina-que-ficou-rica.webp" alt="Capa pintada do livro A Menina Que Ficou Rica, de Salaama Wanale" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>A Menina Que Ficou Rica</h3>
-                <p class="soon-author">Salaama Wanale</p>
-                <p class="soon-desc" hidden>Uma menina africana descobre um caminho para mudar a vida da família. História infantil do African Storybook, com protagonista negra.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Dançando">
-              <img class="cover" data-src="assets/dancando.webp" alt="Capa pintada do livro Dançando, de Mary Nabire e Tessa Welch" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>Dançando</h3>
-                <p class="soon-author">Mary Nabire e Tessa Welch</p>
-                <p class="soon-desc" hidden>Uma menina dança quando está contente, triste, sozinha ou zangada. História infantil do African Storybook, com protagonista negra.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Khalai fala com as plantas">
-              <img class="cover" data-src="assets/khalai-fala-com-as-plantas.webp" alt="Capa pintada do livro Khalai fala com as plantas, de Ursula Nafula" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>Khalai fala com as plantas</h3>
-                <p class="soon-author">Ursula Nafula</p>
-                <p class="soon-desc" hidden>Khalai, de sete anos, conversa com a laranjeira todas as manhãs. História infantil do African Storybook, com protagonista negra.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Eu gosto de ler">
-              <img class="cover" data-src="assets/eu-gosto-de-ler.webp" alt="Capa pintada do livro Eu gosto de ler, de Letta Machoga" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>Eu gosto de ler</h3>
-                <p class="soon-author">Letta Machoga</p>
-                <p class="soon-desc" hidden>Uma criança que ama ler procura alguém para ouvir sua história. História infantil do African Storybook, com protagonista negro.</p>
-              </div>
-            </article>
-            <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Azizi o boneco">
-              <img class="cover" data-src="assets/azizi-o-boneco.webp" alt="Capa pintada do livro Azizi o boneco, de Lawrence A. Konjuro" loading="lazy" decoding="async" fetchpriority="low">
-              <div class="soon-info">
-                <h3>Azizi o boneco</h3>
-                <p class="soon-author">Lawrence A. Konjuro</p>
-                <p class="soon-desc" hidden>Azizi e seu boneco de pano, numa história de afeto e brincadeira. História infantil do African Storybook, com protagonista negro.</p>
-              </div>
-            </article>
             <article class="soon-card" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Volta ao Mundo em 80 Dias">
               <img class="cover" data-src="assets/Capa%20de%20Volta%20ao%20Mundo%20em%2080%20Dias.webp" alt="Capa pintada do livro Volta ao Mundo em 80 Dias, de Júlio Verne" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
@@ -3637,6 +3763,21 @@
       // sincronia do destaque não se perde). Desenho no fim da parte para
       // ~4s, para dar tempo de ver antes da virada. ppPauses guarda, por
       // desenho da parte aberta, a figura e o índice da frase seguinte.
+      var ASB_DESENHOS = {"a-menina-que-ficou-rica": {"0": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-01.jpg", "Duas meninas sentadas diante de uma cabana de telhado de palha, em terra seca sob o sol.", 20.46, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "1": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-02.jpg", "Uma menina mexendo em pedras e uma panela, enquanto a outra está sentada encostada numa cabana rachada.", 31.82, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "2": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-03.jpg", "Uma menina de vestido rosa saindo a pé, com outra menina ao fundo e a cabana de palha atrás.", 45.0, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "3": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-04.jpg", "Uma senhora de lenço vermelho e saia colorida alimentando galinhas, com vacas, uma casa e um caminho entre campos verdes.", 58.88, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "4": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-05.jpg", "A senhora apoiada numa bengala conversando com a menina de vestido rosa num caminho entre campos verdes.", 67.4, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "5": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-06.jpg", "A senhora segurando um pau e falando com a menina de vestido rosa no caminho entre campos verdes.", 75.46, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "6": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-07.jpg", "A menina de vestido rosa se afastando e gesticulando, enquanto a senhora de bengala levanta a mão no caminho.", 88.82, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "7": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-08.jpg", "A menina de vestido rosa deitada na grama sob uma árvore, cercada por insetos e perto de uma pedra grande.", 108.48, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "8": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-09.jpg", "A senhora de bengala conversando com a menina de vestido roxo, que gesticula, num caminho entre campos verdes.", 121.44, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "9": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-10.jpg", "A senhora abraçando e acompanhando a menina de vestido roxo pelo caminho entre campos verdes.", 137.32, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "10": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-11.jpg", "A menina de vestido roxo de braços levantados entre casas, vacas, cabras, galinhas e uma plantação.", 150.26, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"], "11": ["https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-ilustracao-12.jpg", "Uma mulher sentada numa cadeira diante de uma cabana de palha, com animais, casas e uma plantação ao redor.", 158.02, "Ilustração original de Mango Tree para A Menina Que Ficou Rica (CC BY 4.0)"]}, "dancando": {"0": ["https://archive.org/download/dancando-audiobook-pt-br/dancando-ilustracao-01.jpg", "A mesma menina, de vestido amarelo com flores coloridas e tênis vermelhos, dançando de quatro jeitos diferentes sobre um fundo laranja.", 11.16, "Ilustração original de Catherine Groenewald para Dançando (CC BY 4.0)"], "1": ["https://archive.org/download/dancando-audiobook-pt-br/dancando-ilustracao-02.jpg", "Na sala de aula, a professora de vestido verde, com as mãos na cintura, olha para a menina, que dança ao lado da mesa da professora, com um quadro de contas e um mapa-múndi na parede.", 15.72, "Ilustração original de Catherine Groenewald para Dançando (CC BY 4.0)"], "2": ["https://archive.org/download/dancando-audiobook-pt-br/dancando-ilustracao-03.jpg", "A menina, com um vestido rosa e amarelo e um pano florido aberto nas costas, dança sorrindo diante da mãe, que usa um vestido laranja.", 24.4, "Ilustração original de Catherine Groenewald para Dançando (CC BY 4.0)"], "3": ["https://archive.org/download/dancando-audiobook-pt-br/dancando-ilustracao-04.jpg", "A menina, com uma fantasia colorida e um enfeite rosa na cabeça, salta dançando no palco, entre cortinas vermelhas, diante da plateia.", 32.16, "Ilustração original de Catherine Groenewald para Dançando (CC BY 4.0)"], "4": ["https://archive.org/download/dancando-audiobook-pt-br/dancando-ilustracao-05.jpg", "Um grande cartaz na rua mostra a dançarina de roupa roxa, com os braços abertos, enquanto carros coloridos passam embaixo.", 34.58, "Ilustração original de Catherine Groenewald para Dançando (CC BY 4.0)"]}, "khalai-fala-com-as-plantas": {"0": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-01.jpg", "Khalai, uma menina de camiseta rosa e calça azul, acena em um campo verde com montanhas ao fundo.", 13.58, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "1": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-02.jpg", "Khalai olha sorrindo para um galho de laranjeira com laranjas ainda verdes.", 23.82, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "2": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-03.jpg", "De uniforme escolar, Khalai se ajoelha no caminho e conversa com a grama alta, com a mochila ao lado.", 34.24, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "3": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-04.jpg", "Khalai caminha por uma estrada de terra carregando a mochila, com flores amarelas grandes em primeiro plano.", 44.06, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "4": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-05.jpg", "No pátio da escola, Khalai conversa com uma árvore jovem enquanto outras crianças leem e brincam por perto.", 55.8, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "5": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-06.jpg", "Khalai fala com a cerca viva de arbustos em volta da escola, perto do portão de entrada.", 66.14, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "6": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-07.jpg", "Khalai corre pelo campo em direção a uma laranjeira cheia de laranjas verdes, ao entardecer.", 74.06, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"], "7": ["https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-ilustracao-08.jpg", "Rosto de Khalai ao lado de um galho de laranjeira com laranjas verdes, olhando para elas com esperança.", 86.98, "Ilustração original de Jesse Pietersen para Khalai fala com as plantas (CC BY 4.0)"]}, "eu-gosto-de-ler": {"0": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-01.jpg", "Um menino sentado numa poltrona laranja, com um livro aberto no colo, acenando com a mão.", 4.54, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "1": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-02.jpg", "O menino, com um livro na mão, na porta do quarto da irmãzinha, onde há um berço branco.", 5.9, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "2": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-03.jpg", "O menino ao lado do berço, olhando a irmãzinha bebê dormindo sob um cobertor vermelho.", 7.72, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "3": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-04.jpg", "O menino de costas, com o livro na mão, andando pelo corredor em direção à cozinha.", 9.3, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "4": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-05.jpg", "Na cozinha, a mãe e a avó cozinhando atrás do balcão, enquanto o menino espera com o livro na mão.", 12.06, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "5": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-06.jpg", "O menino na porta de casa, com o livro na mão, pensando no pai e no avô.", 13.66, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "6": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-07.jpg", "Do lado de fora de casa, o pai e o avô consertando um carro vermelho, enquanto o menino observa com o livro na mão.", 16.44, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"], "7": ["https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-ilustracao-08.jpg", "O menino deitado na cama, sorrindo, lendo o livro aberto à sua frente.", 19.34, "Ilustração original de Wiehan de Jager para Eu gosto de ler (CC BY 3.0)"]}, "azizi-o-boneco": {"0": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-01.jpg", "Uma menina de camiseta vermelha e cabelo em dois coques sorrindo e abraçando o boneco Azizi.", 7.52, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "1": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-02.jpg", "O boneco Azizi de pé, de camiseta verde e short azul, sorrindo e acenando com a mão.", 11.28, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "2": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-03.jpg", "A menina de pijama lavando o rosto na pia do banheiro, com os olhos fechados e sorrindo.", 16.7, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "3": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-04.jpg", "A menina sentada no chão do quarto penteando o cabelo do boneco Azizi.", 20.52, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "4": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-05.jpg", "A menina à mesa do café da manhã, com uma tigela e uma caixa de leite, segurando o boneco Azizi.", 24.78, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "5": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-06.jpg", "No quintal, a menina sentada na grama dando um doce na boca do boneco Azizi, apoiado num tronco.", 28.26, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "6": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-07.jpg", "O boneco Azizi sentado de pernas cruzadas ao lado de um pote de vidro cheio de doces coloridos.", 33.68, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "7": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-08.jpg", "A menina no gramado segurando a mão do boneco Azizi e colhendo uma flor amarela.", 38.08, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "8": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-09.jpg", "O boneco Azizi deitado numa almofada rosa na grama, segurando uma flor amarela grande.", 40.92, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "9": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-10.jpg", "No quintal, a menina dando banho no boneco Azizi ao lado de uma bacia grande cheia de água.", 46.4, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "10": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-11.jpg", "A menina de pijama sentada no chão, ao lado de uma caixa de roupas de boneco, segurando o Azizi vestido de vermelho.", 50.92, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"], "11": ["https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-ilustracao-12.jpg", "A menina dormindo na cama, coberta, com o boneco Azizi deitado ao lado dela.", 53.78, "Ilustração original de Natalie Propa para Azizi o boneco (CC BY 4.0)"]}};
+      function asbDrawing(rec) {
+        var fig = document.createElement('figure');
+        fig.className = 'book-drawing'; fig.lang = 'pt-BR';
+        fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', rec[3] + ': ' + rec[1]);
+        fig.dataset.descricao = rec[3] + ': ' + rec[1];
+        var img = document.createElement('img');
+        img.src = rec[0]; img.alt = rec[1]; img.loading = 'lazy'; img.decoding = 'async';
+        img.style.maxWidth = '100%'; img.style.height = 'auto'; img.style.borderRadius = '14px';
+        fig.appendChild(img);
+        var cap = document.createElement('figcaption');
+        cap.textContent = rec[3]; cap.style.fontSize = '.85rem'; cap.style.opacity = '.75';
+        fig.appendChild(cap);
+        return fig;
+      }
       var ppPauses = [];
       var ppPauseTimer = null;
       var ppPauseActive = false;
@@ -4641,6 +4782,66 @@
             endText: 'The end. You have read and heard The Social Contract all the way through, to the very last part.',
             shelfMeta: '57 parts · 4 h 58 min of narration'
           }
+        },
+        'a-menina-que-ficou-rica': {
+          id: 'a-menina-que-ficou-rica', parts: null, totalParts: 1, durMin: 3,
+          glossario: 'assets/livros/a-menina-que-ficou-rica-glossario.js',
+          saveKey: 'a-menina-que-ficou-rica-progress-v1', prefix: 'https://archive.org/download/a-menina-que-ficou-rica-audiobook-pt-br/a-menina-que-ficou-rica-parte-',
+          over: 'Ler ouvindo · Infantil · African Storybook CC BY 4.0',
+          title: "A Menina Que Ficou Rica",
+          authorName: "Salaama Wanale", cover: 'assets/a-menina-que-ficou-rica.webp',
+          byline: "de <strong>Salaama Wanale</strong> · História do <a href=\"https://www.africanstorybook.org/reader.php?id=16582\" target=\"_blank\" rel=\"noopener\">African Storybook</a>, sob licença <a href=\"https://creativecommons.org/licenses/by/4.0/deed.pt\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: texto de Salaama Wanale, tradução de Translators without Borders, Debora Santos, ilustrações originais de Mango Tree, com créditos. Esta edição traz as 12 ilustrações originais no livro todo. · narração gerada por IA",
+          lede: "Uma menina africana descobre um caminho para mudar a vida da família. História infantil do African Storybook, com protagonista negra. Aperte o play e acompanhe o texto com as ilustrações originais: a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo, numa parte só.",
+          endText: "Fim do livro. Você leu e ouviu A Menina Que Ficou Rica inteiro.",
+          cardPrefix: 'mr', shelfMeta: '1 parte · 3 min de narração', lang: 'pt', langs: ['pt']
+        },
+        'dancando': {
+          id: 'dancando', parts: null, totalParts: 1, durMin: 1,
+          glossario: 'assets/livros/dancando-glossario.js',
+          saveKey: 'dancando-progress-v1', prefix: 'https://archive.org/download/dancando-audiobook-pt-br/dancando-parte-',
+          over: 'Ler ouvindo · Infantil · African Storybook CC BY 4.0',
+          title: "Dançando",
+          authorName: "Mary Nabire e Tessa Welch", cover: 'assets/dancando.webp',
+          byline: "de <strong>Mary Nabire e Tessa Welch</strong> · História do <a href=\"https://api.bloomlibrary.org/v1/fs/upload/vx6Sk9YvjP/Dan%c3%a7ando.pdf\" target=\"_blank\" rel=\"noopener\">African Storybook</a>, sob licença <a href=\"https://creativecommons.org/licenses/by/4.0/deed.pt\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: texto de Mary Nabire e Tessa Welch, tradução de Catarina Ribas, ilustrações originais de Catherine Groenewald, com créditos. Esta edição traz as 5 ilustrações originais no livro todo. · narração gerada por IA",
+          lede: "Uma menina dança quando está contente, triste, sozinha ou zangada. História infantil do African Storybook, com protagonista negra. Aperte o play e acompanhe o texto com as ilustrações originais: a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo, numa parte só.",
+          endText: "Fim do livro. Você leu e ouviu Dançando inteiro.",
+          cardPrefix: 'dan', shelfMeta: '1 parte · 35 s de narração', lang: 'pt', langs: ['pt']
+        },
+        'khalai-fala-com-as-plantas': {
+          id: 'khalai-fala-com-as-plantas', parts: null, totalParts: 1, durMin: 1,
+          glossario: 'assets/livros/khalai-fala-com-as-plantas-glossario.js',
+          saveKey: 'khalai-fala-com-as-plantas-progress-v1', prefix: 'https://archive.org/download/khalai-fala-com-as-plantas-audiobook-pt-br/khalai-fala-com-as-plantas-parte-',
+          over: 'Ler ouvindo · Infantil · African Storybook CC BY 4.0',
+          title: "Khalai fala com as plantas",
+          authorName: "Ursula Nafula", cover: 'assets/khalai-fala-com-as-plantas.webp',
+          byline: "de <strong>Ursula Nafula</strong> · História do <a href=\"https://globalstorybooks.net/outline/pdf/pt/pt-0089_khalai-outline.pdf\" target=\"_blank\" rel=\"noopener\">African Storybook</a>, sob licença <a href=\"https://creativecommons.org/licenses/by/4.0/deed.pt\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: texto de Ursula Nafula, tradução de Priscilla Freitas de Oliveira, ilustrações originais de Jesse Pietersen, com créditos. Esta edição traz as 8 ilustrações originais no livro todo. · narração gerada por IA",
+          lede: "Khalai, de sete anos, conversa com a laranjeira todas as manhãs. História infantil do African Storybook, com protagonista negra. Aperte o play e acompanhe o texto com as ilustrações originais: a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo, numa parte só.",
+          endText: "Fim do livro. Você leu e ouviu Khalai fala com as plantas inteiro.",
+          cardPrefix: 'kha', shelfMeta: '1 parte · 87 s de narração', lang: 'pt', langs: ['pt']
+        },
+        'eu-gosto-de-ler': {
+          id: 'eu-gosto-de-ler', parts: null, totalParts: 1, durMin: 1,
+          glossario: 'assets/livros/eu-gosto-de-ler-glossario.js',
+          saveKey: 'eu-gosto-de-ler-progress-v1', prefix: 'https://archive.org/download/eu-gosto-de-ler-audiobook-pt-br/eu-gosto-de-ler-parte-',
+          over: 'Ler ouvindo · Infantil · African Storybook CC BY 3.0',
+          title: "Eu gosto de ler",
+          authorName: "Letta Machoga", cover: 'assets/eu-gosto-de-ler.webp',
+          byline: "de <strong>Letta Machoga</strong> · História do <a href=\"https://storybookscanada.globalstorybooks.net/editions/bilingual/pt-en/0087_read-bilingual_pt-en.pdf\" target=\"_blank\" rel=\"noopener\">African Storybook</a>, sob licença <a href=\"https://creativecommons.org/licenses/by/3.0/deed.pt\" target=\"_blank\" rel=\"noopener\">CC BY 3.0</a>: texto de Letta Machoga, tradução de Translators without Borders, Marcella Selwyn e Priscilla Freitas de Oliveira, ilustrações originais de Wiehan de Jager, com créditos. Esta edição traz as 8 ilustrações originais no livro todo. · narração gerada por IA",
+          lede: "Uma criança que ama ler procura alguém para ouvir sua história. História infantil do African Storybook, com protagonista negro. Aperte o play e acompanhe o texto com as ilustrações originais: a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo, numa parte só.",
+          endText: "Fim do livro. Você leu e ouviu Eu gosto de ler inteiro.",
+          cardPrefix: 'ler', shelfMeta: '1 parte · 20 s de narração', lang: 'pt', langs: ['pt']
+        },
+        'azizi-o-boneco': {
+          id: 'azizi-o-boneco', parts: null, totalParts: 1, durMin: 1,
+          glossario: 'assets/livros/azizi-o-boneco-glossario.js',
+          saveKey: 'azizi-o-boneco-progress-v1', prefix: 'https://archive.org/download/azizi-o-boneco-audiobook-pt-br/azizi-o-boneco-parte-',
+          over: 'Ler ouvindo · Infantil · African Storybook CC BY 4.0',
+          title: "Azizi o boneco",
+          authorName: "Lawrence A. Konjuro", cover: 'assets/azizi-o-boneco.webp',
+          byline: "de <strong>Lawrence A. Konjuro</strong> · História do <a href=\"https://www.africanstorybook.org/reader.php?id=35799\" target=\"_blank\" rel=\"noopener\">African Storybook</a>, sob licença <a href=\"https://creativecommons.org/licenses/by/4.0/deed.pt\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: texto de Lawrence A. Konjuro, tradução de Jose Luiz Correa, ilustrações originais de Natalie Propa, com créditos. Esta edição traz as 12 ilustrações originais no livro todo. · narração gerada por IA",
+          lede: "Azizi e seu boneco de pano, numa história de afeto e brincadeira. História infantil do African Storybook, com protagonista negro. Aperte o play e acompanhe o texto com as ilustrações originais: a frase que está sendo narrada fica destacada e a página rola sozinha. O livro está completo, numa parte só.",
+          endText: "Fim do livro. Você leu e ouviu Azizi o boneco inteiro.",
+          cardPrefix: 'azi', shelfMeta: '1 parte · 54 s de narração', lang: 'pt', langs: ['pt']
         },
       };
       /* ---- Textos sob demanda ----
@@ -6254,6 +6455,14 @@
               ppPauses.push({ fig: meFig, nextIdx: flat.length, state: 'armed', pauseAt: MENINA_PAUSA_TEMPOS[drawPos] });
             });
           }
+          if (ASB_DESENHOS[BOOK.id]) {
+            var asbRec = ASB_DESENHOS[BOOK.id][String(paraIdx)];
+            if (asbRec) {
+              var asbFig = asbDrawing(asbRec);
+              textEl.appendChild(asbFig);
+              ppPauses.push({ fig: asbFig, nextIdx: flat.length, state: 'armed', pauseAt: asbRec[2] });
+            }
+          }
         });
         flat.total = acc;
         // Sincronia medida: quando a parte traz "tempos" (segundo real
@@ -6467,7 +6676,7 @@
       }
       function maybePpDrawingPause() {
         if (ppPauseActive || audio.paused || audio.ended || seeking) return false;
-        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo' && BOOK.id !== 'alice' && BOOK.id !== 'menina-narizinho')) return false;
+        if (!ppPauses.length || (BOOK.id !== 'pequeno-principe' && BOOK.id !== 'esopo' && BOOK.id !== 'alice' && BOOK.id !== 'menina-narizinho' && !ASB_DESENHOS[BOOK.id])) return false;
         if (currentView !== 'reader' || readerMode !== 'both' || readOnly || !follow) return false;
         if (document.visibilityState !== 'visible') return false;
         var t = audio.currentTime || 0;
@@ -7419,6 +7628,11 @@
         shelfProgress(BOOKS['cantos-beira-mar'], 'cantos');
         shelfProgress(BOOKS['menina-narizinho'], 'menina');
         shelfProgress(BOOKS['contrato-social'], 'cs');
+        shelfProgress(BOOKS['a-menina-que-ficou-rica'], 'mr');
+        shelfProgress(BOOKS['dancando'], 'dan');
+        shelfProgress(BOOKS['khalai-fala-com-as-plantas'], 'kha');
+        shelfProgress(BOOKS['eu-gosto-de-ler'], 'ler');
+        shelfProgress(BOOKS['azizi-o-boneco'], 'azi');
         renderMonthlyReadings();
         renderShelves();
       }
@@ -9113,7 +9327,7 @@
         }
 
         // ---- Estante: selo de áudio baixado em cada cartão ----
-        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me', 'meditacoes': 'ma', 'alice': 'al', 'contrato-social': 'cs' };
+        var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me', 'meditacoes': 'ma', 'alice': 'al', 'contrato-social': 'cs', 'a-menina-que-ficou-rica': 'mr', 'dancando': 'dan', 'khalai-fala-com-as-plantas': 'kha', 'eu-gosto-de-ler': 'ler', 'azizi-o-boneco': 'azi' };
         function variantFor(book) {
           var lang = 'pt';
           try {
