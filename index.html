@@ -10011,6 +10011,13 @@
         soon.hidden=!any;
       }
       document.body.classList.toggle('genre-filtered',g!=='todos');
+      /* Fileiras pessoais e mais lidos saem da frente durante o filtro,
+         inclusive 'continuar de onde parou' de quem ja lia: o resultado
+         da aba aparece logo abaixo das abas. Volta tudo em 'Todos'. */
+      ['shelfDoing','shelfWant','shelfDone','shelfMostRead'].forEach(function(id){
+        var el=document.getElementById(id);
+        if(el)el.style.display=(g==='todos')?'':'none';
+      });
       if(g!=='todos'){
         var first=document.querySelector('section.genre[data-genre]:not([hidden])');
         if(first&&first.scrollIntoView){
