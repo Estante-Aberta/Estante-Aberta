@@ -872,6 +872,9 @@
       .genre-tab{flex:0 0 auto;border:1px solid var(--line);background:var(--bg-raise);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;min-height:40px}
       .genre-tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
       .genre-tab:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+      /* Filtro de gênero ativo: resultado logo abaixo das abas, sem
+         continuar lendo/mais lidos escondendo a resposta */
+      body.genre-filtered .state-shelf,body.genre-filtered #shelfMostRead{display:none!important}
       .soon-card[hidden]{display:none}
 
       .state-note { margin: -6px 0 16px; font-size: .92rem; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
@@ -10006,6 +10009,14 @@
       if(soon&&g!=='todos'&&g!=='em-breve'){
         var any=soon.querySelector('.soon-card:not([hidden])');
         soon.hidden=!any;
+      }
+      document.body.classList.toggle('genre-filtered',g!=='todos');
+      if(g!=='todos'){
+        var first=document.querySelector('section.genre[data-genre]:not([hidden])');
+        if(first&&first.scrollIntoView){
+          var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+        }
       }
     }
     tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.getAttribute('data-genre-tab'));});});
