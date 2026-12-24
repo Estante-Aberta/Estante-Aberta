@@ -179,13 +179,13 @@
         display: inline-flex; align-items: center; gap: 8px;
       }
       .dlc-go svg { width: 18px; height: 18px; flex: none; }
-      .dlc-go:disabled { opacity: .55; cursor: default; }
+      .dlc-go:disabled { opacity: .72; cursor: default; }
       .dlc-ghost {
         font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
         background: transparent; color: var(--ink-soft); border: 1px solid var(--line);
         border-radius: 12px; padding: 10px 14px; min-height: 48px;
       }
-      .dlc-ghost:disabled { opacity: .55; cursor: default; }
+      .dlc-ghost:disabled { opacity: .72; cursor: default; }
       .dlc-go:focus-visible, .dlc-ghost:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .dlc-actions [hidden] { display: none !important; }
       @media (max-width: 560px) {
@@ -354,7 +354,7 @@
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         font-size: .88rem; font-weight: 600;
       }
-      .pbtn:disabled { opacity: .35; cursor: default; }
+      .pbtn:disabled { opacity: .72; cursor: default; }
       .pbtn.play {
         background: var(--hl); color: #221a05; border-color: var(--hl);
         min-width: 58px; min-height: 50px; border-radius: 14px;
@@ -399,7 +399,7 @@
       }
       .book-loading .retry {
         font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
-        background: var(--accent); color: #fff; border: 1px solid var(--accent);
+        background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
         border-radius: 10px; padding: 8px 14px; min-height: 40px;
       }
       .audio-err .retry {
@@ -734,7 +734,7 @@
       .soon-cover-placeholder {
         width: 100%; aspect-ratio: 7 / 10; display: flex; align-items: center; justify-content: center;
         text-align: center; padding: 12px; box-sizing: border-box; border-radius: 10px;
-        border: 1px dashed var(--line); background: var(--card, #f4efe6); color: var(--ink-soft);
+        border: 1px dashed var(--line); background: var(--bg-raise); color: var(--ink-soft);
         font-weight: 700; line-height: 1.3;
       }
       .soon-badge {
@@ -869,8 +869,9 @@
       /* Aba de gêneros: chips roláveis, leve para celular fraco */
       .genre-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
       .genre-tabs::-webkit-scrollbar{display:none}
-      .genre-tab{flex:0 0 auto;border:1px solid var(--line,#d8cfc0);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;min-height:40px}
-      .genre-tab[aria-pressed="true"]{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+      .genre-tab{flex:0 0 auto;border:1px solid var(--line);background:var(--bg-raise);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;min-height:40px}
+      .genre-tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .genre-tab:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       .soon-card[hidden]{display:none}
 
       .state-note { margin: -6px 0 16px; font-size: .92rem; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
@@ -949,7 +950,7 @@
       .lang-pill[aria-pressed="true"] {
         background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
       }
-      .lang-pill.is-missing { color: var(--ink-soft); opacity: .55; background: var(--bg-raise); }
+      .lang-pill.is-missing { color: var(--ink-soft); opacity: .85; background: var(--bg-raise); }
       .lang-pill:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
       .lang-pills .lang-other-btn {
         margin: 0 0 0 auto; min-height: 38px; padding: 2px 0;
@@ -1015,7 +1016,7 @@
         border: 1px solid var(--line); border-radius: 12px;
         padding: 12px 14px 12px 42px; min-height: 48px;
       }
-      .shelf-search input::placeholder { color: var(--ink-soft); }
+      .shelf-search input::placeholder { color: var(--ink-soft); opacity: 1; }
       .search-empty { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); margin: 4px 0 30px; }
       .search-empty[hidden] { display: none; }
       /* Na busca, o Em breve que combina aparece sinalizado no card */
@@ -1051,7 +1052,7 @@
         background: var(--bg); color: var(--ink);
         border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
       }
-      #noteInput::placeholder { color: var(--ink-soft); }
+      #noteInput::placeholder { color: var(--ink-soft); opacity: 1; }
 
       /* timer de sono divide a linha de controles do player */
       .player .ctlrow { flex-wrap: wrap; }
