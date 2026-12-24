@@ -1,0 +1,2 @@
+/* Estante Aberta — glossário de "dancando" (pt). */
+window.__estanteGlossario && window.__estanteGlossario("dancando", {"contente": "Feliz, alegre.", "dirão": "Vão dizer, vão falar.", "girando": "Rodando, dando voltas.", "irás": "Você vai, no futuro.", "saudável": "Com o corpo bem, forte e sem doença.", "serás": "Você vai ser, no futuro.", "surpreender": "Deixar as pessoas admiradas, de boca aberta, com algo que não esperavam.", "zangada": "Com raiva, brava."});

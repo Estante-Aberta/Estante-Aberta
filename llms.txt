@@ -63,3 +63,8 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [A Terra dos Meninos Pelados, Graciliano Ramos](https://estante-aberta.github.io/Estante-Aberta/livro/a-terra-dos-meninos-pelados.html): ler e ouvir grátis, novela infantil completa em português, de 1939.
 - [Cantos à beira-mar, Maria Firmina dos Reis](https://estante-aberta.github.io/Estante-Aberta/livro/cantos-a-beira-mar.html): ler e ouvir grátis, poemas completos em português, de 1871.
 - [A Menina do Narizinho Arrebitado, Monteiro Lobato](https://estante-aberta.github.io/Estante-Aberta/livro/a-menina-do-narizinho-arrebitado.html): ler e ouvir grátis, livro infantil completo em português, de 1920, com os 53 desenhos originais de Voltolino.
+- [A Menina Que Ficou Rica, Salaama Wanale](https://estante-aberta.github.io/Estante-Aberta/livro/a-menina-que-ficou-rica.html): ler e ouvir grátis, completo em português, com ilustrações originais.
+- [Dançando, Mary Nabire e Tessa Welch](https://estante-aberta.github.io/Estante-Aberta/livro/dancando.html): ler e ouvir grátis, completo em português, com ilustrações originais.
+- [Khalai fala com as plantas, Ursula Nafula](https://estante-aberta.github.io/Estante-Aberta/livro/khalai-fala-com-as-plantas.html): ler e ouvir grátis, completo em português, com ilustrações originais.
+- [Eu gosto de ler, Letta Machoga](https://estante-aberta.github.io/Estante-Aberta/livro/eu-gosto-de-ler.html): ler e ouvir grátis, completo em português, com ilustrações originais.
+- [Azizi o boneco, Lawrence A. Konjuro](https://estante-aberta.github.io/Estante-Aberta/livro/azizi-o-boneco.html): ler e ouvir grátis, completo em português, com ilustrações originais.

@@ -1,0 +1,3 @@
+/* Estante Aberta — texto de "eu-gosto-de-ler" (pt), 1 parte.
+   African Storybook, CC BY 3.0, com créditos na ficha. */
+window.__estanteTexto && window.__estanteTexto("eu-gosto-de-ler", "pt", [{"n": 1, "dur": 19.74, "header": "Eu gosto de ler, de Letta Machoga.", "paras": [["Eu gosto de ler."], ["Para quem eu posso ler?"], ["Minha irmã está dormindo."], ["Para quem eu posso ler?"], ["Minha mãe e minha avó estão ocupadas."], ["Para quem eu posso ler?"], ["Meu pai e meu avô estão ocupados."], ["Para quem eu posso ler?", "Posso ler para mim mesmo!"]], "tempos": [0.0, 3.58, 4.64, 6.0, 7.82, 9.4, 12.16, 13.76, 16.54, 17.98]}]);
