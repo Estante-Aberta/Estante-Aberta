@@ -6273,8 +6273,30 @@
       function closeGlossPop(refocus) {
         if (!glossPop || glossPop.hidden) return;
         glossPop.hidden = true;
-        if (refocus && glossAnchor && glossAnchor.focus) glossAnchor.focus();
+        // Fechar o significado volta para a frase que a narração está
+        // lendo (correção do Giam, 24/12/2026: clicava na palavra e a
+        // leitura não voltava mais para a parte). O foco de volta na
+        // palavra clicada não pode rolar a página para ela, senão a
+        // tela fica para trás da voz. Vale para todo livro com toque
+        // em qualquer palavra: Brás Cubas, O Pequeno Príncipe e
+        // Dom Casmurro usam este mesmo balão.
+        if (refocus && glossAnchor && glossAnchor.focus) {
+          try { glossAnchor.focus({ preventScroll: true }); }
+          catch (e) { glossAnchor.focus(); }
+        }
         glossAnchor = null;
+        if (typeof follow !== 'undefined' && follow &&
+            typeof curSent !== 'undefined' && curSent >= 0 &&
+            typeof flat !== 'undefined' && flat[curSent] &&
+            readerMode !== 'listen' && currentView === 'reader') {
+          var alvo = flat[curSent].el;
+          var r = alvo.getBoundingClientRect();
+          var vh = window.innerHeight || 600;
+          if (r.top < vh * 0.22 || r.bottom > vh * 0.78) {
+            var far = r.top < -vh || r.top > vh * 2;
+            alvo.scrollIntoView({ block: 'center', behavior: far ? 'auto' : 'smooth' });
+          }
+        }
       }
       document.getElementById('glossClose').addEventListener('click', function () {
         closeGlossPop(true);
