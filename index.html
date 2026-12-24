@@ -4964,8 +4964,144 @@
         el.onerror = done;
         document.head.appendChild(el);
       }
-      function palavraMeaning(word, properContext) {
+
+      /* ---- Dicionário contextual (24/12/2026) ----
+         O pacote de 1913 sozinho era insatisfatório: mostrava os
+         primeiros sentidos sem olhar a frase (ex.: "não alcanço a
+         razão" não é alcançar com a mão, é não entender o motivo).
+         Agora o toque manda a frase inteira e o aparelho, sem sair
+         do site e sem consulta externa:
+         1) reconhece expressão da época no trecho e explica a
+            expressão, não a palavra solta;
+         2) separa os sentidos do verbete e pontua cada um pelas
+            palavras do trecho, mostrando primeiro o que combina;
+         3) aprende no aparelho: guarda só as palavras-chave dos
+            trechos já consultados (localStorage, nada sai daqui)
+            para acertar melhor o sentido nas próximas vezes. */
+      var CONTEXT_EXPRESSOES = [
+        ['não alcanço a razão','não entendo o motivo'],
+        ['atar as duas pontas','ligar o começo e o fim da vida, juntar as duas fases para entender o todo'],
+        ['olhos de ressaca','olhos que puxam e prendem, como a onda que volta e arrasta'],
+        ['olhos de cigana oblíqua e dissimulada','olhos de olhar de lado, que escondem o que pensam'],
+        ['defunto autor','autor já morto que conta a própria história depois da morte'],
+        ['autor defunto','autor que escreveu antes de morrer, diferente do defunto autor'],
+        ['ao verme que primeiro roeu','dedicatória irônica: ao verme que comeu o corpo dele no túmulo'],
+        ['frias carnes do meu cadáver','o corpo morto dele, já frio'],
+        ['mas vá lá','mas tudo bem, aceita-se assim mesmo'],
+        ['de ordinário','normalmente, como de costume'],
+        ['porventura','por acaso, talvez'],
+        ['outrossim','também, além disso'],
+        ['a despeito de','apesar de'],
+        ['em verdade','na verdade, de fato'],
+        ['de memória','lembrando, só pela lembrança'],
+        ['a certos respeitos','em alguns pontos, sob certos aspectos'],
+        ['pouco apareço','quase não saio nem me mostro para as pessoas'],
+        ['dar conta de','conseguir fazer, cuidar de, perceber'],
+        ['fazer de conta','fingir, imaginar que é verdade'],
+        ['por conta de','por causa de, por responsabilidade de'],
+        ['a ponto de','quase, prestes a'],
+        ['em lugar de','no lugar de, em vez de'],
+        ['uma vez que','já que, visto que'],
+        ['de vez','de uma vez por todas, definitivamente'],
+        ['à mão','perto, ao alcance, feito manualmente conforme o trecho'],
+        ['dar a mão','ajudar ou cumprimentar, conforme o trecho'],
+        ['de coração','com sinceridade, de verdade'],
+        ['a tempo','na hora certa, antes de ser tarde'],
+        ['sem dúvida','com certeza'],
+        ['de repente','de súbito, sem aviso'],
+        ['pouco a pouco','devagar, aos poucos'],
+        ['de vez em quando','às vezes'],
+        ['por fim','finalmente'],
+        ['ao menos','pelo menos'],
+        ['de modo que','de maneira que, assim'],
+        ['talvez','pode ser, quem sabe'],
+        ['cativar','criar laço, tornar alguém especial e responsável por quem cativou'],
+        ['tu te tornas eternamente responsável','quem cria um laço passa a ter responsabilidade por aquela pessoa para sempre'],
+        ['o essencial é invisível aos olhos','o mais importante não se vê, só se sente com o coração'],
+        ['só se vê bem com o coração','entender de verdade vem do sentimento e do laço, não só dos olhos'],
+        ['desenhar-me um carneiro','pedido do príncipe para o piloto desenhar um carneiro para ele'],
+        ['homem de negócios','adulto ocupado só com números e dinheiro, sem tempo para o resto']
+      ];
+      var CONTEXT_STOP = {a:1,o:1,e:1,de:1,da:1,do:1,das:1,dos:1,em:1,no:1,na:1,nos:1,nas:1,um:1,uma:1,uns:1,umas:1,que:1,se:1,com:1,por:1,para:1,ao:1,aos:1,à:1,às:1,foi:1,era:1,ser:1,ter:1,mais:1,muito:1,como:1,mas:1,não:1,me:1,te:1,lhe:1,eu:1,ele:1,ela:1,isso:1,este:1,esta:1,esse:1,essa:1,quando:1,onde:1,já:1,só:1,também:1,sem:1,sobre:1,entre:1,depois:1,antes:1};
+      function contextTokens(texto) {
+        var out = {}, m, re = /[a-zà-öø-ÿ]+/g;
+        var t = String(texto || '').toLowerCase();
+        while ((m = re.exec(t)) !== null) {
+          if (m[0].length < 3 || CONTEXT_STOP[m[0]]) continue;
+          out[m[0].slice(0, 5)] = 1;
+        }
+        return out;
+      }
+      function contextCleanDef(def) {
+        return String(def || '')
+          .replace(/\([^)]*\)/g, '')
+          .replace(/\s+/g, ' ')
+          .replace(/^\s+|\s+$/g, '');
+      }
+      function contextSenses(def) {
+        var limpo = contextCleanDef(def);
+        var partes = limpo.split(/;\s+|\.\s+(?=[A-ZÀ-Ö])/);
+        var sentidos = [];
+        partes.forEach(function (parte) {
+          parte = parte.replace(/^\s+|\s+$/g, '').replace(/\.$/, '');
+          if (parte.length < 4) return;
+          if (sentidos.length && parte.length < 18) sentidos[sentidos.length - 1] += '; ' + parte;
+          else sentidos.push(parte);
+        });
+        return sentidos.length ? sentidos : [limpo];
+      }
+      var CONTEXT_LEARN_KEY = 'estante-significados-contexto-v1';
+      function contextLearned() {
+        try { return JSON.parse(localStorage.getItem(CONTEXT_LEARN_KEY) || '{}') || {}; }
+        catch (e) { return {}; }
+      }
+      function contextRemember(word, sentence) {
+        try {
+          var all = contextLearned();
+          var key = (BOOK.id || '') + ':' + word;
+          var toks = Object.keys(contextTokens(sentence)).slice(0, 24);
+          all[key] = toks;
+          var keys = Object.keys(all);
+          if (keys.length > 300) delete all[keys[0]];
+          localStorage.setItem(CONTEXT_LEARN_KEY, JSON.stringify(all));
+        } catch (e) {}
+      }
+      function contextualMeaning(word, sentence) {
         var w = String(word || '').toLowerCase();
+        var frase = String(sentence || '').toLowerCase();
+        if (!frase) return null;
+        for (var i = 0; i < CONTEXT_EXPRESSOES.length; i++) {
+          var exp = CONTEXT_EXPRESSOES[i][0];
+          if ((frase.indexOf(exp) !== -1 && exp.split(' ').indexOf(w) !== -1) || (exp.indexOf(' ') === -1 && w.indexOf(exp.slice(0, -1)) === 0)) {
+            return { meaning: 'Neste trecho, “' + exp + '” quer dizer: ' + CONTEXT_EXPRESSOES[i][1] + '.',
+              source: 'Significado pelo contexto do trecho, no aparelho' };
+          }
+        }
+        return null;
+      }
+      function contextualSense(word, def, sentence) {
+        var sentidos = contextSenses(def);
+        if (sentidos.length < 2 || !sentence) return null;
+        var ctx = contextTokens(sentence);
+        delete ctx[String(word || '').toLowerCase().slice(0, 5)];
+        var learned = contextLearned()[(BOOK.id || '') + ':' + String(word || '').toLowerCase()] || [];
+        learned.forEach(function (t) { ctx[t] = 1; });
+        var best = 0, bestScore = 0;
+        sentidos.forEach(function (sentido, idx) {
+          var toks = contextTokens(sentido), score = 0;
+          Object.keys(toks).forEach(function (t) { if (ctx[t]) score++; });
+          if (score > bestScore) { bestScore = score; best = idx; }
+        });
+        if (!bestScore) return null;
+        var resto = sentidos.filter(function (_, idx) { return idx !== best; }).slice(0, 2);
+        var texto = 'Neste trecho, quer dizer: ' + sentidos[best] + '.';
+        if (resto.length) texto += ' Outros sentidos da palavra: ' + resto.join('; ') + '.';
+        return { meaning: texto, source: 'Significado pelo contexto do trecho, no aparelho' };
+      }
+      function palavraMeaning(word, properContext, sentence) {
+        var w = String(word || '').toLowerCase();
+        var contextual = contextualMeaning(w, sentence);
+        if (contextual) { contextRemember(w, sentence); return contextual; }
         var gloss = glossCache[BOOK.id];
         if (gloss && gloss[w]) {
           return { meaning: gloss[w], source: 'Glossário da Estante Aberta' };
@@ -5001,7 +5137,11 @@
             source: 'Nome próprio na obra' };
         }
         if (pack && pack.mapa && typeof pack.mapa[w] === 'number') {
-          return { meaning: pack.defs[pack.mapa[w]],
+          var defBruta = pack.defs[pack.mapa[w]];
+          var peloContexto = contextualSense(w, defBruta, sentence);
+          contextRemember(w, sentence);
+          if (peloContexto) return peloContexto;
+          return { meaning: contextCleanDef(defBruta),
             source: 'Dicionário Aberto (1913), guardado no aparelho' };
         }
         if (!pack) {
@@ -6224,7 +6364,9 @@
       function openGlossPop(g) {
         glossAnchor = g;
         document.getElementById('glossWord').textContent = g.getAttribute('data-palavra');
-        document.getElementById('glossMeaning').textContent = g.getAttribute('data-significado');
+        var sentEl = g.closest ? g.closest('.s') : null;
+        var ctxGloss = contextualMeaning(g.getAttribute('data-palavra'), sentEl ? sentEl.textContent : '');
+        document.getElementById('glossMeaning').textContent = ctxGloss ? ctxGloss.meaning : g.getAttribute('data-significado');
         var src = document.getElementById('glossSource');
         if (src) {
           var fonte = significadosActive() ? 'Glossário da Estante Aberta' : '';
@@ -6245,8 +6387,8 @@
         glossPop.style.left = x + 'px';
         glossPop.style.top = Math.max(8, y) + 'px';
       }
-      function openPalavraPop(word, rect, properContext) {
-        var found = palavraMeaning(word, properContext);
+      function openPalavraPop(word, rect, properContext, sentence) {
+        var found = palavraMeaning(word, properContext, sentence);
         glossAnchor = null;
         document.getElementById('glossWord').textContent = word;
         document.getElementById('glossMeaning').textContent = found.meaning;
@@ -6802,7 +6944,7 @@
           var wr = document.createRange();
           wr.setStart(node, ini);
           wr.setEnd(node, fim);
-          openPalavraPop(palavra, wr.getBoundingClientRect(), properContext);
+          openPalavraPop(palavra, wr.getBoundingClientRect(), properContext, sent.textContent || '');
           return;
         }
         var t = e.target;
