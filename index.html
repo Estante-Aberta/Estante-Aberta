@@ -775,6 +775,43 @@
       }
       .req-modal-card p.soon-modal-note { font-size: .9rem; }
 
+      /* Em breve recolhido (opcao B aprovada pelo Giam em 25/12/2026):
+         grade de 3 colunas no celular, 6 obras a mostra e botao
+         "ver mais..." para abrir o recorte inteiro sem arrastar de
+         lado. As primeiras sao as mais conhecidas no mundo; num
+         recorte so nacional, as mais conhecidas no Brasil. */
+      #shelfSoon .shelf-grid {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px 12px; overflow: visible; scroll-snap-type: none;
+      }
+      #shelfSoon .soon-card { flex: none; width: auto; max-width: none; min-width: 0; }
+      @media (min-width: 700px) {
+        #shelfSoon .shelf-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      }
+      @media (min-width: 1024px) {
+        #shelfSoon .shelf-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      }
+      @media (min-width: 1280px) {
+        #shelfSoon .shelf-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      }
+      @media (min-width: 1920px) {
+        #shelfSoon .shelf-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      }
+      @supports not (display: grid) {
+        #shelfSoon .shelf-grid { display: flex; flex-wrap: wrap; }
+        #shelfSoon .soon-card { flex: 0 0 30%; max-width: 30%; }
+      }
+      .soon-more-btn {
+        display: block; width: calc(100% - 16px); margin: 2px 16px 14px 0;
+        font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
+        background: var(--bg); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 16px; min-height: 48px; text-align: center;
+        text-transform: lowercase;
+      }
+      .soon-more-btn[hidden] { display: none; }
+      .soon-more-btn:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+
       /* ---- Salvar/restaurar progresso ---- */
       .progress-box { margin: 30px 0 0; max-width: 62ch; }
       .progress-box h2 {
@@ -2512,8 +2549,8 @@
           <section class="genre" id="shelfSoon" data-genre="em-breve"><div class="genre-head"><h2 class="genre-title">Em breve na estante</h2>
               <span class="genre-count">90 livros a caminho</span>
             </div>
-            <div class="shelf-grid">
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Divina Comédia">
+            <div class="shelf-grid" id="soonGrid">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Divina Comédia" data-soon-priority="1">
               <img class="cover" data-src="assets/divina-comedia-capa.svg" alt="Pintura de Dante e Virgílio diante do abismo do Inferno, com a montanha do Purgatório e Beatriz luminosa no céu do Paraíso" loading="lazy" decoding="async" fetchpriority="low">
               <p class="soon-badge">Sábado</p>
               <div class="soon-info">
@@ -2524,7 +2561,7 @@
                 <p class="soon-note" hidden>Sairá sábado, 26/12/2026. Quem se interessar pode voltar no sábado para ler e ouvir. Entra primeiro em português, na tradução em tercetos de Xavier Pinheiro, com as gravuras de Gustave Doré. Também há traduções livres completas em espanhol e inglês.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Crime e Castigo" data-soon-priority="2">
               <img class="cover" data-src="assets/Crime.webp" alt="Pintura de um jovem febril e atormentado numa escadaria sombria de São Petersburgo do século XIX" loading="lazy" decoding="async" fetchpriority="low">
               <p class="soon-badge">Janeiro</p>
               <div class="soon-info">
@@ -2534,7 +2571,7 @@
                 <p class="soon-desc" hidden>Um estudante pobre de São Petersburgo comete um crime convencido de que está acima das regras comuns. O que vem depois não é a polícia: é a própria consciência cobrando a conta, dia e noite.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Jane Eyre">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Jane Eyre" data-soon-priority="3">
               <img class="cover" data-src="assets/Jane.webp" alt="Pintura de uma jovem governanta vitoriana diante de uma mansão inglesa sombria na charneca, sob céu cinzento" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Jane Eyre</h3>
@@ -2544,7 +2581,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Retrato de Dorian Gray">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Retrato de Dorian Gray" data-soon-priority="7">
               <img class="cover" data-src="assets/Dorian.webp" alt="Pintura de um jovem belo e elegante da era vitoriana diante de um retrato seu envelhecido e sombrio em moldura dourada" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Retrato de Dorian Gray</h3>
@@ -2554,7 +2591,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Motta Coqueiro ou A Pena de Morte">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Motta Coqueiro ou A Pena de Morte" data-soon-priority="75">
               <img class="cover" data-src="assets/Motta.webp" alt="Pintura de fazenda sob céu vermelho" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Motta Coqueiro ou A Pena de Morte</h3>
@@ -2563,7 +2600,7 @@
                 <p class="soon-desc" hidden>Romance de José do Patrocínio baseado num caso real: um fazendeiro acusado de um crime brutal e condenado à morte. A história levanta a pergunta que atravessa o livro: e se a justiça errar?</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Orgulho e Preconceito">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Orgulho e Preconceito" data-soon-priority="4">
               <img class="cover" data-src="assets/Orgulho.webp" alt="Pintura de uma jovem de vestido branco lendo uma carta num jardim de rosas, com um cavalheiro e uma mansão ao fundo" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Orgulho e Preconceito</h3>
@@ -2573,7 +2610,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Máquina do Tempo">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Máquina do Tempo" data-soon-priority="16">
               <img class="cover" data-src="assets/M%C3%A1quina.webp" alt="Pintura de um inventor vitoriano em sua máquina do tempo de latão diante de ruínas de uma cidade futura" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A Máquina do Tempo</h3>
@@ -2582,7 +2619,7 @@
                 <p class="soon-desc" hidden>Um inventor vitoriano constrói uma máquina que viaja no tempo e avança centenas de milhares de anos. O que encontra no futuro da humanidade não é o paraíso que ele esperava.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Três Mosqueteiros">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Três Mosqueteiros" data-soon-priority="15">
               <img class="cover" data-src="assets/os-tres-mosqueteiros.webp" alt="Capa pintada do livro Os Três Mosqueteiros, de Alexandre Dumas" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Os Três Mosqueteiros</h3>
@@ -2591,7 +2628,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Manifesto Comunista">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Manifesto Comunista" data-soon-priority="11">
               <img class="cover" data-src="assets/o-manifesto-comunista.webp" alt="Capa pintada do livro O Manifesto Comunista, de Karl Marx e Friedrich Engels" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Manifesto Comunista</h3>
@@ -2599,7 +2636,7 @@
                 <p class="soon-desc" hidden>O panfleto que mudou a política do mundo: a história como luta de classes e um chamado aos trabalhadores de todos os países.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Regras do Método Sociológico">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Regras do Método Sociológico" data-soon-priority="34">
               <img class="cover" data-src="assets/as-regras-do-metodo-sociologico.webp" alt="Capa pintada do livro As Regras do Método Sociológico, de Émile Durkheim" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>As Regras do Método Sociológico</h3>
@@ -2608,7 +2645,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos tradução livre em português, espanhol ou inglês: as traduções em português ainda estão protegidas. Vai entrar em francês, o idioma original.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Duplo">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Duplo" data-soon-priority="32">
               <img class="cover" data-src="assets/o-duplo.webp" alt="Capa pintada do livro O Duplo, de Fiódor Dostoiévski" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Duplo</h3>
@@ -2617,7 +2654,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Memórias do Subsolo">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Memórias do Subsolo" data-soon-priority="30">
               <img class="cover" data-src="assets/memorias-do-subsolo.webp" alt="Capa pintada do livro Memórias do Subsolo, de Fiódor Dostoiévski" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Memórias do Subsolo</h3>
@@ -2626,7 +2663,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Jogador">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Jogador" data-soon-priority="31">
               <img class="cover" data-src="assets/o-jogador.webp" alt="Capa pintada do livro O Jogador, de Fiódor Dostoiévski" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Jogador</h3>
@@ -2635,7 +2672,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Irmãos Karamázov">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Irmãos Karamázov" data-soon-priority="10">
               <img class="cover" data-src="assets/os-irmaos-karamazov.webp" alt="Capa pintada do livro Os Irmãos Karamázov, de Fiódor Dostoiévski" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Os Irmãos Karamázov</h3>
@@ -2644,7 +2681,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Narrativa da Vida de Frederick Douglass">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Narrativa da Vida de Frederick Douglass" data-soon-priority="33">
               <img class="cover" data-src="assets/narrativa-da-vida-de-frederick-douglass.webp" alt="Capa pintada do livro Narrativa da Vida de Frederick Douglass, de Frederick Douglass" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Narrativa da Vida de Frederick Douglass</h3>
@@ -2653,7 +2690,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês, o idioma original.</p>
               </div>
             </article>
-<article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Infantis em Verso e Prosa">
+<article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Infantis em Verso e Prosa" data-soon-priority="83">
               <img class="cover" data-src="assets/contos-infantis-em-verso-e-prosa.webp" alt="Capa pintada do livro Contos Infantis em Verso e Prosa, de Adelina Lopes Vieira e Júlia Lopes de Almeida" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contos Infantis em Verso e Prosa</h3>
@@ -2661,7 +2698,7 @@
                 <p class="soon-desc" hidden>Histórias e versos para crianças do Brasil do século XIX, escritos por duas pioneiras da nossa literatura.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Poesias Infantis">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Poesias Infantis" data-soon-priority="73">
               <img class="cover" data-src="assets/poesias-infantis.webp" alt="Capa pintada do livro Poesias Infantis, de Olavo Bilac" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Poesias Infantis</h3>
@@ -2669,7 +2706,7 @@
                 <p class="soon-desc" hidden>Poemas de Bilac feitos para crianças: natureza, pátria e imaginação em versos musicais.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Pátrios">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Pátrios" data-soon-priority="74">
               <img class="cover" data-src="assets/contos-patrios.webp" alt="Capa pintada do livro Contos Pátrios, de Olavo Bilac e Coelho Neto" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contos Pátrios</h3>
@@ -2677,7 +2714,7 @@
                 <p class="soon-desc" hidden>Contos que apresentam o Brasil às crianças, com suas paisagens, sua gente e sua história.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Teatro Infantil">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Teatro Infantil" data-soon-priority="86">
               <img class="cover" data-src="assets/teatro-infantil.webp" alt="Capa pintada do livro Teatro Infantil, de Olavo Bilac e Coelho Neto" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Teatro Infantil</h3>
@@ -2685,7 +2722,7 @@
                 <p class="soon-desc" hidden>Peças curtas para crianças encenarem, com humor e lições de convivência.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Através do Brasil">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Através do Brasil" data-soon-priority="85">
               <img class="cover" data-src="assets/atraves-do-brasil.webp" alt="Capa pintada do livro Através do Brasil, de Olavo Bilac e Manuel Bomfim" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Através do Brasil</h3>
@@ -2693,7 +2730,7 @@
                 <p class="soon-desc" hidden>Dois meninos atravessam o país em busca do pai e conhecem o Brasil de norte a sul.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Alma Infantil">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Alma Infantil" data-soon-priority="87">
               <img class="cover" data-src="assets/alma-infantil.webp" alt="Capa pintada do livro Alma Infantil, de Francisca Júlia e Júlio César da Silva" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Alma Infantil</h3>
@@ -2701,7 +2738,7 @@
                 <p class="soon-desc" hidden>Versos delicados sobre o mundo interior das crianças, pela grande poetisa Francisca Júlia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Era uma Vez...">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Era uma Vez..." data-soon-priority="84">
               <img class="cover" data-src="assets/era-uma-vez.webp" alt="Capa pintada do livro Era uma Vez..., de Júlia Lopes de Almeida" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Era uma Vez...</h3>
@@ -2709,7 +2746,7 @@
                 <p class="soon-desc" hidden>Contos de fadas e histórias encantadas contadas com a voz de quem inventou a literatura infantil brasileira.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Reinações de Narizinho">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Reinações de Narizinho" data-soon-priority="59">
               <img class="cover" data-src="assets/reinacoes-de-narizinho.webp" alt="Capa pintada do livro Reinações de Narizinho, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Reinações de Narizinho</h3>
@@ -2718,7 +2755,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Viagem ao Céu">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Viagem ao Céu" data-soon-priority="67">
               <img class="cover" data-src="assets/viagem-ao-ceu.webp" alt="Capa pintada do livro Viagem ao Céu, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Viagem ao Céu</h3>
@@ -2727,7 +2764,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Caçadas de Pedrinho">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Caçadas de Pedrinho" data-soon-priority="62">
               <img class="cover" data-src="assets/cacadas-de-pedrinho.webp" alt="Capa pintada do livro Caçadas de Pedrinho, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Caçadas de Pedrinho</h3>
@@ -2736,7 +2773,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Emília no País da Gramática">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Emília no País da Gramática" data-soon-priority="64">
               <img class="cover" data-src="assets/emilia-no-pais-da-gramatica.webp" alt="Capa pintada do livro Emília no País da Gramática, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Emília no País da Gramática</h3>
@@ -2745,7 +2782,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Aritmética da Emília">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Aritmética da Emília" data-soon-priority="66">
               <img class="cover" data-src="assets/aritmetica-da-emilia.webp" alt="Capa pintada do livro Aritmética da Emília, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Aritmética da Emília</h3>
@@ -2754,7 +2791,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Memórias da Emília">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Memórias da Emília" data-soon-priority="65">
               <img class="cover" data-src="assets/memorias-da-emilia.webp" alt="Capa pintada do livro Memórias da Emília, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Memórias da Emília</h3>
@@ -2763,7 +2800,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Poço do Visconde">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Poço do Visconde" data-soon-priority="68">
               <img class="cover" data-src="assets/o-poco-do-visconde.webp" alt="Capa pintada do livro O Poço do Visconde, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Poço do Visconde</h3>
@@ -2772,7 +2809,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Picapau Amarelo">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Picapau Amarelo" data-soon-priority="63">
               <img class="cover" data-src="assets/o-picapau-amarelo.webp" alt="Capa pintada do livro O Picapau Amarelo, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Picapau Amarelo</h3>
@@ -2781,7 +2818,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Reforma da Natureza">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Reforma da Natureza" data-soon-priority="70">
               <img class="cover" data-src="assets/a-reforma-da-natureza.webp" alt="Capa pintada do livro A Reforma da Natureza, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A Reforma da Natureza</h3>
@@ -2790,7 +2827,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de História de Dona Redonda e da Sua Gente">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de História de Dona Redonda e da Sua Gente" data-soon-priority="90">
               <img class="cover" data-src="assets/historia-de-dona-redonda.webp" alt="Capa pintada do livro História de Dona Redonda e da Sua Gente, de Virgínia de Castro e Almeida" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>História de Dona Redonda e da Sua Gente</h3>
@@ -2798,7 +2835,7 @@
                 <p class="soon-desc" hidden>Histórias da tradição portuguesa contadas para crianças, com a gente simples das aldeias.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Alice na Casa do Espelho">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Alice na Casa do Espelho" data-soon-priority="18">
               <img class="cover" data-src="assets/alice-na-casa-do-espelho.webp" alt="Capa pintada do livro Alice na Casa do Espelho, de Lewis Carroll" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Alice na Casa do Espelho</h3>
@@ -2807,7 +2844,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português. Vai entrar em inglês, o idioma original.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Pollyanna">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Pollyanna" data-soon-priority="25">
               <img class="cover" data-src="assets/pollyanna.webp" alt="Capa pintada do livro Pollyanna, de Eleanor H. Porter" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Pollyanna</h3>
@@ -2815,7 +2852,7 @@
                 <p class="soon-desc" hidden>Pollyanna joga o jogo do contente e transforma uma cidade inteira com sua alegria.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Pollyanna Moça">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Pollyanna Moça" data-soon-priority="43">
               <img class="cover" data-src="assets/pollyanna-moca.webp" alt="Capa pintada do livro Pollyanna Moça, de Eleanor H. Porter" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Pollyanna Moça</h3>
@@ -2823,7 +2860,7 @@
                 <p class="soon-desc" hidden>Pollyanna cresceu e leva seu jogo do contente para a cidade grande.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Aventuras de Tom Sawyer">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Aventuras de Tom Sawyer" data-soon-priority="19">
               <img class="cover" data-src="assets/as-aventuras-de-tom-sawyer.webp" alt="Capa pintada do livro As Aventuras de Tom Sawyer, de Mark Twain" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>As Aventuras de Tom Sawyer</h3>
@@ -2832,7 +2869,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Aventuras de Huck">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Aventuras de Huck" data-soon-priority="20">
               <img class="cover" data-src="assets/as-aventuras-de-huck.webp" alt="Capa pintada do livro As Aventuras de Huck, de Mark Twain" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>As Aventuras de Huck</h3>
@@ -2840,7 +2877,7 @@
                 <p class="soon-desc" hidden>Huck desce o rio Mississippi numa jangada em busca de liberdade.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Diamante Negro">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Diamante Negro" data-soon-priority="40">
               <img class="cover" data-src="assets/diamante-negro.webp" alt="Capa pintada do livro Diamante Negro, de Anna Sewell" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Diamante Negro</h3>
@@ -2848,7 +2885,7 @@
                 <p class="soon-desc" hidden>A vida de um cavalo contada por ele mesmo: um clássico sobre respeito aos animais.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Robinson Suíço">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Robinson Suíço" data-soon-priority="39">
               <img class="cover" data-src="assets/o-robinson-suico.webp" alt="Capa pintada do livro O Robinson Suíço, de Johann David Wyss" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Robinson Suíço</h3>
@@ -2856,7 +2893,7 @@
                 <p class="soon-desc" hidden>Uma família naufraga numa ilha e constrói uma vida nova com engenho e união.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Da Terra à Lua">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Da Terra à Lua" data-soon-priority="27">
               <img class="cover" data-src="assets/da-terra-a-lua.webp" alt="Capa pintada do livro Da Terra à Lua, de Júlio Verne" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Da Terra à Lua</h3>
@@ -2864,7 +2901,7 @@
                 <p class="soon-desc" hidden>Um clube de artilheiros decide atirar um projétil com gente dentro rumo à Lua.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Viagem ao Centro da Terra">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Viagem ao Centro da Terra" data-soon-priority="26">
               <img class="cover" data-src="assets/viagem-ao-centro-da-terra.webp" alt="Capa pintada do livro Viagem ao Centro da Terra, de Júlio Verne" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Viagem ao Centro da Terra</h3>
@@ -2872,7 +2909,7 @@
                 <p class="soon-desc" hidden>Um professor e seu sobrinho descem por um vulcão até um mundo escondido no coração da Terra.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Aventuras de Três Russos e Três Ingleses">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Aventuras de Três Russos e Três Ingleses" data-soon-priority="42">
               <img class="cover" data-src="assets/aventuras-de-tres-russos-e-tres-ingleses.webp" alt="Capa pintada do livro Aventuras de Três Russos e Três Ingleses, de Júlio Verne" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Aventuras de Três Russos e Três Ingleses</h3>
@@ -2880,7 +2917,7 @@
                 <p class="soon-desc" hidden>Astrônomos rivais medem a Terra na África e acabam virando parceiros de aventura.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Cinco Semanas em Balão">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Cinco Semanas em Balão" data-soon-priority="41">
               <img class="cover" data-src="assets/cinco-semanas-em-balao.webp" alt="Capa pintada do livro Cinco Semanas em Balão, de Júlio Verne" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Cinco Semanas em Balão</h3>
@@ -2888,7 +2925,7 @@
                 <p class="soon-desc" hidden>A travessia da África de balão, na estreia de Júlio Verne como romancista da aventura.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Ilha do Tesouro">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Ilha do Tesouro" data-soon-priority="21">
               <img class="cover" data-src="assets/a-ilha-do-tesouro.webp" alt="Capa pintada do livro A Ilha do Tesouro, de Robert Louis Stevenson" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A Ilha do Tesouro</h3>
@@ -2896,7 +2933,7 @@
                 <p class="soon-desc" hidden>Um mapa, um navio e piratas: a maior história de tesouro já contada.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Caninos Brancos">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Caninos Brancos" data-soon-priority="28">
               <img class="cover" data-src="assets/caninos-brancos.webp" alt="Capa pintada do livro Caninos Brancos, de Jack London" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Caninos Brancos</h3>
@@ -2904,7 +2941,7 @@
                 <p class="soon-desc" hidden>Um lobo-cão entre a vida selvagem e a convivência com os homens no norte gelado.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Grito da Selva">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Grito da Selva" data-soon-priority="29">
               <img class="cover" data-src="assets/o-grito-da-selva.webp" alt="Capa pintada do livro O Grito da Selva, de Jack London" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Grito da Selva</h3>
@@ -2912,7 +2949,7 @@
                 <p class="soon-desc" hidden>Buck, um cão de casa, descobre a lei da selva e o chamado dos seus ancestrais.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Patty">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Patty" data-soon-priority="45">
               <img class="cover" data-src="assets/patty.webp" alt="Capa pintada do livro Patty, de Jean Webster" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Patty</h3>
@@ -2920,7 +2957,7 @@
                 <p class="soon-desc" hidden>A vida de uma jovem num internato americano, contada com humor e leveza.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Querido Inimigo">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Querido Inimigo" data-soon-priority="44">
               <img class="cover" data-src="assets/o-querido-inimigo.webp" alt="Capa pintada do livro O Querido Inimigo, de Jean Webster" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Querido Inimigo</h3>
@@ -2928,7 +2965,7 @@
                 <p class="soon-desc" hidden>Cartas de uma diretora de orfanato que transforma a instituição e a própria vida.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conto de Peter Rabbit">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conto de Peter Rabbit" data-soon-priority="24">
               <img class="cover" data-src="assets/o-conto-de-peter-rabbit.webp" alt="Capa pintada do livro O Conto de Peter Rabbit, de Beatrix Potter" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Conto de Peter Rabbit</h3>
@@ -2936,7 +2973,7 @@
                 <p class="soon-desc" hidden>Peter Rabbit desobedece e entra na horta do Sr. McGregor: o coelhinho mais famoso do mundo.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conto da Sra. Tittlemouse">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conto da Sra. Tittlemouse" data-soon-priority="47">
               <img class="cover" data-src="assets/o-conto-da-sra-tittlemouse.webp" alt="Capa pintada do livro O Conto da Sra. Tittlemouse, de Beatrix Potter" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Conto da Sra. Tittlemouse</h3>
@@ -2944,7 +2981,7 @@
                 <p class="soon-desc" hidden>A ratinha mais arrumada da literatura tenta manter sua casinha em ordem.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conto do Sr. Jeremy Fisher">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conto do Sr. Jeremy Fisher" data-soon-priority="46">
               <img class="cover" data-src="assets/o-conto-do-sr-jeremy-fisher.webp" alt="Capa pintada do livro O Conto do Sr. Jeremy Fisher, de Beatrix Potter" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Conto do Sr. Jeremy Fisher</h3>
@@ -2952,7 +2989,7 @@
                 <p class="soon-desc" hidden>Um sapo elegante sai para pescar e quase vira almoço de peixe.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Histórias da Avozinha">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Histórias da Avozinha" data-soon-priority="88">
               <img class="cover" data-src="assets/historias-da-avozinha.webp" alt="Capa pintada do livro Histórias da Avozinha, de Alberto Figueiredo Pimentel" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Histórias da Avozinha</h3>
@@ -2960,7 +2997,7 @@
                 <p class="soon-desc" hidden>Contos tradicionais contados como as avós contavam, recolhidos no Brasil antigo.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Populares do Brasil">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Populares do Brasil" data-soon-priority="71">
               <img class="cover" data-src="assets/contos-populares-do-brasil.webp" alt="Capa pintada do livro Contos Populares do Brasil, de Sílvio Romero" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contos Populares do Brasil</h3>
@@ -2968,7 +3005,7 @@
                 <p class="soon-desc" hidden>Os contos que o povo brasileiro contava, recolhidos por Sílvio Romero em todo o país.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Populares Portugueses">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Populares Portugueses" data-soon-priority="76">
               <img class="cover" data-src="assets/contos-populares-portugueses.webp" alt="Capa pintada do livro Contos Populares Portugueses, de Adolfo Coelho" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contos Populares Portugueses</h3>
@@ -2976,7 +3013,7 @@
                 <p class="soon-desc" hidden>Contos da tradição oral portuguesa, recolhidos por Adolfo Coelho.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Tradicionais Portugueses">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Tradicionais Portugueses" data-soon-priority="78">
               <img class="cover" data-src="assets/contos-tradicionais-portugueses.webp" alt="Capa pintada do livro Contos Tradicionais Portugueses, de Ana de Castro Osório" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contos Tradicionais Portugueses</h3>
@@ -2984,7 +3021,7 @@
                 <p class="soon-desc" hidden>Princesas, cavaleiros e encantamentos dos contos tradicionais de Portugal.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Tradicionais do Povo Português">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contos Tradicionais do Povo Português" data-soon-priority="79">
               <img class="cover" data-src="assets/contos-tradicionais-do-povo-portugues.webp" alt="Capa pintada do livro Contos Tradicionais do Povo Português, de Teófilo Braga" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contos Tradicionais do Povo Português</h3>
@@ -2992,7 +3029,7 @@
                 <p class="soon-desc" hidden>O tesouro dos contos que o povo português passava de boca em boca.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contribuição do Folclore Brasileiro para a Biblioteca Infantil">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Contribuição do Folclore Brasileiro para a Biblioteca Infantil" data-soon-priority="89">
               <img class="cover" data-src="assets/contribuicao-do-folclore-brasileiro.webp" alt="Capa pintada do livro Contribuição do Folclore Brasileiro para a Biblioteca Infantil, de Alexina de Magalhães Pinto" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Contribuição do Folclore Brasileiro para a Biblioteca Infantil</h3>
@@ -3000,7 +3037,7 @@
                 <p class="soon-desc" hidden>Cantigas, brincadeiras e tradições das crianças brasileiras recolhidas por Alexina.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Lendas do Sul">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Lendas do Sul" data-soon-priority="72">
               <img class="cover" data-src="assets/lendas-do-sul.webp" alt="Capa pintada do livro Lendas do Sul, de João Simões Lopes Neto" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Lendas do Sul</h3>
@@ -3008,7 +3045,7 @@
                 <p class="soon-desc" hidden>As lendas dos pampas gaúchos contadas por Blau Nunes, o maior contador do sul.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Lendas e Tradições Brasileiras">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Lendas e Tradições Brasileiras" data-soon-priority="77">
               <img class="cover" data-src="assets/lendas-e-tradicoes-brasileiras.webp" alt="Capa pintada do livro Lendas e Tradições Brasileiras, de Afonso Arinos" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Lendas e Tradições Brasileiras</h3>
@@ -3016,7 +3053,7 @@
                 <p class="soon-desc" hidden>Lendas do sertão mineiro e das tradições do Brasil antigo.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Fábulas">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Fábulas" data-soon-priority="60">
               <img class="cover" data-src="assets/fabulas-lobato.webp" alt="Capa pintada do livro Fábulas, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Fábulas</h3>
@@ -3025,7 +3062,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Histórias de Tia Nastácia">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Histórias de Tia Nastácia" data-soon-priority="61">
               <img class="cover" data-src="assets/historias-de-tia-nastacia.webp" alt="Capa pintada do livro Histórias de Tia Nastácia, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Histórias de Tia Nastácia</h3>
@@ -3034,7 +3071,7 @@
                 <p class="soon-note" hidden>Nota da Estante Aberta: Monteiro Lobato foi defensor da <a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>, ideia racista que pregava selecionar quem deveria nascer e se reproduzir para “melhorar” a população, tratando pessoas negras e outros grupos como inferiores. A obra entra sem alteração do texto, para que cada leitor conheça, pense e julgue por si. Toque em “<a class="eugenia-link" href="https://pt.wikipedia.org/wiki/Eugenia" target="_blank" rel="noopener">eugenia</a>” para saber o que foi isso, direto na Wikipédia.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Chave do Tamanho">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Chave do Tamanho" data-soon-priority="69">
               <img class="cover" data-src="assets/a-chave-do-tamanho.webp" alt="Capa pintada do livro A Chave do Tamanho, de Monteiro Lobato" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A Chave do Tamanho</h3>
@@ -3065,7 +3102,7 @@
               </div>
             </article>
             -->
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Médico e o Monstro">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Médico e o Monstro" data-soon-priority="13">
               <img class="cover" data-src="assets/o-medico-e-o-monstro.webp" alt="Capa pintada do livro O Médico e o Monstro, de Robert Louis Stevenson" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Médico e o Monstro</h3>
@@ -3073,7 +3110,7 @@
                 <p class="soon-desc" hidden>O Dr. Jekyll e o Sr. Hyde: o bem e o mal morando no mesmo corpo.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A República">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A República" data-soon-priority="12">
               <img class="cover" data-src="assets/a-republica-platao.webp" alt="Capa pintada do livro A República, de Platão" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A República</h3>
@@ -3082,7 +3119,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Filosofia da Redenção">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Filosofia da Redenção" data-soon-priority="81">
               <img class="cover" data-src="assets/filosofia-da-redencao-mainlander.webp" alt="Capa pintada do livro Filosofia da Redenção, de Philipp Mainländer" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Filosofia da Redenção</h3>
@@ -3091,7 +3128,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos tradução livre em português, espanhol ou inglês. Vai entrar em alemão, o idioma original.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Quincas Borba">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Quincas Borba" data-soon-priority="48">
               <img class="cover" data-src="assets/quincas-borba.webp" alt="Capa pintada do livro Quincas Borba, de Machado de Assis" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Quincas Borba</h3>
@@ -3099,7 +3136,7 @@
                 <p class="soon-desc" hidden>Rubião herda a fortuna do filósofo Quincas Borba e se muda para a Corte. Entre ambição, amor e loucura, Machado mostra como a riqueza não compra juízo. Ao vencedor, as batatas.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Macunaíma">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Macunaíma" data-soon-priority="49">
               <img class="cover" data-src="assets/macunaima.webp" alt="Capa pintada do livro Macunaíma, de Mário de Andrade" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Macunaíma</h3>
@@ -3107,7 +3144,7 @@
                 <p class="soon-desc" hidden>O herói sem nenhum caráter nasce no fundo do mato, vira príncipe e atravessa o Brasil em busca de uma pedra mágica. Uma rapsódia cheia de lendas, línguas e invenções.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Crime do Padre Amaro">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Crime do Padre Amaro" data-soon-priority="50">
               <img class="cover" data-src="assets/o-crime-do-padre-amaro.webp" alt="Capa pintada do livro O Crime do Padre Amaro, de Eça de Queirós" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Crime do Padre Amaro</h3>
@@ -3115,7 +3152,7 @@
                 <p class="soon-desc" hidden>Um padre jovem chega a uma cidade pequena e se envolve com Amélia, filha da dona da pensão. Eça de Queirós critica a hipocrisia do clero e da sociedade portuguesa.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Morro dos Ventos Uivantes">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Morro dos Ventos Uivantes" data-soon-priority="8">
               <img class="cover" data-src="assets/o-morro-dos-ventos-uivantes.webp" alt="Capa pintada do livro O Morro dos Ventos Uivantes, de Emily Brontë" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Morro dos Ventos Uivantes</h3>
@@ -3124,7 +3161,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Grande Gatsby">
+            <article class="soon-card" data-genre="romance" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Grande Gatsby" data-soon-priority="9">
               <img class="cover" data-src="assets/o-grande-gatsby.webp" alt="Capa pintada do livro O Grande Gatsby, de F. Scott Fitzgerald" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Grande Gatsby</h3>
@@ -3132,7 +3169,7 @@
                 <p class="soon-desc" hidden>Jay Gatsby dá festas grandiosas em Long Island sonhando reencontrar Daisy, o amor perdido. Por trás do brilho dos anos 1920, Fitzgerald mostra o vazio do sonho americano.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Aventuras de Sherlock Holmes">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de As Aventuras de Sherlock Holmes" data-soon-priority="6">
               <img class="cover" data-src="assets/as-aventuras-de-sherlock-holmes.webp" alt="Capa pintada do livro As Aventuras de Sherlock Holmes, de Arthur Conan Doyle" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>As Aventuras de Sherlock Holmes</h3>
@@ -3141,7 +3178,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português. Vai entrar em inglês, o idioma original.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conde de Monte Cristo">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Conde de Monte Cristo" data-soon-priority="5">
               <img class="cover" data-src="assets/o-conde-de-monte-cristo.webp" alt="Capa pintada do livro O Conde de Monte Cristo, de Alexandre Dumas" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Conde de Monte Cristo</h3>
@@ -3150,7 +3187,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos tradução completa livre confirmada em português. Vai entrar em inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Anne de Green Gables">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Anne de Green Gables" data-soon-priority="22">
               <img class="cover" data-src="assets/anne-de-green-gables.webp" alt="Capa pintada do livro Anne de Green Gables, de Lucy Maud Montgomery" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Anne de Green Gables</h3>
@@ -3158,7 +3195,7 @@
                 <p class="soon-desc" hidden>Anne Shirley, órfã ruiva e tagarela, é adotada por engano por dois irmãos idosos. Com imaginação sem fim, ela transforma a vida de todos em Avonlea.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Heidi">
+            <article class="soon-card" data-genre="infantil" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Heidi" data-soon-priority="23">
               <img class="cover" data-src="assets/heidi.webp" alt="Capa pintada do livro Heidi, de Johanna Spyri" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Heidi</h3>
@@ -3166,7 +3203,7 @@
                 <p class="soon-desc" hidden>Heidi, menina órfã, vai morar com o avô nos Alpes suíços e conquista todos com sua alegria. Uma história de natureza, amizade e cura.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Ajuda Mútua">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Ajuda Mútua" data-soon-priority="37">
               <img class="cover" data-src="assets/a-ajuda-mutua.webp" alt="Capa pintada do livro A Ajuda Mútua, de Piotr Kropotkin" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A Ajuda Mútua</h3>
@@ -3175,7 +3212,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em inglês, o idioma original.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O que é a Propriedade?">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O que é a Propriedade?" data-soon-priority="36">
               <img class="cover" data-src="assets/o-que-e-a-propriedade.webp" alt="Capa pintada do livro O que é a Propriedade?, de Pierre-Joseph Proudhon" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O que é a Propriedade?</h3>
@@ -3184,7 +3221,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em francês, o idioma original, e em inglês.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Anarquia">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de A Anarquia" data-soon-priority="38">
               <img class="cover" data-src="assets/a-anarquia.webp" alt="Capa pintada do livro A Anarquia, de Errico Malatesta" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>A Anarquia</h3>
@@ -3193,7 +3230,7 @@
                 <p class="soon-note" hidden>Ainda não encontramos texto completo livre em português. Vai entrar em italiano, o idioma original, e em inglês.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Deus e o Estado">
+            <article class="soon-card" data-genre="filosofia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Deus e o Estado" data-soon-priority="35">
               <img class="cover" data-src="assets/deus-e-o-estado.webp" alt="Capa pintada do livro Deus e o Estado, de Mikhail Bakunin" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Deus e o Estado</h3>
@@ -3202,7 +3239,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em espanhol e inglês.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Volta ao Mundo em 80 Dias">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Volta ao Mundo em 80 Dias" data-soon-priority="14">
               <img class="cover" data-src="assets/Capa%20de%20Volta%20ao%20Mundo%20em%2080%20Dias.webp" alt="Capa pintada do livro Volta ao Mundo em 80 Dias, de Júlio Verne" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Volta ao Mundo em 80 Dias</h3>
@@ -3210,7 +3247,7 @@
                 <p class="soon-desc" hidden>Phileas Fogg aposta que consegue dar a volta ao mundo em 80 dias e parte de Londres com o criado Passepartout, atravessando oceanos, desertos e ferrovias numa corrida contra o relógio. Vai entrar em português, na tradução antiga de Cunha e Sá (1886).</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Fantasma da Ópera">
+            <article class="soon-card" data-genre="aventura" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de O Fantasma da Ópera" data-soon-priority="17">
               <img class="cover" data-src="assets/Capa%20de%20O%20Fantasma%20da%20%C3%93pera.webp" alt="Capa pintada do livro O Fantasma da Ópera, de Gaston Leroux" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>O Fantasma da Ópera</h3>
@@ -3219,7 +3256,7 @@
                 <p class="soon-note" hidden>As traduções em português ainda estão protegidas. Vai entrar em francês, inglês e espanhol.</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Mãos que Trabalham">
+            <article class="soon-card" data-genre="contos" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Mãos que Trabalham" data-soon-priority="82">
               <img class="cover" data-src="assets/maos-que-trabalham.svg" alt="Capa pintada do livro Mãos que Trabalham, de vários autores: mãos calejadas com tenaz e ferro quente na forja, tear antigo ao lado, trabalhadores semeando a terra e navio no horizonte ao entardecer" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Mãos que Trabalham</h3>
@@ -3228,7 +3265,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Numa forja, de Augusto dos Anjos<br>O tear, de Olavo Bilac<br>O navio negreiro, de Castro Alves<br>Vozes d'África, de Castro Alves<br>O escravo, de Fagundes Varela<br>Escravocratas, de Cruz e Sousa<br>Da senzala, de Cruz e Sousa<br>Titãs negros, de Cruz e Sousa<br>Coleirinho, de Luiz Gama<br>Saudades do escravo, de Luiz Gama<br>Hino à liberdade dos escravos, de Maria Firmina dos Reis<br>Os semeadores, de Machado de Assis</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Poesia satírica">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Poesia satírica" data-soon-priority="58">
               <img class="cover" data-src="assets/poesia-satirica-gregorio-de-matos.svg" alt="Capa pintada do livro Poesia satírica, de Gregório de Matos: poeta de capa escura com pena na mão observando Salvador colonial, igrejas barrocas e porto com navios ao fundo" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Poesia satírica</h3>
@@ -3237,7 +3274,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Preceito 3, de Gregório de Matos<br>Preceito 4, de Gregório de Matos<br>Poema da peste na Bahia, de Gregório de Matos</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Obras poéticas">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Obras poéticas" data-soon-priority="80">
               <img class="cover" data-src="assets/obras-poeticas-alvarenga-peixoto.svg" alt="Capa pintada do livro Obras poéticas, de Alvarenga Peixoto: poeta árcade escrevendo com pena, montanhas e vila colonial mineira com igreja ao fundo, luz dourada de fim de tarde" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Obras poéticas</h3>
@@ -3246,7 +3283,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Soneto do potro, de Alvarenga Peixoto<br>Canto Genetlíaco, de Alvarenga Peixoto</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Marília de Dirceu">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Marília de Dirceu" data-soon-priority="51">
               <img class="cover" data-src="assets/marilia-de-dirceu.svg" alt="Capa pintada do livro Marília de Dirceu, de Tomás Antônio Gonzaga: pastor árcade Dirceu com lira contemplando a paisagem mineira, ovelhas pastando e melancolia no olhar distante" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Marília de Dirceu</h3>
@@ -3255,7 +3292,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Lira III, de Tomás Antônio Gonzaga</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Cartas Chilenas">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Cartas Chilenas" data-soon-priority="57">
               <img class="cover" data-src="assets/cartas-chilenas.svg" alt="Capa pintada do livro Cartas Chilenas, de Tomás Antônio Gonzaga: mesa de madeira com cartas seladas em lacre vermelho, pena, tinteiro e vela, rua de pedra e casarões coloniais ao fundo" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Cartas Chilenas</h3>
@@ -3264,7 +3301,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Carta 3ª, de Tomás Antônio Gonzaga<br>Carta 4ª, de Tomás Antônio Gonzaga</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Americanas">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Americanas" data-soon-priority="54">
               <img class="cover" data-src="assets/americanas.svg" alt="Capa pintada do livro Americanas, de Machado de Assis: mulher negra digna e serena, de perfil, olhando o horizonte sobre paisagem vasta com rio, mata e povoado ao entardecer" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Americanas</h3>
@@ -3273,7 +3310,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Sabina, de Machado de Assis<br>13 de maio, de Machado de Assis<br>Espinosa, de Machado de Assis<br>Daqui deste âmbito estreito, de Machado de Assis</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Espumas Flutuantes">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Espumas Flutuantes" data-soon-priority="52">
               <img class="cover" data-src="assets/espumas-flutuantes.svg" alt="Capa pintada do livro Espumas Flutuantes, de Castro Alves: mar revolto com espuma das ondas em primeiro plano, céu dramático e navio a vela ao longe" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Espumas Flutuantes</h3>
@@ -3282,7 +3319,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>A canção do africano, de Castro Alves<br>A criança, de Castro Alves<br>A cruz da estrada, de Castro Alves<br>A mãe do cativo, de Castro Alves<br>Mater dolorosa, de Castro Alves<br>O sol e o povo, de Castro Alves</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Escravos">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Os Escravos" data-soon-priority="53">
               <img class="cover" data-src="assets/os-escravos.svg" alt="Capa pintada do livro Os Escravos, de Castro Alves: figura negra digna e erguida, de perfil, olhando o amanhecer dourado sobre o canavial, senzala e casa-grande ao longe" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Os Escravos</h3>
@@ -3291,7 +3328,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Bandido negro, de Castro Alves<br>Saudação a Palmares, de Castro Alves<br>A cruz da estrada, de Castro Alves</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Faróis">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Faróis" data-soon-priority="56">
               <img class="cover" data-src="assets/farois.svg" alt="Capa pintada do livro Faróis, de Cruz e Sousa: farol aceso sobre rochas, feixe de luz dourado cortando a escuridão, mar noturno revolto e céu com estrelas" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Faróis</h3>
@@ -3300,7 +3337,7 @@
                 <p class="soon-note" hidden>Vai entrar em português, com narração. Cada poema é anunciado pelo título e pelo autor antes de ser lido:<br>Grito de guerra, de Cruz e Sousa<br>Crianças negras, de Cruz e Sousa<br>Poema da bandeira abolicionista, de Cruz e Sousa<br>Dilema, de Cruz e Sousa<br>Espiritualismo, de Cruz e Sousa</p>
               </div>
             </article>
-            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Poesias">
+            <article class="soon-card" data-genre="poesia" data-soon-sinopse tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ver sinopse de Poesias" data-soon-priority="55">
               <img class="cover" data-src="assets/poesias-bilac.svg" alt="Capa pintada do livro Poesias, de Olavo Bilac: poeta escrevendo com pena à mesa, livros antigos e vela acesa, janela aberta para o Rio de Janeiro antigo ao entardecer" loading="lazy" decoding="async" fetchpriority="low">
               <div class="soon-info">
                 <h3>Poesias</h3>
@@ -3310,6 +3347,7 @@
               </div>
             </article>
             </div>
+            <button class="soon-more-btn" id="soonMoreBtn" type="button" aria-expanded="false" aria-controls="soonGrid" hidden><span class="soon-more-label">Ver mais</span><span class="soon-more-ellipsis">...</span> <span class="soon-more-count">(+84)</span><span class="soon-less-label" hidden>Ver menos</span></button>
           </section>
           <div class="req-modal" id="soonModal" hidden role="dialog" aria-modal="true" aria-labelledby="soonModalTitle">
             <div class="req-modal-backdrop" data-soon-close></div>
@@ -10027,6 +10065,94 @@
       }
     }
     tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.getAttribute('data-genre-tab'));});});
+  })();
+  </script>
+
+  <script>
+  /* Em breve recolhido: 6 obras a mostra, ver mais abre o recorte.
+     Prioridade de vitrine em data-soon-priority: mundialmente
+     conhecidas primeiro; num genero so nacional, as mais conhecidas
+     no Brasil. Busca mostra todos os resultados, mesmo recolhido. */
+  (function () {
+    var section = document.getElementById('shelfSoon');
+    var grid = document.getElementById('soonGrid');
+    var btn = document.getElementById('soonMoreBtn');
+    if (!section || !grid || !btn) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.soon-card'));
+    cards.sort(function (a, b) {
+      var pa = parseInt(a.getAttribute('data-soon-priority') || '999', 10);
+      var pb = parseInt(b.getAttribute('data-soon-priority') || '999', 10);
+      return pa - pb;
+    });
+    cards.forEach(function (card) { grid.appendChild(card); });
+
+    var moreLabel = btn.querySelector('.soon-more-label');
+    var ellipsis = btn.querySelector('.soon-more-ellipsis');
+    var count = btn.querySelector('.soon-more-count');
+    var lessLabel = btn.querySelector('.soon-less-label');
+    var search = document.getElementById('shelfSearch');
+    var currentGenre = 'todos';
+    var expanded = false;
+
+    function searching() {
+      return !!(search && search.value && search.value.replace(/\s+/g, ''));
+    }
+    function matches(card) {
+      return currentGenre === 'todos' || currentGenre === 'em-breve' ||
+        card.getAttribute('data-genre') === currentGenre;
+    }
+    function render() {
+      var isSearching = searching();
+      var matching = cards.filter(matches);
+      var shown = 0;
+      cards.forEach(function (card) {
+        if (isSearching) {
+          /* A busca ja marcou display none/'' por titulo e autor;
+             aqui so tiramos o recolhimento e o filtro de genero da
+             frente para nenhum resultado ficar escondido. */
+          card.hidden = false;
+          return;
+        }
+        card.style.display = '';
+        if (!matches(card)) { card.hidden = true; return; }
+        shown++;
+        card.hidden = !expanded && shown > 6;
+      });
+      if (isSearching || matching.length <= 6) {
+        btn.hidden = true;
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        return;
+      }
+      btn.hidden = false;
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      moreLabel.hidden = expanded;
+      ellipsis.hidden = expanded;
+      count.hidden = expanded;
+      lessLabel.hidden = !expanded;
+      count.textContent = '(+' + (matching.length - 6) + ')';
+    }
+
+    btn.addEventListener('click', function () {
+      expanded = !expanded;
+      render();
+      if (!expanded && btn.scrollIntoView) {
+        try { btn.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      }
+    });
+    document.querySelectorAll('[data-genre-tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        currentGenre = tab.getAttribute('data-genre-tab') || 'todos';
+        expanded = false;
+        render();
+      });
+    });
+    if (search) {
+      search.addEventListener('input', render);
+      search.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') setTimeout(render, 0);
+      });
+    }
+    render();
   })();
   </script>
 </body>
