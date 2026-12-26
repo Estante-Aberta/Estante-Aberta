@@ -1753,7 +1753,12 @@
           <section class="genre" data-genre="poesia"><div class="genre-head"><h2 class="genre-title">Poesia</h2>
             </div>
             <div class="shelf-grid">
-            <article class="book-card" data-search="a divina comedia divina comedia dante alighieri inferno purgatorio paraiso virgilio beatriz poesia italiana dore">
+            <!-- A Divina Comédia OCULTA em 26/12/2026 a pedido do Giam, para revisão
+     das pausas das gravuras fora do público. Cartão preservado aqui,
+     como os ocultos do Em breve; livro, texto, áudios e gravuras intactos.
+     Revisão privada: leitor abre só no aparelho com a marca do dono
+     (a mesma que não conta as visitas dele). Não republicar sem ele aprovar.
+<article class="book-card" data-search="a divina comedia divina comedia dante alighieri inferno purgatorio paraiso virgilio beatriz poesia italiana dore">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/divina-comedia-capa.svg" alt="Pintura de Dante e Virgílio diante do abismo do Inferno, com a montanha do Purgatório e Beatriz luminosa no céu do Paraíso" />
               <div class="book-info">
                 <p class="book-status">Livro completo</p>
@@ -1775,6 +1780,7 @@
                 <button class="open-btn" id="dvcBtn" data-open-book="divina-comedia" type="button">Abrir o livro</button>
               </div>
             </article>
+     Fim do cartão oculto da Divina Comédia. -->
             <article class="book-card" data-search="broquéis broqueis cruz e sousa poesia simbolismo sonetos">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/Broqu%C3%A9is.webp" alt="Pintura de Cruz e Sousa entre lírios e cisnes" />
               <div class="book-info">
@@ -8040,7 +8046,7 @@
          com o seletor Ordenar ativo, vale o mesmo critério escolhido. */
       var THEMATIC_SHELVES = [
         { grid: 'gridCriticaSocial', ids: ['esopo', 'alienista', 'policarpo', 'o-cortico', 'ursula', 'isaura', 'revolucao-dos-bichos'] },
-        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto', 'meditacoes', 'divina-comedia'] }
+        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto', 'meditacoes'] }
       ];
       function renderThematic(all) {
         var byId = {};
@@ -8619,6 +8625,15 @@
       function openBook(id, skipHash) {
         var book = BOOKS[id];
         if (!book) { showShelf(true); return; }
+        // A Divina Comédia está oculta para revisão das pausas das
+        // gravuras (26/12/2026): o leitor só abre no aparelho com a
+        // marca do dono, a mesma que não conta as visitas dele.
+        // Para qualquer outro leitor, o link direto volta à estante.
+        if (id === 'divina-comedia') {
+          var dono = false;
+          try { dono = window.localStorage.getItem('estante-nao-contar-visitas') === '1'; } catch (e) {}
+          if (!dono) { showShelf(true); return; }
+        }
         if (currentView === 'reader' && BOOK.id === id) return;
         pauseShelfCovers();
         moveDetailsToReader(id);
