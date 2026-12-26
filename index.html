@@ -3889,6 +3889,7 @@
         return fig;
       }
       var ppPauses = [];
+      var resumoEl = null; // resumo do canto da parte atual (so exibicao)
       var ppPauseTimer = null;
       var ppPauseActive = false;
       var ppLastT = null;
@@ -6696,6 +6697,7 @@
         var emVersos = !!BOOK.versos;
         textEl.classList.toggle('versos', emVersos);
         var glossSeen = {};
+        resumoEl = null;
         if (p.header) {
           var h = document.createElement('p');
           h.className = 'spoken-head';
@@ -6717,6 +6719,7 @@
           rp.className = 'canto-resumo';
           rp.textContent = p.resumo;
           textEl.appendChild(rp);
+          resumoEl = rp;
         }
         if (BOOK.id === 'menina-narizinho' && (BOOK.lang || 'pt') === 'pt') {
           (MENINA_DESENHOS[p.n + ':-1'] || []).forEach(function (meRec) {
@@ -6729,7 +6732,13 @@
           (DIVINA_DESENHOS[p.n + ':-1'] || []).forEach(function (dvRec) {
             var dvFig0 = divinaDrawing(dvRec);
             textEl.appendChild(dvFig0);
-            ppPauses.push({ fig: dvFig0, nextIdx: flat.length, state: 'armed', pauseAt: DIVINA_PAUSA_TEMPOS[p.n + ':-1'] });
+            // Gravura antes do primeiro verso (frontispicio): a pausa
+            // medida fica, mas ela nao puxa a tela. A abertura e
+            // cabecalho falado + resumo do canto; rolar para a gravura
+            // saltava o resumo, que e a primeira parte que fala de
+            // Dante, e a retomada caia depois da gravura (relato do
+            // Giam em 26/12/2026 no teste real do comeco da Divina).
+            ppPauses.push({ fig: dvFig0, nextIdx: flat.length, state: 'armed', pauseAt: DIVINA_PAUSA_TEMPOS[p.n + ':-1'], semRolar: true });
           });
         }
         var base = flat.length ? flat[0].w : 0;
@@ -6940,7 +6949,7 @@
           if (pr.state === 'armed' && i >= pr.nextIdx && pr.nextIdx > 0) {
             var pb = ppThreshold(pr);
             if (pb !== null && (audio.currentTime || 0) < pb) {
-              if (!pr.scrolled && follow && !audio.paused && readerMode !== 'listen') {
+              if (!pr.semRolar && !pr.scrolled && follow && !audio.paused && readerMode !== 'listen') {
                 pr.scrolled = true;
                 pr.fig.scrollIntoView({ block: 'center', behavior: 'smooth' });
               }
@@ -6968,8 +6977,13 @@
           // antes da voz) passava pela imagem sem dar tempo de ver; a pausa
           // no desenho vem logo em seguida, no fim do parágrafo
           var targetEl = rec.el;
+          // Abertura com resumo do canto: enquanto o cabecalho e
+          // falado (frase 0), a tela fica no resumo, a primeira parte
+          // que fala do canto, em vez de saltar para a gravura e
+          // depois dela. O resumo segue fora da narracao e dos tempos.
+          if (i === 0 && resumoEl) targetEl = resumoEl;
           for (var k = 0; k < ppPauses.length; k++) {
-            if (ppPauses[k].nextIdx === i && ppPauses[k].state === 'armed') { targetEl = ppPauses[k].fig; break; }
+            if (ppPauses[k].nextIdx === i && ppPauses[k].state === 'armed' && !ppPauses[k].semRolar) { targetEl = ppPauses[k].fig; break; }
           }
           var r = targetEl.getBoundingClientRect();
           var vh = window.innerHeight || 600;
@@ -7048,7 +7062,7 @@
           var continuous = prev !== null && t >= prev && (t - prev) < 2;
           // rola para a imagem um pouco antes, para já estar parada nela
           // quando a pausa chega (rolar só na pausa parecia atraso)
-          if (continuous && !rec.scrolled && th - t <= 1.4 && th - t > 0) {
+          if (continuous && !rec.semRolar && !rec.scrolled && th - t <= 1.4 && th - t > 0) {
             rec.scrolled = true;
             rec.fig.scrollIntoView({ block: 'center', behavior: 'smooth' });
           }
@@ -7058,12 +7072,12 @@
             audio.pause();
             refreshDrawingLabels();
             var ann = document.getElementById('drawingAnnouncer');
-            if (ann && rec.fig.dataset.descricao) {
+            if (ann && !rec.semRolar && rec.fig.dataset.descricao) {
               ann.lang = pageLangAttr();
               ann.textContent = '';
               ann.textContent = pauseAnnouncement(rec.fig.dataset.descricao);
             }
-            rec.fig.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            if (!rec.semRolar) rec.fig.scrollIntoView({ block: 'center', behavior: 'smooth' });
             ppPauseTimer = setTimeout(function () {
               ppPauseTimer = null;
               ppPauseActive = false;
