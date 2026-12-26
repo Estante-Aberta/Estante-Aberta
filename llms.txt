@@ -69,3 +69,4 @@ Textos em domínio público ou com licença indicada em cada livro. Narrações 
 - [Eu gosto de ler, Letta Machoga](https://estante-aberta.github.io/Estante-Aberta/livro/eu-gosto-de-ler.html): ler e ouvir grátis, completo em português, com ilustrações originais.
 - [Azizi o boneco, Lawrence A. Konjuro](https://estante-aberta.github.io/Estante-Aberta/livro/azizi-o-boneco.html): ler e ouvir grátis, completo em português, com ilustrações originais.
 - [A Divina Comédia, Dante Alighieri](https://estante-aberta.github.io/Estante-Aberta/livro/divina-comedia.html): ler e ouvir grátis, completo em português nos 100 cantos, tradução de Xavier Pinheiro, com as gravuras de Gustave Doré.
+- [O Manifesto Comunista, Karl Marx e Friedrich Engels](https://estante-aberta.github.io/Estante-Aberta/livro/manifesto-comunista.html): ler e ouvir grátis, completo em português no texto de 1848, tradução de Livros Domínio Público feita do alemão.
