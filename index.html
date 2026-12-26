@@ -300,6 +300,28 @@
       #text .s:hover { background: var(--hl); background: color-mix(in srgb, var(--hl) 45%, transparent); }
       #text .s.done { color: var(--read); }
       #text .s.now { background-color: var(--hl); color: var(--hl-ink); background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-position: bottom left; background-size: var(--p, 0%) 3px; }
+      /* A Divina Comédia em verso por linha (só livro com versos:true):
+         o terceto continua um parágrafo (p.terceto) e cada verso, que
+         já é a frase sincronizada (span.s.verso), ganha a própria
+         linha, com respiro entre tercetos. Verso que quebra em celular
+         estreito entra recuado (recuo de continuação). Palavra, ordem,
+         flat e tempos não mudam; destaque .now/.done, clique na frase
+         e glossário seguem nas mesmas classes. Cores das variáveis do
+         tema, então o modo noturno acompanha. Sem fit-content (navegador
+         muito antigo), o verso vira bloco de largura cheia: o desenho
+         continua certo, só o destaque fica mais largo. */
+      #text p.terceto { margin: 0 0 1.35em; line-height: 1.62; }
+      #text .s.verso {
+        display: block; width: -webkit-fit-content; width: fit-content;
+        max-width: 100%; margin: 0;
+        padding: 1px 2px 1px calc(1.3em + 2px); text-indent: -1.3em;
+      }
+      /* Resumo do canto: abertura da parte, só para ler, fora da
+         narração. Itálico e cor suave das variáveis do tema. */
+      #text p.canto-resumo {
+        font-style: italic; color: var(--ink-soft);
+        margin: 0 0 1.35em; max-width: 62ch;
+      }
       /* Glossário: palavra difícil/arcaica com sublinhado pontilhado leve;
          o toque abre o significado sem sair da leitura nem pausar o áudio. */
       #text .gloss {
@@ -1753,12 +1775,7 @@
           <section class="genre" data-genre="poesia"><div class="genre-head"><h2 class="genre-title">Poesia</h2>
             </div>
             <div class="shelf-grid">
-            <!-- A Divina Comédia OCULTA em 26/12/2026 a pedido do Giam, para revisão
-     das pausas das gravuras fora do público. Cartão preservado aqui,
-     como os ocultos do Em breve; livro, texto, áudios e gravuras intactos.
-     Revisão privada: leitor abre só no aparelho com a marca do dono
-     (a mesma que não conta as visitas dele). Não republicar sem ele aprovar.
-<article class="book-card" data-search="a divina comedia divina comedia dante alighieri inferno purgatorio paraiso virgilio beatriz poesia italiana dore">
+            <article class="book-card" data-search="a divina comedia divina comedia dante alighieri inferno purgatorio paraiso virgilio beatriz poesia italiana dore">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/divina-comedia-capa.svg" alt="Pintura de Dante e Virgílio diante do abismo do Inferno, com a montanha do Purgatório e Beatriz luminosa no céu do Paraíso" />
               <div class="book-info">
                 <p class="book-status">Livro completo</p>
@@ -1768,7 +1785,7 @@
                 <p class="correction-note">Correção básica, só para manter a obra do autor intacta, sem ferir a intenção real dela. Novas revisões podem ser feitas, e você também pode avisar erro de pronúncia, de texto ou de áudio pelo formulário “Pedir um livro”, indicando o livro e a parte.</p>
                 <button class="sinopse-btn" type="button" data-sinopse-btn aria-expanded="false">Sinopse</button>
                 <p class="book-desc" hidden>Perdido numa selva escura, Dante atravessa o Inferno, sobe o Purgatório e chega ao Paraíso, guiado por Virgílio e por Beatriz. Uma viagem pelos três mundos que virou o maior poema da literatura italiana, com as gravuras clássicas de Gustave Doré. Entrará em breve também em espanhol e inglês.</p>
-                <p class="book-meta" id="dvcMeta">100 partes · 12 h 47 min de narração</p>
+                <p class="book-meta" id="dvcMeta">100 partes · 12 h 40 min de narração</p>
                 <div class="langctl" role="group" aria-label="Idioma de A Divina Comédia">
                   <button type="button" data-set-lang="pt" lang="pt-BR" data-book="divina-comedia" aria-pressed="true">Português</button>
                 </div>
@@ -1780,7 +1797,6 @@
                 <button class="open-btn" id="dvcBtn" data-open-book="divina-comedia" type="button">Abrir o livro</button>
               </div>
             </article>
-     Fim do cartão oculto da Divina Comédia. -->
             <article class="book-card" data-search="broquéis broqueis cruz e sousa poesia simbolismo sonetos">
               <img class="cover" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/Broqu%C3%A9is.webp" alt="Pintura de Cruz e Sousa entre lírios e cisnes" />
               <div class="book-info">
@@ -3844,7 +3860,7 @@
       // 112 das 129 pausas internas com silêncio localizado caíam
       // dentro da fala seguinte. REGRA: todo livro com gravuras passa
       // por esta revisão antes de publicar, desenho a desenho.
-      var DIVINA_PAUSA_TEMPOS = {"1:-1": 8.73, "1:0": 17.24, "1:9": 101.74, "1:14": 147.97, "1:28": 282.93, "1:43": 430.01, "2:0": 12.41, "2:23": 236.5, "3:2": 33.48, "3:25": 256.54, "3:35": 357.53, "4:12": 126.69, "4:29": 293.82, "5:1": 21.39, "5:10": 112.23, "5:23": 238.06, "5:34": 350.87, "5:44": 446.71, "5:45": 456.38, "6:7": 79.74, "6:16": 170.38, "7:2": 31.15, "7:21": 217.71, "7:39": 387.33, "8:8": 89.36, "8:9": 99.6, "8:36": 359.43, "9:15": 153.38, "9:28": 282.33, "9:41": 405.38, "10:13": 141.62, "11:1": 20.64, "12:3": 37.88, "12:19": 195.34, "12:24": 243.75, "13:3": 41.39, "13:11": 120.74, "13:39": 406.69, "14:12": 132.09, "15:9": 95.13, "17:2": 31.75, "17:38": 379.15, "18:12": 120.55, "18:38": 368.5, "18:43": 417.79, "19:3": 43.49, "21:16": 163.34, "21:23": 230.26, "22:41": 404.43, "22:45": 441.27, "23:17": 174.31, "23:30": 300.42, "23:38": 375.7, "24:29": 294.55, "25:19": 191.03, "26:15": 160.23, "28:9": 94.15, "28:22": 215.9, "28:38": 368.85, "29:1": 21.61, "29:17": 179.15, "29:26": 266.02, "30:10": 102.68, "30:12": 123.12, "31:21": 209.95, "31:27": 266.78, "31:44": 432.46, "32:6": 66.68, "32:32": 317.97, "32:42": 411.87, "33:20": 206.84, "33:22": 225.66, "33:24": 247.5, "34:6": 72.17, "34:42": 418.26, "34:46": 448.58, "35:6": 65.78, "35:16": 165.19, "36:8": 87.76, "36:13": 135.71, "37:17": 172.92, "38:10": 109.23, "38:34": 341.64, "39:13": 144.0, "39:40": 406.34, "39:43": 435.99, "41:6": 69.8, "41:27": 274.8, "42:34": 337.72, "43:0": 10.43, "43:6": 65.0, "43:24": 233.41, "44:24": 235.32, "46:0": 12.34, "46:14": 143.63, "47:14": 148.81, "47:35": 348.96, "49:34": 338.46, "50:7": 76.42, "50:10": 107.03, "52:28": 285.84, "53:16": 170.62, "53:43": 437.12, "54:5": 59.88, "57:15": 154.59, "58:4": 53.39, "58:17": 181.37, "59:10": 106.84, "59:20": 204.5, "59:32": 318.19, "61:15": 155.16, "62:13": 136.14, "63:14": 148.13, "63:40": 395.08, "64:10": 101.72, "65:33": 329.72, "66:50": 480.97, "67:45": 451.44, "70:16": 166.07, "72:33": 347.27, "75:16": 162.73, "79:6": 66.5, "81:3": 41.96, "81:34": 342.77, "83:11": 117.66, "85:29": 286.39, "85:35": 341.24, "86:3": 39.32, "87:3": 38.91, "88:0": 12.7, "88:9": 95.21, "93:1": 20.92, "94:0": 13.34, "95:16": 167.03, "98:6": 67.64, "98:22": 212.88};
+      var DIVINA_PAUSA_TEMPOS = {"1:-1": 10.5, "1:0": 19.31, "1:9": 106.64, "1:14": 155.23, "1:28": 297.16, "1:43": 447.28, "2:0": 12.49, "2:23": 247.05, "3:2": 34.72, "3:25": 266.49, "3:35": 369.79, "4:12": 126.81, "4:29": 297.79, "5:1": 20.57, "5:10": 109.35, "5:23": 235.2, "5:34": 343.61, "5:44": 441.94, "5:45": 451.78, "6:7": 85.12, "6:16": 175.99, "7:2": 33.12, "7:21": 222.7, "7:39": 400.5, "8:8": 87.62, "8:9": 96.95, "8:36": 369.04, "9:15": 157.86, "9:28": 290.71, "9:41": 419.56, "10:13": 146.0, "11:1": 19.73, "12:3": 39.58, "12:19": 198.87, "12:24": 250.14, "13:3": 43.76, "13:11": 127.08, "13:39": 413.5, "14:12": 130.42, "15:9": 98.84, "17:2": 32.89, "17:38": 381.61, "18:12": 126.32, "18:38": 372.85, "18:43": 425.42, "19:3": 44.35, "21:16": 171.91, "21:23": 241.16, "22:41": 415.13, "22:45": 454.96, "23:17": 184.73, "23:30": 312.92, "23:38": 393.83, "24:29": 305.15, "25:19": 195.26, "26:15": 157.49, "28:9": 98.39, "28:22": 226.31, "28:38": 377.51, "29:1": 23.35, "29:17": 180.99, "29:26": 270.92, "30:10": 106.6, "30:12": 128.12, "31:21": 223.01, "31:27": 284.83, "31:44": 459.28, "32:6": 74.19, "32:32": 329.9, "32:42": 422.81, "33:20": 210.01, "33:22": 230.39, "33:24": 253.27, "34:6": 74.05, "34:42": 431.93, "34:46": 462.4, "35:6": 65.1, "35:16": 160.83, "36:8": 85.3, "36:13": 136.87, "37:17": 171.99, "38:10": 107.52, "38:34": 336.83, "39:13": 144.21, "39:40": 397.83, "39:43": 427.17, "41:6": 70.61, "41:27": 266.57, "42:34": 326.51, "43:0": 12.16, "43:6": 72.63, "43:24": 238.55, "44:24": 238.23, "46:0": 12.67, "46:14": 143.04, "47:14": 147.47, "47:35": 352.29, "49:34": 344.07, "50:7": 80.07, "50:10": 111.34, "52:28": 285.68, "53:16": 167.82, "53:43": 421.51, "54:5": 61.77, "57:15": 148.05, "58:4": 52.45, "58:17": 177.55, "59:10": 105.83, "59:20": 203.13, "59:32": 312.15, "61:15": 153.95, "62:13": 136.74, "63:14": 144.34, "63:40": 386.61, "64:10": 101.85, "65:33": 331.73, "66:50": 488.91, "67:45": 452.75, "70:16": 157.69, "72:33": 324.04, "75:16": 159.62, "79:6": 64.01, "81:3": 40.1, "81:34": 325.62, "83:11": 115.28, "85:29": 277.79, "85:35": 333.18, "86:3": 38.87, "87:3": 40.53, "88:0": 11.77, "88:9": 91.11, "93:1": 21.03, "94:0": 13.7, "95:16": 154.73, "98:6": 67.05, "98:22": 205.96};
       function divinaDrawing(rec) {
         var fig = document.createElement('figure');
         fig.className = 'book-drawing'; fig.lang = 'pt-BR';
@@ -4925,7 +4941,7 @@
           cardPrefix: 'azi', shelfMeta: '1 parte · 54 s de narração', lang: 'pt', langs: ['pt']
         },
         'divina-comedia': {
-          id: 'divina-comedia', parts: null, totalParts: 100, durMin: 767,
+          id: 'divina-comedia', parts: null, totalParts: 100, durMin: 760,
           glossario: 'assets/livros/divina-comedia-glossario.js',
           saveKey: 'divina-comedia-progress-v1', prefix: 'https://archive.org/download/divina-comedia-dante-audiobook-pt-br/divina-comedia-parte-',
           over: 'Ler ouvindo · Poema de 1321 · Domínio público',
@@ -4934,7 +4950,7 @@
           byline: "de <strong>Dante Alighieri</strong> · Tradução em tercetos de José Pedro Xavier Pinheiro (edição de 1907), em domínio público, a partir do texto digital do <a href=\"https://pt.wikisource.org/wiki/A_Divina_Com%C3%A9dia_(Xavier_Pinheiro)/grafia_atualizada\" target=\"_blank\" rel=\"noopener\">Wikisource (pt.wikisource.org)</a> · ortografia atualizada pela Estante Aberta. Esta edição traz as 135 gravuras de cena de Gustave Doré mais o frontispício, em domínio público via <a href=\"https://commons.wikimedia.org/wiki/Category:Gustave_Dor%C3%A9%27s_illustrations_for_the_Divine_Comedy\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, no livro todo. · narração gerada por IA",
           lede: "Perdido numa selva escura, Dante atravessa o Inferno, sobe o Purgatório e chega ao Paraíso, guiado por Virgílio e por Beatriz. Uma viagem pelos três mundos que virou o maior poema da literatura italiana, com as gravuras clássicas de Gustave Doré. Entrará em breve também em espanhol e inglês. Aperte o play e acompanhe o texto: o verso que está sendo narrado fica destacado, a página rola sozinha e a leitura pausa nas gravuras de Gustave Doré. O livro está <strong>completo</strong>: os 100 cantos do Inferno, do Purgatório e do Paraíso, um canto por parte.",
           endText: 'Fim do livro. Você leu e ouviu A Divina Comédia inteira, até o último verso do Paraíso.',
-          cardPrefix: 'dvc', padDigits: 3, shelfMeta: '100 partes · 12 h 47 min de narração', lang: 'pt', langs: ['pt']
+          cardPrefix: 'dvc', padDigits: 3, versos: true, shelfMeta: '100 partes · 12 h 40 min de narração', lang: 'pt', langs: ['pt']
         },
       };
       /* ---- Textos sob demanda ----
@@ -6652,6 +6668,8 @@
         document.getElementById('nowPart').textContent =
           ui().nowPart(p.n, PARTS.length);
 
+        var emVersos = !!BOOK.versos;
+        textEl.classList.toggle('versos', emVersos);
         var glossSeen = {};
         if (p.header) {
           var h = document.createElement('p');
@@ -6662,6 +6680,18 @@
           h.appendChild(hs);
           textEl.appendChild(h);
           flat.push({ el: hs, start: 0, w: p.header.length + 14, text: p.header });
+        }
+        if (p.resumo) {
+          // Resumo do canto (só a Divina traz o campo): abertura da
+          // parte, só exibição. NÃO entra em flat, portanto não entra
+          // na narração, na sincronia por tempos, nas pausas de
+          // gravura nem no glossário (glossSeen fica intacto, a
+          // primeira ocorrência de cada verbete segue nos versos).
+          // Sem classe .s, tocar nele não pula o áudio.
+          var rp = document.createElement('p');
+          rp.className = 'canto-resumo';
+          rp.textContent = p.resumo;
+          textEl.appendChild(rp);
         }
         if (BOOK.id === 'menina-narizinho' && (BOOK.lang || 'pt') === 'pt') {
           (MENINA_DESENHOS[p.n + ':-1'] || []).forEach(function (meRec) {
@@ -6681,9 +6711,10 @@
         var acc = base;
         p.paras.forEach(function (para, paraIdx) {
           var pel = document.createElement('p');
+          if (emVersos) pel.className = 'terceto';
           para.forEach(function (s, si) {
             var sp = document.createElement('span');
-            sp.className = 's';
+            sp.className = emVersos ? 's verso' : 's';
             renderSentence(sp, s, glossSeen);
             pel.appendChild(sp);
             pel.appendChild(document.createTextNode(' '));
@@ -8058,7 +8089,7 @@
          com o seletor Ordenar ativo, vale o mesmo critério escolhido. */
       var THEMATIC_SHELVES = [
         { grid: 'gridCriticaSocial', ids: ['esopo', 'alienista', 'policarpo', 'o-cortico', 'ursula', 'isaura', 'revolucao-dos-bichos'] },
-        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto', 'meditacoes'] }
+        { grid: 'gridPensarVida', ids: ['pequeno-principe', 'ivan-ilitch', 'etica', 'bras-cubas', 'manual-epicteto', 'meditacoes', 'divina-comedia'] }
       ];
       function renderThematic(all) {
         var byId = {};
@@ -8637,15 +8668,6 @@
       function openBook(id, skipHash) {
         var book = BOOKS[id];
         if (!book) { showShelf(true); return; }
-        // A Divina Comédia está oculta para revisão das pausas das
-        // gravuras (26/12/2026): o leitor só abre no aparelho com a
-        // marca do dono, a mesma que não conta as visitas dele.
-        // Para qualquer outro leitor, o link direto volta à estante.
-        if (id === 'divina-comedia') {
-          var dono = false;
-          try { dono = window.localStorage.getItem('estante-nao-contar-visitas') === '1'; } catch (e) {}
-          if (!dono) { showShelf(true); return; }
-        }
         if (currentView === 'reader' && BOOK.id === id) return;
         pauseShelfCovers();
         moveDetailsToReader(id);
