@@ -4934,7 +4934,7 @@
         if (id && lang && parts && parts.length) textCache[id + '|' + String(lang).toLowerCase()] = parts;
       };
       function variantOf(book, lang) {
-        return (lang === 'pt') ? (book.pt || book) : book[lang];
+        return bookVariant(book, lang);
       }
       function ensureParts(book, lang, retry, cb) {
         var key = book.id + '|' + String(lang).toLowerCase();
@@ -5443,7 +5443,10 @@
       // áudio e seu progresso salvo; a troca copia os campos da variante para
       // o livro aberto. ----
       var LANG_FIELDS = ['parts', 'totalParts', 'prefix', 'saveKey', 'over', 'title', 'byline', 'lede', 'endText', 'shelfMeta'];
-      function hasVariants(book) { return !!(book && (book.en || book['es-MX'] || book['es-ES'])); }
+      function hasVariants(book) {
+        return !!(book && (book.en || book['es-MX'] || book['es-ES'] ||
+          (book.langs && book.langs.length > 1)));
+      }
       // Idiomas que cada livro realmente tem: a lista `langs` do livro manda.
       // O Cortiço só tem português e inglês — espanhol nunca entra nele,
       // nem vindo de uma escolha antiga salva neste aparelho.
@@ -5454,12 +5457,40 @@
         ['en', 'es-MX', 'es-ES'].forEach(function (l) { if (book[l]) out.push(l); });
         return out;
       }
+      // Nem todo livro tem português: O Contrato Social entrou em espanhol
+      // e inglês, sem português. O idioma-base é português quando ele
+      // existe; senão, é o idioma inicial declarado pelo próprio livro.
+      // Forçar 'pt' aqui fazia o leitor pedir contrato-social-pt.js,
+      // arquivo que não existe, e mostrar erro de carregamento.
+      function baseLang(book) {
+        if (!book) return 'pt';
+        if (book.baseLang) return book.baseLang;
+        var langs = bookLangs(book);
+        book.baseLang = langs.indexOf('pt') >= 0 ? 'pt' :
+          ((book.lang && langs.indexOf(book.lang) >= 0) ? book.lang : langs[0]);
+        return book.baseLang;
+      }
+      function ensureBaseVariant(book) {
+        var base = baseLang(book);
+        if (!book[base]) {
+          book[base] = {};
+          LANG_FIELDS.forEach(function (k) { book[base][k] = book[k]; });
+        }
+        return base;
+      }
+      function bookVariant(book, lang) {
+        if (!book) return null;
+        ensureBaseVariant(book);
+        return book[lang] || null;
+      }
       function chosenLang(book) {
-        if (!hasVariants(book)) return 'pt';
+        var langs = bookLangs(book);
+        var fallback = langs.indexOf('pt') >= 0 ? 'pt' : baseLang(book);
+        if (!hasVariants(book)) return fallback;
         try {
           var v = localStorage.getItem(book.id + '-lang-v1');
-          return (v && v !== 'pt' && book[v] && bookLangs(book).indexOf(v) >= 0) ? v : 'pt';
-        } catch (e) { return 'pt'; }
+          return (v && langs.indexOf(v) >= 0) ? v : fallback;
+        } catch (e) { return fallback; }
       }
       function storeLang(book, lang) {
         try { localStorage.setItem(book.id + '-lang-v1', lang); } catch (e) {}
@@ -5471,17 +5502,18 @@
       // English no cartão e o livro abrir em português por causa do
       // progresso salvo em português).
       function hasStoredLang(book) {
-        try { return localStorage.getItem(book.id + '-lang-v1') !== null; } catch (e) { return false; }
+        try {
+          var v = localStorage.getItem(book.id + '-lang-v1');
+          return v !== null && bookLangs(book).indexOf(v) >= 0;
+        } catch (e) { return false; }
       }
       function applyLang(book, lang) {
-        if (!hasVariants(book)) { book.lang = 'pt'; return; }
-        if (!book.pt) {
-          book.pt = {};
-          LANG_FIELDS.forEach(function (k) { book.pt[k] = book[k]; });
-        }
-        var src = (lang !== 'pt' && book[lang]) ? book[lang] : book.pt;
+        var base = ensureBaseVariant(book);
+        if (!hasVariants(book)) { book.lang = base; return; }
+        if (bookLangs(book).indexOf(lang) < 0) lang = chosenLang(book);
+        var src = book[lang] || book[base];
         LANG_FIELDS.forEach(function (k) { if (src[k] !== undefined) book[k] = src[k]; });
-        book.lang = (src === book.pt) ? 'pt' : lang;
+        book.lang = (src === book[base]) ? base : lang;
       }
       // Motivo curto quando o idioma tocado ainda não tem áudio.
       // Sem inventar: só afirma proteção onde a auditoria conferiu.
@@ -5521,19 +5553,28 @@
             b.textContent = label + (chosenLang(book) === lang ? ' \u2713' : '');
             return b;
           }
-          row.appendChild(pill('pt', 'Português'));
-          if (avail.indexOf('en') >= 0) {
-            row.appendChild(pill('en', 'English'));
+          if (avail.indexOf('pt') >= 0) {
+            row.appendChild(pill('pt', 'Português'));
+            if (avail.indexOf('en') >= 0) {
+              row.appendChild(pill('en', 'English'));
+            } else {
+              var miss = document.createElement('button');
+              miss.type = 'button';
+              miss.className = 'lang-pill is-missing';
+              miss.setAttribute('data-missing-lang', 'en');
+              miss.setAttribute('data-book', id);
+              miss.setAttribute('aria-label', 'English: ainda não há narração em inglês neste livro');
+              miss.lang = 'en';
+              miss.textContent = 'English \u2014';
+              row.appendChild(miss);
+            }
           } else {
-            var miss = document.createElement('button');
-            miss.type = 'button';
-            miss.className = 'lang-pill is-missing';
-            miss.setAttribute('data-missing-lang', 'en');
-            miss.setAttribute('data-book', id);
-            miss.setAttribute('aria-label', 'English: ainda não há narração em inglês neste livro');
-            miss.lang = 'en';
-            miss.textContent = 'English \u2014';
-            row.appendChild(miss);
+            // Livro sem português: os selos são só os idiomas que ele tem.
+            var labels = { en: 'English', 'es-MX': 'Español latino',
+              'es-ES': 'Español europeo', it: 'Italiano', fr: 'Français' };
+            avail.forEach(function (lang) {
+              row.appendChild(pill(lang, labels[lang] || lang));
+            });
           }
           var link = document.createElement('button');
           link.type = 'button';
@@ -5933,7 +5974,7 @@
       function bookTotalSeconds(id) {
         var book = BOOKS[id];
         if (!book) return 0;
-        var v = book.pt || book;
+        var v = bookVariant(book, baseLang(book)) || book;
         var m = /(\d+)\s*h\s*(\d+)\s*min/.exec(v.shelfMeta || '');
         if (m) return (+m[1]) * 3600 + (+m[2]) * 60;
         m = /(\d+)\s*min/.exec(v.shelfMeta || '');
@@ -5983,7 +6024,7 @@
             if (bits.length !== 3) return;
             var book = BOOKS[bits[0]];
             if (!book) return;
-            var v = (bits[1] === 'pt') ? (book.pt || book) : book[bits[1]];
+            var v = bookVariant(book, bits[1]);
             var total = (v && v.totalParts) || 0;
             var e = traversedEntry(all, bits[0], bits[1], total);
             if (!e.parts[bits[2]]) {
@@ -6105,7 +6146,7 @@
           // melhor progresso entre os idiomas do livro
           var best = null;
           bookLangs(book).forEach(function (lang) {
-            var v = (lang === 'pt') ? (book.pt || book) : book[lang];
+            var v = bookVariant(book, lang);
             if (!v || !v.saveKey || !v.totalParts) return;
             var d = null;
             try { d = JSON.parse(localStorage.getItem(v.saveKey) || 'null'); } catch (e) {}
@@ -6118,8 +6159,8 @@
           });
           var lang, variant, count;
           if (done) {
-            lang = best ? best.lang : 'pt';
-            variant = best ? best.v : (book.pt || book);
+            lang = best ? best.lang : baseLang(book);
+            variant = best ? best.v : (bookVariant(book, lang) || book);
             count = variant.totalParts || 0;
           } else if (best && best.completed > 0) {
             lang = best.lang; variant = best.v; count = best.completed;
@@ -6349,6 +6390,10 @@
         document.getElementById('bookByline').innerHTML = BOOK.byline;
         document.getElementById('bookLede').innerHTML = BOOK.lede;
         document.getElementById('readerbarTitle').textContent = BOOK.title;
+        var footerText = document.getElementById('bookFooterText');
+        if (footerText) footerText.textContent = 'Estante Aberta' + (BOOK.title ? ' · ' + BOOK.title : '');
+        var readerMain = document.getElementById('readerMain');
+        if (readerMain) readerMain.hidden = false;
         document.title = u.docTitle(BOOK.title);
         document.getElementById('partLabel').textContent = u.partLabel;
         var optsBtnEl = document.getElementById('optsBtn');
@@ -7766,7 +7811,7 @@
       // A variante guarda o próprio saveKey/parts/totalParts, então dá para
       // ler sem trocar o idioma aplicado ao livro.
       function progressInLang(book, lang) {
-        var v = (lang === 'pt') ? (book.pt || book) : book[lang];
+        var v = bookVariant(book, lang);
         if (!v || !v.saveKey || !v.totalParts) return null;
         var d = readSavedFor(v);
         if (!d) return null;
@@ -7778,7 +7823,7 @@
       // não tem progresso mas outro tem, vale o outro (o livro está em
       // andamento do mesmo jeito, e abre no ponto salvo dele).
       function bookProgress(book) {
-        applyLang(book, chosenLang(book)); // garante o retrato da versão pt
+        applyLang(book, chosenLang(book)); // garante o retrato da versão-base
         var chosen = chosenLang(book);
         var p = progressInLang(book, chosen);
         if (p) return p;
@@ -8218,6 +8263,10 @@
         document.getElementById('bookByline').innerHTML = BOOK.byline;
         document.getElementById('bookLede').innerHTML = BOOK.lede;
         document.getElementById('readerbarTitle').textContent = BOOK.title;
+        var footerText = document.getElementById('bookFooterText');
+        if (footerText) footerText.textContent = 'Estante Aberta' + (BOOK.title ? ' · ' + BOOK.title : '');
+        var readerMain = document.getElementById('readerMain');
+        if (readerMain) readerMain.hidden = true;
         document.title = u.docTitle(BOOK.title);
         document.getElementById('bookLoadingText').textContent =
           isError ? u.bookLoadErr : u.bookLoading;
@@ -8229,6 +8278,8 @@
       }
       function hideBookLoading() {
         document.getElementById('bookLoading').hidden = true;
+        var readerMain = document.getElementById('readerMain');
+        if (readerMain) readerMain.hidden = false;
       }
       // Baixa (ou reaproveita) o texto do livro/idioma aberto e só então
       // monta o leitor. O token descarta respostas atrasadas: se a pessoa
@@ -8652,7 +8703,7 @@
         }
       }
       function switchReaderLang(lang) {
-        if (!hasVariants(BOOK) || (BOOK.lang || 'pt') === lang || (lang !== 'pt' && !BOOK[lang]) || bookLangs(BOOK).indexOf(lang) < 0) { paintLangToggles(); return; }
+        if (!hasVariants(BOOK) || (BOOK.lang || baseLang(BOOK)) === lang || bookLangs(BOOK).indexOf(lang) < 0) { paintLangToggles(); return; }
         userPaused = true;
         audio.pause();
         if (readerReady) writeSaved(true);
@@ -8668,7 +8719,7 @@
           var id = btn.getAttribute('data-book');
           if (id) {
             var book = BOOKS[id];
-            if (!book || (lang !== 'pt' && !book[lang]) || bookLangs(book).indexOf(lang) < 0) return;
+            if (!book || bookLangs(book).indexOf(lang) < 0) return;
             storeLang(book, lang);
             applyLang(book, lang);
             if (book.cardPrefix) shelfProgress(book, book.cardPrefix);
@@ -8821,7 +8872,7 @@
         document.getElementById('langModalTitle').textContent = m.title;
         var lmb = document.getElementById('langModalBook');
         lmb.lang = inReader ? bookLangAttr() : 'pt-BR';
-        lmb.textContent = inReader ? BOOK.title : ((book.pt && book.pt.title) ? book.pt.title : book.title);
+        lmb.textContent = inReader ? BOOK.title : ((bookVariant(book, baseLang(book)) || {}).title || book.title);
         document.getElementById('langAvailTitle').textContent = m.avail;
         var availRow = document.getElementById('langAvailList');
         availRow.innerHTML = '';
@@ -8857,7 +8908,7 @@
         document.getElementById('langModalClose').textContent = m.close;
         var row = document.getElementById('langReqRow');
         row.innerHTML = '';
-        var candidates = ['en', 'es-MX', 'es-ES', 'it', 'fr', 'de'].filter(function (l) {
+        var candidates = ['pt', 'en', 'es-MX', 'es-ES', 'it', 'fr', 'de'].filter(function (l) {
           if (avail.indexOf(l) >= 0) return false;
           if (bookId === 'o-cortico' && (l === 'es-MX' || l === 'es-ES')) return false;
           return true;
@@ -9566,16 +9617,9 @@
         // ---- Estante: selo de áudio baixado em cada cartão ----
         var CARD = { 'o-cortico': 'cortico', 'dom-casmurro': 'dc', 'noites-brancas': 'nb', 'gente-pobre': 'gp', 'frankenstein': 'fk', 'iracema': 'ir', 'bras-cubas': 'bc', 'ivan-ilitch': 'ii', 'pequeno-principe': 'pp', 'o-principe': 'pr', 'etica': 'et', 'esopo': 'es', 'alienista': 'al', 'cinco-licoes': 'cl', 'ateneu': 'at', 'isaura': 'is', 'policarpo': 'pq', 'ursula': 'ur', 'gupeva': 'gu', 'broqueis': 'br', 'alma-encantadora': 'ae', 'primeiras-trovas': 'pt', 'manual-epicteto': 'me', 'meditacoes': 'ma', 'alice': 'al', 'contrato-social': 'cs', 'a-menina-que-ficou-rica': 'mr', 'dancando': 'dan', 'khalai-fala-com-as-plantas': 'kha', 'eu-gosto-de-ler': 'ler', 'azizi-o-boneco': 'azi', 'divina-comedia': 'dvc' };
         function variantFor(book) {
-          var lang = 'pt';
-          try {
-            var v = localStorage.getItem(book.id + '-lang-v1');
-            if (v && v !== 'pt' && book[v] && (!book.langs || book.langs.indexOf(v) >= 0)) lang = v;
-          } catch (err) {}
-          if (lang === 'pt') {
-            var src = book.pt || book;
-            return { prefix: src.prefix, total: src.totalParts };
-          }
-          return { prefix: book[lang].prefix, total: book[lang].totalParts };
+          var lang = (typeof chosenLang === 'function') ? chosenLang(book) : 'pt';
+          var src = (typeof bookVariant === 'function' && bookVariant(book, lang)) || book;
+          return { prefix: src.prefix, total: src.totalParts };
         }
         function refreshShelfBadges() {
           if (!cacheOK || typeof BOOKS === 'undefined') return;
